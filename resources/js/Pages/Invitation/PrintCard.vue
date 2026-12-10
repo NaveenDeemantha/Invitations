@@ -1,14 +1,14 @@
 <template>
-    <Head title="Print Wedding Invitation Card - Buddhima & Shavindi" />
+    <Head :title="`Print Concert Invitation — ${settings.concert_title || 'HARMONIC GRACE 2026'}`" />
 
-    <div class="min-h-screen bg-stone-100 text-stone-800 font-sans print:bg-white print:p-0">
+    <div class="min-h-screen bg-[#f3eee4] text-[#1f242d] font-sans print:bg-white print:p-0">
         <!-- Screen-only Controls Header -->
-        <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200 px-4 py-3 sm:px-8 shadow-sm">
+        <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#e5dac3] px-4 py-3 sm:px-8 shadow-sm">
             <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
                     <Link
                         :href="backUrl"
-                        class="p-2 rounded-full hover:bg-stone-100 text-stone-600 transition-colors cursor-pointer"
+                        class="p-2 rounded-full hover:bg-stone-100 text-[#1d3557] transition-colors cursor-pointer"
                         title="Back"
                     >
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -16,53 +16,43 @@
                         </svg>
                     </Link>
                     <div>
-                        <h1 class="font-serif text-lg sm:text-xl font-bold text-[#ad2c51]">
-                            Wedding Invitation Print Card
+                        <h1 class="font-serif text-lg sm:text-xl font-bold text-[#1d3557]">
+                            Concert Invitation Print Card
                         </h1>
                         <p class="text-xs text-stone-500">
-                            Single-Page Luxury Stationery · Gold Foil Line-Art Rose Theme
+                            Single-Page Watercolor Stationery · {{ settings.concert_title || 'HARMONIC GRACE 2026' }}
                         </p>
                     </div>
                 </div>
 
-                <!-- Customization Options Toolbar -->
-                <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs font-medium">
+                <!-- Print Toolbar -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-medium">
                     <!-- Format Toggle -->
                     <div class="inline-flex rounded-lg border border-stone-200 bg-stone-50 p-0.5">
                         <button
                             type="button"
                             @click="cardFormat = '5x7'"
                             class="px-3 py-1.5 rounded-md transition-all cursor-pointer"
-                            :class="cardFormat === '5x7' ? 'bg-white shadow text-[#ad2c51] font-semibold' : 'text-stone-600 hover:text-stone-900'"
+                            :class="cardFormat === '5x7' ? 'bg-white shadow text-[#1d3557] font-semibold' : 'text-stone-600 hover:text-stone-900'"
                         >
-                            5" × 7" (A7 Classic)
+                            5" × 7" (Classic)
                         </button>
                         <button
                             type="button"
                             @click="cardFormat = 'a5'"
                             class="px-3 py-1.5 rounded-md transition-all cursor-pointer"
-                            :class="cardFormat === 'a5' ? 'bg-white shadow text-[#ad2c51] font-semibold' : 'text-stone-600 hover:text-stone-900'"
+                            :class="cardFormat === 'a5' ? 'bg-white shadow text-[#1d3557] font-semibold' : 'text-stone-600 hover:text-stone-900'"
                         >
                             A5 Sheet
                         </button>
                     </div>
-
-                    <!-- Paper Color Toggle -->
-                    <button
-                        type="button"
-                        @click="isIvory = !isIvory"
-                        class="px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 flex items-center gap-1.5 cursor-pointer"
-                    >
-                        <span class="w-3 h-3 rounded-full border border-stone-300" :style="{ backgroundColor: isIvory ? '#FFFDF9' : '#ffffff' }"></span>
-                        <span>{{ isIvory ? 'Warm Ivory' : 'Pure White' }}</span>
-                    </button>
 
                     <!-- QR Code Toggle -->
                     <button
                         type="button"
                         @click="showQr = !showQr"
                         class="px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 cursor-pointer"
-                        :class="{ 'border-[#ad2c51] text-[#ad2c51] font-semibold': showQr }"
+                        :class="{ 'border-[#1d3557] text-[#1d3557] font-semibold': showQr }"
                     >
                         QR Code {{ showQr ? 'ON' : 'OFF' }}
                     </button>
@@ -72,7 +62,7 @@
                         type="button"
                         @click="showCropMarks = !showCropMarks"
                         class="px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 cursor-pointer"
-                        :class="{ 'border-[#ad2c51] text-[#ad2c51] font-semibold': showCropMarks }"
+                        :class="{ 'border-[#1d3557] text-[#1d3557] font-semibold': showCropMarks }"
                     >
                         Crop Marks {{ showCropMarks ? 'ON' : 'OFF' }}
                     </button>
@@ -81,9 +71,9 @@
                     <button
                         type="button"
                         @click="triggerPrint"
-                        class="px-5 py-2 rounded-full bg-[#ad2c51] hover:bg-[#8e2442] text-white font-semibold shadow-md flex items-center gap-2 cursor-pointer transition-all transform hover:scale-105"
+                        class="px-5 py-2 rounded-full bg-[#1d3557] hover:bg-[#13243b] text-[#faf6ee] border border-[#d4b475]/50 font-semibold shadow-md flex items-center gap-2 cursor-pointer transition-all transform hover:scale-105"
                     >
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 fill-current text-[#e3c37b]" viewBox="0 0 24 24">
                             <path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/>
                         </svg>
                         <span>Print / Save PDF (1 Page)</span>
@@ -94,33 +84,32 @@
 
         <!-- Screen-only Helper Bar -->
         <div class="no-print max-w-4xl mx-auto mt-4 px-4">
-            <div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-3 text-xs flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="bg-[#faf6ee] border border-[#d4b475]/60 text-[#1d3557] rounded-xl p-3 text-xs flex flex-wrap items-center justify-between gap-3 shadow-xs">
                 <div class="flex items-center gap-2.5">
-                    <svg class="w-4 h-4 text-amber-600 fill-current shrink-0" viewBox="0 0 24 24">
-                        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                    <svg class="w-4 h-4 text-[#b8924a] fill-current shrink-0" viewBox="0 0 24 24">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
                     </svg>
                     <div>
-                        <strong>Gold Foil Line-Art Rose Design:</strong> Single-page luxury layout framed with our site's signature gold-outlined roses, soft blush watercolor wash, and fine gold stationery border rules.
+                        <strong>Watercolor Concert Stationery:</strong> Enable <em>Background Graphics</em> in your browser print dialog to preserve the watercolor washes &amp; musical staves.
                     </div>
                 </div>
 
                 <!-- Live Guest Name Input -->
                 <div class="flex items-center gap-2">
-                    <label for="customGuest" class="font-semibold text-stone-700">Guest Line:</label>
+                    <label for="customGuest" class="font-semibold text-[#1d3557]">Invitee Line:</label>
                     <input
                         id="customGuest"
                         v-model="guestInput"
                         type="text"
-                        placeholder="Leave blank for handwriting dots"
-                        class="px-2.5 py-1 text-xs border border-stone-300 rounded-md focus:ring-1 focus:ring-[#ad2c51] focus:border-[#ad2c51] bg-white w-48"
+                        placeholder="Leave blank for dotted line"
+                        class="px-2.5 py-1 text-xs border border-[#d4b475]/70 rounded-md focus:ring-1 focus:ring-[#1d3557] focus:border-[#1d3557] bg-white w-52"
                     />
                 </div>
             </div>
         </div>
 
-        <!-- Master Printable Container (STRICTLY ONE PAGE) -->
+        <!-- Master Printable Card Container (STRICTLY ONE PAGE) -->
         <main class="py-8 px-4 flex items-center justify-center print:p-0 print:m-0 print:block">
-            
             <section
                 class="card-wrapper"
                 :class="[
@@ -134,216 +123,111 @@
                 <div v-if="showCropMarks" class="crop-mark bottom-left"></div>
                 <div v-if="showCropMarks" class="crop-mark bottom-right"></div>
 
-                <!-- Card Face: High-End Stationery with Gold Outlined Roses & Fine Rectangular Borders -->
-                <div
-                    class="card-face relative overflow-hidden shadow-2xl print:shadow-none transition-colors"
-                    :style="{ backgroundColor: isIvory ? '#FFFDF9' : '#ffffff' }"
-                >
-                    <!-- ================= CORNER GOLD-OUTLINED ROSES ================= -->
-                    <!-- Top-Right Luxury Gold Foil Rose Spray -->
-                    <div class="absolute -top-3 -right-3 w-36 h-36 sm:w-44 sm:h-44 pointer-events-none select-none z-[1] -scale-x-100 opacity-95">
-                        <CornerFlower cluster="tr" />
-                    </div>
+                <!-- Card Face: Original Illustrated Watercolor & Vector Musical Stationery -->
+                <div class="card-face relative overflow-hidden shadow-2xl print:shadow-none bg-[#faf6ee]">
+                    <ConcertWatercolorArtwork />
+                    <div class="relative z-10 w-full h-full flex flex-col justify-between px-8 py-6 text-center text-[#1c222b]">
+                        <!-- Top Musical Staff Clearance -->
+                        <div class="h-[16%] shrink-0"></div>
 
-                    <!-- Bottom-Left Luxury Gold Foil Rose Spray -->
-                    <div class="absolute -bottom-3 -left-3 w-36 h-36 sm:w-44 sm:h-44 pointer-events-none select-none z-[1] -scale-y-100 opacity-95">
-                        <CornerFlower cluster="bl" />
-                    </div>
-
-                    <!-- Top-Left Subtle Rose Accent -->
-                    <div class="absolute -top-4 -left-4 w-24 h-24 sm:w-28 sm:h-28 pointer-events-none select-none z-[1] opacity-75">
-                        <CornerFlower cluster="tl" />
-                    </div>
-
-                    <!-- Bottom-Right Subtle Rose Accent -->
-                    <div class="absolute -bottom-4 -right-4 w-24 h-24 sm:w-28 sm:h-28 pointer-events-none select-none z-[1] rotate-180 opacity-75">
-                        <CornerFlower cluster="br" />
-                    </div>
-
-                    <!-- ================= FINE STATIONERY GOLD BORDER RULES ================= -->
-                    <!-- Outer Fine Gold Line -->
-                    <div class="absolute inset-3 sm:inset-4 border border-[#d8ab43]/50 pointer-events-none z-[2]">
-                        <!-- Inner Fine Gold Hairline with Corner Notch Accents -->
-                        <div class="absolute inset-1 sm:inset-1.5 border border-[#d8ab43]/30"></div>
-                        <!-- Delicate Corner Starburst Jewels -->
-                        <div class="absolute top-1 left-1 opacity-80 flex items-center justify-center">
-                            <svg class="w-2 h-2 text-[#d8ab43] fill-current" viewBox="0 0 24 24"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
-                        </div>
-                        <div class="absolute top-1 right-1 opacity-80 flex items-center justify-center">
-                            <svg class="w-2 h-2 text-[#d8ab43] fill-current" viewBox="0 0 24 24"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
-                        </div>
-                        <div class="absolute bottom-1 left-1 opacity-80 flex items-center justify-center">
-                            <svg class="w-2 h-2 text-[#d8ab43] fill-current" viewBox="0 0 24 24"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
-                        </div>
-                        <div class="absolute bottom-1 right-1 opacity-80 flex items-center justify-center">
-                            <svg class="w-2 h-2 text-[#d8ab43] fill-current" viewBox="0 0 24 24"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
-                        </div>
-                    </div>
-
-                    <!-- ================= INNER STATIONERY CONTENT ================= -->
-                    <div class="relative z-10 w-full h-full flex flex-col justify-between px-7 sm:px-9 py-6 sm:py-7 text-center text-stone-800">
-                        
-                        <!-- Top Header: Catholic Cross & Holy Scripture (1 Corinthians 13:13) -->
-                        <div class="flex flex-col items-center pt-0.5">
-                            <div class="w-6 h-6 rounded-full bg-[#ad2c51]/10 border border-[#d8ab43]/70 flex items-center justify-center mb-1 shadow-xs">
-                                <svg class="w-3 h-3 fill-[#ad2c51]" viewBox="0 0 24 24">
-                                    <path d="M11 2v6H5v4h6v10h4V12h6V8h-6V2h-4z"/>
-                                </svg>
+                        <!-- Inner Typography Block (Mirrors Attached Sample Card) -->
+                        <div class="flex-1 flex flex-col items-center justify-between py-1 max-w-[88%] mx-auto w-full">
+                            <!-- 1. Academy Name & Cordially Invites -->
+                            <div class="space-y-1.5">
+                                <p class="font-card text-[11.5px] sm:text-[13px] tracking-[0.14em] uppercase font-medium text-[#1c222b] leading-snug">
+                                    <span class="block">{{ academyLineOne }}</span>
+                                    <span v-if="academyLineTwo" class="block">{{ academyLineTwo }}</span>
+                                </p>
+                                <p class="font-card text-[10.5px] sm:text-[11.5px] tracking-[0.18em] uppercase font-medium text-[#222933] pt-0.5">
+                                    CORDIALLY INVITES
+                                </p>
                             </div>
 
-                            <p class="font-serif italic text-[10px] sm:text-[11.5px] leading-snug text-stone-700 max-w-sm">
-                                “And now these three remain: faith, hope and love.<br />
-                                But the greatest of these is love.”
-                            </p>
-                            <p class="font-display text-[8.5px] sm:text-[9.5px] tracking-[0.2em] font-semibold text-[#ad2c51] uppercase mt-0.5">
-                                1 Corinthians 13:13
-                            </p>
-                        </div>
-
-                        <!-- Parents Section (Rodrigo & Fernando Families) -->
-                        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-w-md mx-auto w-full pt-1">
-                            <div class="text-center font-serif text-[11px] sm:text-[12.5px] leading-tight font-semibold text-stone-900">
-                                <p>(Late) Mr. Sumith Rodrigo &amp;</p>
-                                <p>Mrs. Banduwathi</p>
-                            </div>
-                            <div class="flex flex-col items-center justify-center px-1 text-stone-400 font-serif italic text-xs leading-none">
-                                <span class="h-3 w-[1px] bg-[#d8ab43]/60"></span>
-                                <span class="my-0.5 text-[10.5px] text-[#ad2c51] font-semibold">and</span>
-                                <span class="h-3 w-[1px] bg-[#d8ab43]/60"></span>
-                            </div>
-                            <div class="text-center font-serif text-[11px] sm:text-[12.5px] leading-tight font-semibold text-stone-900">
-                                <p>Mr. Lalith Fernando &amp;</p>
-                                <p>Mrs. Priska Pieris</p>
-                            </div>
-                        </div>
-
-                        <!-- Formal Invitation Line -->
-                        <div class="pt-0.5">
-                            <p class="font-display uppercase tracking-[0.25em] text-[8.5px] sm:text-[10px] font-bold text-[#ad2c51]">
-                                Request the pleasure of the company of
-                            </p>
-                        </div>
-
-                        <!-- Guest Name Line (Dotted or Filled) -->
-                        <div class="w-full max-w-md mx-auto">
-                            <p class="font-serif text-[10px] sm:text-[12px] text-stone-700 tracking-wider">
-                                <span class="font-bold text-stone-900 uppercase">MR. &amp; MRS. / MISS. / FAMILY</span>
-                                <span v-if="guestInput.trim()" class="ml-2 font-serif font-bold text-[#ad2c51] underline underline-offset-4 decoration-[#d8ab43] uppercase tracking-wider">
+                            <!-- 2. Guest Line (Dotted or Filled) -->
+                            <div class="w-full max-w-[94%] mx-auto py-1">
+                                <p
+                                    v-if="guestInput.trim()"
+                                    class="font-serif text-[16px] sm:text-[18px] font-bold text-[#1d3557] tracking-wide leading-tight mb-0.5"
+                                >
                                     {{ guestInput.trim() }}
-                                </span>
-                                <span v-else class="text-stone-400 tracking-widest pl-1 select-none">
-                                    . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
-                                </span>
-                            </p>
-                        </div>
-
-                        <!-- Connecting Subtitle -->
-                        <div>
-                            <p class="font-display uppercase tracking-[0.2em] text-[8px] sm:text-[9.5px] font-semibold text-stone-600">
-                                As we celebrate the marriage of
-                            </p>
-                        </div>
-
-                        <!-- The Couple's Calligraphy: Buddhima & Shavindi -->
-                        <div class="py-0.5">
-                            <h2 class="font-serif font-bold text-3xl sm:text-[40px] leading-none text-[#ad2c51] tracking-tight drop-shadow-xs">
-                                Buddhima
-                            </h2>
-                            <div class="flex items-center justify-center gap-3 my-0.5">
-                                <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#d8ab43]"></span>
-                                <span class="font-script text-2xl sm:text-3xl text-[#d8ab43] -translate-y-0.5">&amp;</span>
-                                <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#d8ab43]"></span>
-                            </div>
-                            <h2 class="font-serif font-bold text-3xl sm:text-[40px] leading-none text-[#ad2c51] tracking-tight drop-shadow-xs">
-                                Shavindi
-                            </h2>
-                        </div>
-
-                        <!-- Date Section: ——— TUESDAY | 29 | DECEMBER 2026 ——— -->
-                        <div class="flex items-center justify-center gap-2 sm:gap-3 my-0.5 w-full max-w-md mx-auto text-stone-800 border-y border-[#d8ab43]/40 py-1.5">
-                            <span class="h-[1px] w-6 sm:w-10 bg-[#ad2c51]/40"></span>
-                            <span class="font-display uppercase tracking-[0.25em] text-[10px] sm:text-[11.5px] font-bold text-stone-800">
-                                {{ dateParts.dayOfWeekEn }}
-                            </span>
-                            <span class="h-6 w-[1.5px] bg-[#d8ab43]"></span>
-                            <span class="font-serif text-3xl sm:text-4xl font-bold text-[#ad2c51] leading-none px-1">
-                                {{ dateParts.day }}
-                            </span>
-                            <span class="h-6 w-[1.5px] bg-[#d8ab43]"></span>
-                            <span class="font-display uppercase tracking-[0.25em] text-[10px] sm:text-[11.5px] font-bold text-stone-800">
-                                {{ dateParts.monthEn }} {{ dateParts.year }}
-                            </span>
-                            <span class="h-[1px] w-6 sm:w-10 bg-[#ad2c51]/40"></span>
-                        </div>
-
-                        <!-- Wedding Mass Ceremony -->
-                        <div class="space-y-0.5">
-                            <p class="font-display uppercase tracking-[0.22em] text-[10px] sm:text-[11.5px] font-bold text-[#ad2c51]">
-                                THE WEDDING MASS
-                            </p>
-                            <p class="font-serif text-[10.5px] sm:text-[12px] font-semibold text-stone-700 uppercase">
-                                AT {{ massTime }}
-                            </p>
-                            <p class="font-display uppercase tracking-[0.16em] text-[10px] sm:text-[11.5px] font-bold text-stone-900 uppercase">
-                                AT {{ churchName }}
-                            </p>
-                        </div>
-
-                        <!-- Gold Filigree Divider -->
-                        <div class="flex items-center justify-center gap-2">
-                            <span class="h-[1px] w-8 bg-[#d8ab43]/50"></span>
-                            <svg class="w-2.5 h-2.5 text-[#d8ab43] fill-current" viewBox="0 0 24 24"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
-                            <span class="h-[1px] w-8 bg-[#d8ab43]/50"></span>
-                        </div>
-
-                        <!-- Reception Section -->
-                        <div class="space-y-0.5">
-                            <p class="font-display uppercase tracking-[0.18em] text-[9px] sm:text-[10.5px] font-bold text-[#ad2c51]">
-                                FOLLOWED BY THE RECEPTION
-                            </p>
-                            <p class="font-serif text-[10.5px] sm:text-[12px] font-bold text-stone-900 uppercase">
-                                FROM {{ receptionTime }}
-                            </p>
-                            <p class="font-display uppercase tracking-[0.16em] text-[9.5px] sm:text-[11px] font-bold text-stone-900 uppercase">
-                                AT {{ receptionVenue }}
-                            </p>
-                            <p v-if="receptionAddress" class="font-serif text-[9.5px] sm:text-[11px] text-stone-600 italic">
-                                {{ receptionAddress }}
-                            </p>
-                        </div>
-
-                        <!-- Closing Sentiment & RSVP / QR Section -->
-                        <div class="flex items-end justify-between border-t border-[#d8ab43]/40 pt-2 pb-0.5">
-                            <!-- Left: Script Closing & RSVP Phone -->
-                            <div class="text-left">
-                                <p class="font-script text-xl sm:text-2xl text-[#ad2c51] font-normal">
-                                    We look forward to celebrating with you.
                                 </p>
-                                <p class="font-display text-[9.5px] sm:text-[11px] font-bold text-stone-800 tracking-wider mt-0.5">
-                                    RSVP: <span class="font-sans font-semibold text-[#ad2c51]">{{ settings.groom_name || 'Buddhima' }} - {{ rsvpPhone }}</span>
+                                <div class="w-full border-b-2 border-dotted border-[#2d333d]/80" :class="guestInput.trim() ? 'mt-0.5' : 'mt-4'"></div>
+                            </div>
+
+                            <!-- 3. Concert Title, Tagline & Date -->
+                            <div class="space-y-1.5">
+                                <h2 class="font-card text-[23px] sm:text-[26px] font-medium tracking-[0.06em] text-[#141920] uppercase leading-tight">
+                                    {{ settings.concert_title || 'HARMONIC GRACE 2026' }}
+                                </h2>
+                                <p class="font-serif italic text-[16px] sm:text-[18px] text-[#1f242d] font-medium leading-snug">
+                                    “{{ settings.concert_tagline || 'Artistry in every note & gesture' }}”
+                                </p>
+                                <p class="font-card text-[13.5px] sm:text-[15px] tracking-[0.09em] font-medium text-[#1b212a] uppercase pt-1">
+                                    {{ dateParts.cardDateEn }}
                                 </p>
                             </div>
 
-                            <!-- Right: Optional Digital RSVP QR Code -->
-                            <div v-if="showQr && qrData" class="flex flex-col items-center shrink-0">
-                                <div class="w-12 h-12 p-0.5 bg-white border border-[#d8ab43]/60 rounded-md shadow-xs">
-                                    <svg
-                                        :viewBox="`0 0 ${qrData.size} ${qrData.size}`"
-                                        class="w-full h-full"
-                                        shape-rendering="crispEdges"
-                                    >
-                                        <path :d="qrData.path" fill="#ad2c51" />
+                            <!-- 4. 3-Column Icon Row -->
+                            <div class="grid grid-cols-3 gap-2 w-full max-w-[95%] mx-auto pt-2 pb-1 items-start">
+                                <!-- Date -->
+                                <div class="flex flex-col items-center">
+                                    <svg class="w-6 h-6 sm:w-7 sm:h-7 text-[#9e845c] mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="4.5" width="18" height="16.5" rx="2" />
+                                        <line x1="16" y1="2.5" x2="16" y2="6.5" />
+                                        <line x1="8" y1="2.5" x2="8" y2="6.5" />
+                                        <line x1="3" y1="9.5" x2="21" y2="9.5" />
+                                        <rect x="7" y="12.5" width="2" height="2" fill="currentColor" stroke="none" />
+                                        <rect x="11" y="12.5" width="2" height="2" fill="currentColor" stroke="none" />
+                                        <rect x="15" y="12.5" width="2" height="2" fill="currentColor" stroke="none" />
+                                    </svg>
+                                    <p class="font-card text-[9.5px] sm:text-[10.5px] leading-snug tracking-[0.06em] font-medium text-[#1b212a] uppercase">
+                                        {{ dateParts.dayOrdinalEn }}<br />{{ dateParts.monthEn }}<br />{{ dateParts.year }}
+                                    </p>
+                                </div>
+
+                                <!-- Time -->
+                                <div class="flex flex-col items-center">
+                                    <svg class="w-6 h-6 sm:w-7 sm:h-7 text-[#9e845c] mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="9.5" />
+                                        <polyline points="12 7.5 12 12 15.2 13.8" />
+                                    </svg>
+                                    <p class="font-card text-[9.5px] sm:text-[10.5px] leading-snug tracking-[0.06em] font-medium text-[#1b212a] uppercase">
+                                        <span class="block">{{ timeLineOne }}</span>
+                                        <span v-if="timeLineTwo" class="block">{{ timeLineTwo }}</span>
+                                    </p>
+                                </div>
+
+                                <!-- Venue -->
+                                <div class="flex flex-col items-center">
+                                    <svg class="w-6 h-6 sm:w-7 sm:h-7 text-[#9e845c] mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1 1 16 0z" />
+                                        <circle cx="12" cy="10" r="2.8" />
+                                    </svg>
+                                    <p class="font-card text-[9.5px] sm:text-[10.5px] leading-snug tracking-[0.06em] font-medium text-[#1b212a] uppercase">
+                                        <span class="block">{{ venueLineOne }}</span>
+                                        <span v-if="venueLineTwo" class="block">{{ venueLineTwo }}</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Watercolor Staff Clearance + Optional Corner QR -->
+                        <div class="h-[11.5%] shrink-0 relative flex items-end justify-end">
+                            <div
+                                v-if="showQr && qrData"
+                                class="absolute -top-3 right-0 flex flex-col items-center bg-white/90 p-1 rounded-md border border-[#d4b475]/70 shadow-xs"
+                            >
+                                <div class="w-10 h-10">
+                                    <svg :viewBox="`0 0 ${qrData.size} ${qrData.size}`" class="w-full h-full" shape-rendering="crispEdges">
+                                        <path :d="qrData.path" fill="#1d3557" />
                                     </svg>
                                 </div>
-                                <span class="text-[7.5px] font-display uppercase tracking-widest text-stone-500 mt-0.5">Scan to RSVP</span>
+                                <span class="text-[6.5px] font-card uppercase tracking-wider text-[#1d3557] font-semibold mt-0.5">Scan RSVP</span>
                             </div>
                         </div>
-
                     </div>
                 </div>
-
             </section>
-
         </main>
     </div>
 </template>
@@ -351,7 +235,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
-import CornerFlower from '@/Components/Invitation/CornerFlower.vue';
+import ConcertWatercolorArtwork from '@/Components/Invitation/ConcertWatercolorArtwork.vue';
 import { generateQrSvgPath } from '@/Utils/qrcode.js';
 import { parseDateParts } from '@/composables/useLanguage';
 
@@ -362,42 +246,43 @@ const props = defineProps({
     backUrl: { type: String, default: '/preview' },
 });
 
-const dateParts = computed(() => parseDateParts(props.settings?.wedding_date));
+const dateParts = computed(() => parseDateParts(props.settings?.concert_date));
 
-const massEvent = computed(() => {
-    return props.settings?.events?.find(e => (e.name || '').toLowerCase().includes('mass') || (e.name || '').toLowerCase().includes('church')) || props.settings?.events?.[0];
+const academyLineOne = computed(() => {
+    const raw = (props.settings?.academy_name || 'Harmonious Academy of Music, Dance & Art').trim();
+    const idx = raw.toLowerCase().indexOf(' of ');
+    return idx > 0 ? raw.slice(0, idx) : raw;
+});
+const academyLineTwo = computed(() => {
+    const raw = (props.settings?.academy_name || 'Harmonious Academy of Music, Dance & Art').trim();
+    const idx = raw.toLowerCase().indexOf(' of ');
+    return idx > 0 ? raw.slice(idx + 1) : '';
 });
 
-const receptionEvent = computed(() => {
-    return props.settings?.events?.find(e => (e.name || '').toLowerCase().includes('reception')) || props.settings?.events?.[1];
+const timeLineOne = computed(() => {
+    const raw = (props.settings?.concert_time || '2.00 P.M ONWARDS').trim();
+    const match = raw.match(/^(.*?)(\s+ONWARDS)$/i);
+    return match ? match[1] : raw;
+});
+const timeLineTwo = computed(() => {
+    const raw = (props.settings?.concert_time || '2.00 P.M ONWARDS').trim();
+    const match = raw.match(/^(.*?)(\s+ONWARDS)$/i);
+    return match ? match[2].trim() : '';
 });
 
-const massTime = computed(() => {
-    return props.settings?.church_time || massEvent.value?.time || '4:00 PM';
+const venueLineOne = computed(() => {
+    const words = (props.settings?.venue_name || 'Hall De Galle').trim().split(/\s+/);
+    if (words.length >= 3) return words.slice(0, 2).join(' ');
+    return words[0] || '';
+});
+const venueLineTwo = computed(() => {
+    const words = (props.settings?.venue_name || 'Hall De Galle').trim().split(/\s+/);
+    if (words.length >= 3) return words.slice(2).join(' ');
+    if (words.length === 2) return words[1];
+    return '';
 });
 
-const churchName = computed(() => {
-    return props.settings?.church_name || massEvent.value?.venue || "ST. SEBASTIAN'S CHURCH, MORATUWA";
-});
-
-const receptionTime = computed(() => {
-    return receptionEvent.value?.time || '6:30 PM TO 12:00 AM';
-});
-
-const receptionVenue = computed(() => {
-    return props.settings?.venue_name || receptionEvent.value?.venue || 'VINRICH LAKE RESORT';
-});
-
-const receptionAddress = computed(() => {
-    return props.settings?.venue_address || 'No. 18/3, Duwawatta Road, Piliyandala';
-});
-
-const rsvpPhone = computed(() => {
-    return props.settings?.rsvp_phone || '0718626389';
-});
-
-const cardFormat = ref('5x7'); // '5x7' or 'a5'
-const isIvory = ref(true);
+const cardFormat = ref('5x7');
 const showQr = ref(true);
 const showCropMarks = ref(false);
 const guestInput = ref(props.guest?.name || '');
@@ -413,7 +298,7 @@ const fullUrl = computed(() => {
 const qrData = computed(() => {
     try {
         return generateQrSvgPath(fullUrl.value, 0);
-    } catch (e) {
+    } catch {
         return null;
     }
 });
@@ -424,47 +309,43 @@ const triggerPrint = () => {
 </script>
 
 <style scoped>
-/* Screen Proportions */
 .card-wrapper {
     position: relative;
     box-sizing: border-box;
     margin: 0 auto;
 }
 
-/* 5" x 7" Classic Wedding Stationery Proportions */
 .card-5x7 {
-    width: 380px;
-    height: 552px; /* 1 : 1.45 luxury card ratio */
+    width: 390px;
+    height: 546px;
 }
 
 @media (min-width: 640px) {
     .card-5x7 {
-        width: 440px;
-        height: 638px;
+        width: 455px;
+        height: 637px;
     }
 }
 
-/* A5 Stationery Proportions (148mm x 210mm) */
 .card-a5 {
-    width: 390px;
+    width: 400px;
     height: 566px;
 }
 
 @media (min-width: 640px) {
     .card-a5 {
-        width: 460px;
-        height: 668px;
+        width: 475px;
+        height: 672px;
     }
 }
 
 .card-face {
     width: 100%;
     height: 100%;
-    border-radius: 8px;
-    border: 1px solid rgba(216, 171, 67, 0.45);
+    border-radius: 10px;
+    border: 1px solid rgba(212, 180, 117, 0.48);
 }
 
-/* Trimming Crop Marks */
 .crop-mark {
     position: absolute;
     width: 14px;
@@ -472,32 +353,11 @@ const triggerPrint = () => {
     pointer-events: none;
     z-index: 20;
 }
-.crop-mark.top-left {
-    top: -10px;
-    left: -10px;
-    border-right: 1px solid #78716c;
-    border-bottom: 1px solid #78716c;
-}
-.crop-mark.top-right {
-    top: -10px;
-    right: -10px;
-    border-left: 1px solid #78716c;
-    border-bottom: 1px solid #78716c;
-}
-.crop-mark.bottom-left {
-    bottom: -10px;
-    left: -10px;
-    border-right: 1px solid #78716c;
-    border-top: 1px solid #78716c;
-}
-.crop-mark.bottom-right {
-    bottom: -10px;
-    right: -10px;
-    border-left: 1px solid #78716c;
-    border-top: 1px solid #78716c;
-}
+.crop-mark.top-left { top: -10px; left: -10px; border-right: 1px solid #78716c; border-bottom: 1px solid #78716c; }
+.crop-mark.top-right { top: -10px; right: -10px; border-left: 1px solid #78716c; border-bottom: 1px solid #78716c; }
+.crop-mark.bottom-left { bottom: -10px; left: -10px; border-right: 1px solid #78716c; border-top: 1px solid #78716c; }
+.crop-mark.bottom-right { bottom: -10px; right: -10px; border-left: 1px solid #78716c; border-top: 1px solid #78716c; }
 
-/* ================= STRICT SINGLE PAGE PRINT CSS ================= */
 @media print {
     .no-print {
         display: none !important;
@@ -528,12 +388,12 @@ const triggerPrint = () => {
 
     .card-5x7 {
         width: 5in !important;
-        height: 7.25in !important;
+        height: 7in !important;
     }
 
     .card-a5 {
         width: 148mm !important;
-        height: 215mm !important;
+        height: 210mm !important;
     }
 
     .card-face {

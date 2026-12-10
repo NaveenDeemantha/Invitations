@@ -4,43 +4,43 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ config('app.name', 'Wedding Invitation') }}</title>
+        <title inertia>{{ config('app.name', 'Harmonic Grace 2026 — Harmonious Academy') }}</title>
 
         <!-- Social Media & WhatsApp Link Preview (Open Graph) -->
         <meta property="og:type" content="website">
-        <meta property="og:site_name" content="Wedding of Buddhima &amp; Shavindi">
-        <meta property="og:title" content="Holy Matrimony — Buddhima &amp; Shavindi">
-        <meta property="og:description" content="Together with our families, we joyfully invite you to celebrate our Holy Matrimony on Tuesday, 29th December 2026.">
-        <meta property="og:image" content="{{ asset('images/wedding/og_whatsapp.jpg') }}">
-        <meta property="og:image:secure_url" content="{{ asset('images/wedding/og_whatsapp.jpg') }}">
+        <meta property="og:site_name" content="Harmonious Academy of Music, Dance &amp; Art">
+        <meta property="og:title" content="HARMONIC GRACE 2026 — Harmonious Academy of Music, Dance &amp; Art">
+        <meta property="og:description" content="“Artistry in every note &amp; gesture” — Join us on Sunday, 27th December 2026 from 2.00 P.M onwards at Hall De Galle.">
+        <meta property="og:image" content="{{ asset('images/concert/og_whatsapp.jpg') }}">
+        <meta property="og:image:secure_url" content="{{ asset('images/concert/og_whatsapp.jpg') }}">
         <meta property="og:image:type" content="image/jpeg">
-        <meta property="og:image:width" content="600">
-        <meta property="og:image:height" content="600">
-        <meta property="og:image:alt" content="Buddhima &amp; Shavindi">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Harmonic Grace 2026 — Harmonious Academy of Music, Dance &amp; Art">
 
         <!-- Twitter Card -->
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Holy Matrimony — Buddhima &amp; Shavindi">
-        <meta name="twitter:description" content="Together with our families, we joyfully invite you to celebrate our Holy Matrimony on Tuesday, 29th December 2026.">
-        <meta name="twitter:image" content="{{ asset('images/wedding/og_whatsapp.jpg') }}">
+        <meta name="twitter:title" content="HARMONIC GRACE 2026 — Harmonious Academy of Music, Dance &amp; Art">
+        <meta name="twitter:description" content="“Artistry in every note &amp; gesture” — 27th December 2026 · 2.00 P.M Onwards · Hall De Galle.">
+        <meta name="twitter:image" content="{{ asset('images/concert/og_whatsapp.jpg') }}">
 
-        <!-- Favicons (Couple Portrait Icon) -->
-        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=3">
-        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-32x32.png') }}?v=3">
-        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
-        <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=3">
+        <!-- Concert Favicons -->
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=4">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=4">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=4">
+        <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=4">
 
-        <!-- Bespoke Wedding Typography: Abhaya Libre, Noto Serif Sinhala, Cormorant Garamond, Cinzel, Alex Brush, Plus Jakarta Sans -->
+        <!-- Concert Typography: Playfair Display, Cormorant Garamond, Montserrat, Plus Jakarta Sans, Abhaya Libre, Noto Serif Sinhala -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+Sinhala:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
         <!-- Scripts -->
         @routes
         @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])
         @inertiaHead
     </head>
-    <body class="font-sans antialiased bg-[#1b1511] text-stone-800">
+    <body class="font-sans antialiased bg-[#f5f0e6] text-[#1f242d]">
         @inertia
     </body>
 </html>

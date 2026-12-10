@@ -4,23 +4,28 @@
 
 @layer utilities {
     .text-gold-foil {
-        background: linear-gradient(135deg, #d8ab43 0%, #f5dc8a 25%, #fff2bd 50%, #e8c86d 75%, #9d7318 100%);
+        background: linear-gradient(135deg, #b8924a 0%, #e5cb8d 30%, #f8e9bd 50%, #c9a157 75%, #82612b 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
 
     .border-gold-accent {
-        border-color: #d8ab43;
+        border-color: #b8924a;
     }
 
-    .paper-texture {
-        background-color: #faf8f2;
-        background-image: radial-gradient(#e8c86d 0.65px, transparent 0.65px);
-        background-size: 13px 13px;
+    .watercolor-parchment {
+        background-color: #faf6ee;
+        background-image:
+            radial-gradient(circle at 12% 10%, rgba(29, 53, 87, 0.06) 0%, transparent 40%),
+            radial-gradient(circle at 88% 15%, rgba(124, 106, 150, 0.07) 0%, transparent 42%),
+            radial-gradient(circle at 85% 88%, rgba(78, 138, 136, 0.08) 0%, transparent 45%),
+            radial-gradient(circle at 15% 85%, rgba(184, 146, 74, 0.08) 0%, transparent 42%);
     }
 
     .card-deckled {
-        box-shadow: 0 15px 35px -5px rgba(216, 171, 67, 0.12), 0 0 0 1px rgba(216, 171, 67, 0.3);
+        box-shadow:
+            0 24px 60px -15px rgba(29, 53, 87, 0.16),
+            0 0 0 1px rgba(184, 146, 74, 0.32);
     }
 }
 
@@ -28,31 +33,40 @@ html {
     scroll-behavior: smooth;
 }
 
-/* Subtle elegant scrollbar */
+/* Subtle watercolor-themed scrollbar */
 ::-webkit-scrollbar {
     width: 6px;
 }
 ::-webkit-scrollbar-track {
-    background: #f7f4ed;
+    background: #f5efe2;
 }
 ::-webkit-scrollbar-thumb {
-    background: #d8ab43;
+    background: #9e8a6c;
     border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #b88f32;
+    background: #1d3557;
 }
 
-.reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s ease; }
-.reveal-in { opacity: 1; transform: none; }
-.card-deckled { box-shadow: 0 20px 50px -10px rgba(216,171,67,.18), 0 0 0 1px rgba(216,171,67,.35) !important; }
-::-webkit-scrollbar-thumb { background: #d8ab43; }
-::-webkit-scrollbar-track { background: #f7f4ed; }
-@keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-.animate-floaty { animation: floaty 4s ease-in-out infinite; }
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.85s ease, transform 0.85s ease;
+}
+.reveal-in {
+    opacity: 1;
+    transform: none;
+}
+
+@keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+.animate-floaty {
+    animation: floaty 4.2s ease-in-out infinite;
+}
 
 /* ================= BESPOKE SINHALA TYPOGRAPHY & LIGATURE STABILIZER ================= */
-/* When in Sinhala mode or for elements with Sinhala font class */
 .lang-si,
 html[lang="si"],
 [lang="si"],
@@ -63,8 +77,6 @@ html[lang="si"],
     -webkit-font-smoothing: antialiased;
 }
 
-/* CRITICAL: Wide tracking/letter-spacing breaks Sinhala vowel kombuwas, al-lakunu and papili!
-   Force letter-spacing to normal so characters and ligatures attach flawlessly without drifting */
 .lang-si [class*="tracking-"],
 html[lang="si"] [class*="tracking-"],
 .font-sinhala [class*="tracking-"],
@@ -72,14 +84,12 @@ html[lang="si"] [class*="tracking-"],
     letter-spacing: normal !important;
 }
 
-/* Sinhala script has no casing; uppercase transforms distort Sinhala glyph tables */
 .lang-si .uppercase,
 html[lang="si"] .uppercase,
 .font-sinhala.uppercase {
     text-transform: none !important;
 }
 
-/* Ensure generous line-height so diacritics and kombuwas never collide or get clipped */
 .lang-si h1,
 .lang-si h2,
 .lang-si h3,
@@ -91,10 +101,9 @@ html[lang="si"] .uppercase,
     line-height: 1.5;
 }
 
-/* Specific font fallbacks for Sinhala across all typography helper classes */
 .lang-si .font-serif,
 .lang-si .font-display,
-.lang-si .font-script,
+.lang-si .font-card,
 .lang-si .font-sans {
     font-family: 'Abhaya Libre', 'Noto Serif Sinhala', 'Iskoola Pota', serif !important;
 }

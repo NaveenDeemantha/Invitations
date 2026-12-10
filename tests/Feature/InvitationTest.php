@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\ConcertSetting;
 use App\Models\Guest;
 use App\Models\User;
-use App\Models\WeddingSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -16,9 +16,8 @@ class InvitationTest extends TestCase
     {
         parent::setUp();
 
-        // Seed default wedding settings
-        foreach (WeddingSetting::getAll() as $k => $v) {
-            WeddingSetting::set($k, $v);
+        foreach (ConcertSetting::defaults() as $k => $v) {
+            ConcertSetting::set($k, $v);
         }
     }
 
@@ -37,8 +36,9 @@ class InvitationTest extends TestCase
     public function test_guest_specific_print_card_page_is_accessible(): void
     {
         $guest = Guest::create([
-            'name' => 'Dilshan & Family',
-            'slug' => 'dilshan-family',
+            'name' => 'Prof. Ananda Wijesekera',
+            'slug' => 'prof-ananda',
+            'guest_category' => 'Chief Guest',
             'max_guests' => 2,
         ]);
 
@@ -49,57 +49,57 @@ class InvitationTest extends TestCase
     public function test_guest_invitation_page_can_be_viewed(): void
     {
         $guest = Guest::create([
-            'name' => 'Amit Sharma & Family',
-            'slug' => 'amit-sharma-family',
-            'custom_greeting' => 'Dearest Amit & Family',
-            'max_guests' => 3,
+            'name' => 'Mr. & Mrs. Dilshan Perera',
+            'slug' => 'dilshan-perera',
+            'custom_greeting' => 'Mr. & Mrs. Dilshan Perera & Family',
+            'guest_category' => 'Parent',
+            'max_guests' => 4,
         ]);
 
         $response = $this->get("/invite/{$guest->slug}");
         $response->assertStatus(200);
 
-        // Verify that opened_at was tracked
         $this->assertNotNull($guest->fresh()->opened_at);
     }
 
     public function test_guest_can_submit_rsvp(): void
     {
         $guest = Guest::create([
-            'name' => 'Priya Sen',
-            'slug' => 'priya-sen',
-            'max_guests' => 2,
+            'name' => 'Ms. Kavindi Jayasuriya',
+            'slug' => 'kavindi-j',
+            'max_guests' => 3,
             'status' => 'pending',
         ]);
 
         $response = $this->post("/invite/{$guest->slug}/rsvp", [
             'status' => 'attending',
             'attending_count' => 2,
-            'dietary_notes' => 'Vegetarian',
+            'special_requests' => 'Aisle seating preferred',
         ]);
 
         $response->assertSessionHasNoErrors();
         $this->assertEquals('attending', $guest->fresh()->status);
         $this->assertEquals(2, $guest->fresh()->attending_count);
-        $this->assertEquals('Vegetarian', $guest->fresh()->dietary_notes);
+        $this->assertEquals('Aisle seating preferred', $guest->fresh()->special_requests);
         $this->assertNotNull($guest->fresh()->rsvp_at);
     }
 
-    public function test_guest_can_leave_a_wish(): void
+    public function test_guest_can_leave_concert_wish(): void
     {
         $guest = Guest::create([
-            'name' => 'Vikram Seth',
-            'slug' => 'vikram-seth',
+            'name' => 'Dr. Ruwantha',
+            'slug' => 'dr-ruwantha',
         ]);
 
         $response = $this->post("/invite/{$guest->slug}/wish", [
-            'guest_name' => 'Vikram Seth',
-            'message' => 'Wishing both of you a wonderful married life!',
+            'guest_name' => 'Dr. Ruwantha',
+            'message' => 'Bravo to Harmonious Academy for Harmonic Grace 2026!',
         ]);
 
         $response->assertSessionHasNoErrors();
         $this->assertDatabaseHas('wishes', [
-            'guest_name' => 'Vikram Seth',
-            'message' => 'Wishing both of you a wonderful married life!',
+            'guest_name' => 'Dr. Ruwantha',
+            'message' => 'Bravo to Harmonious Academy for Harmonic Grace 2026!',
         ]);
     }
 
@@ -109,15 +109,30 @@ class InvitationTest extends TestCase
         $response->assertRedirect('/login');
     }
 
-    public function test_authenticated_host_can_access_dashboard_and_guests(): void
+    public function test_authenticated_admin_can_access_dashboard_guests_and_settings(): void
     {
         $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->get('/dashboard');
-        $response->assertStatus(200);
+        $this->actingAs($user)->get('/dashboard')->assertStatus(200);
+        $this->actingAs($user)->get('/guests')->assertStatus(200);
+        $this->actingAs($user)->get('/settings')->assertStatus(200);
+    }
 
-        $guestResponse = $this->actingAs($user)->get('/guests');
-        $guestResponse->assertStatus(200);
+    public function test_authenticated_admin_can_update_concert_settings(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->post('/settings', [
+            'academy_name' => 'Harmonious Academy of Music, Dance & Art',
+            'concert_title' => 'HARMONIC GRACE 2026',
+            'concert_tagline' => 'Artistry in every note & gesture',
+            'concert_date' => '2026-12-27 14:00:00',
+            'concert_time' => '2.00 P.M ONWARDS',
+            'venue_name' => 'Hall De Galle',
+            'venue_address' => 'Galle, Sri Lanka',
+        ]);
+
+        $response->assertSessionHasNoErrors();
+        $this->assertEquals('Hall De Galle', ConcertSetting::get('venue_name'));
     }
 }
-

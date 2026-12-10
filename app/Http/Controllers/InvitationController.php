@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ConcertSetting;
 use App\Models\Guest;
-use App\Models\WeddingSetting;
 use App\Models\Wish;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -12,18 +12,17 @@ use Inertia\Response;
 class InvitationController extends Controller
 {
     /**
-     * Show dedicated wedding invitation card for a specific guest.
+     * Show dedicated musical concert invitation card for a specific guest.
      */
     public function show(string $slug): Response
     {
         $guest = Guest::where('slug', $slug)->firstOrFail();
 
-        // Track when guest opened their invitation
         if (is_null($guest->opened_at)) {
             $guest->update(['opened_at' => now()]);
         }
 
-        $settings = WeddingSetting::getAll();
+        $settings = ConcertSetting::getAll();
         $wishes = Wish::where('is_approved', true)
             ->latest()
             ->take(20)
@@ -38,7 +37,7 @@ class InvitationController extends Controller
     }
 
     /**
-     * Preview mode for host/admin testing.
+     * Preview mode for academy organizers / testing.
      */
     public function preview(): Response
     {
@@ -46,15 +45,16 @@ class InvitationController extends Controller
             'id' => 0,
             'name' => 'Honored Guest & Family',
             'slug' => 'sample-preview',
-            'phone' => '+919876543210',
-            'custom_greeting' => 'Respected Guest & Beloved Family',
+            'phone' => '+94771234567',
+            'custom_greeting' => 'Distinguished Guest & Family',
+            'guest_category' => 'VIP Guest',
             'max_guests' => 3,
             'status' => 'pending',
             'attending_count' => 0,
-            'dietary_notes' => null,
+            'special_requests' => null,
         ]);
 
-        $settings = WeddingSetting::getAll();
+        $settings = ConcertSetting::getAll();
         $wishes = Wish::where('is_approved', true)
             ->latest()
             ->take(20)
@@ -69,14 +69,14 @@ class InvitationController extends Controller
     }
 
     /**
-     * Render the luxury printable wedding card for physical print and PDF export.
+     * Render the printable watercolor concert invitation card for physical print and PDF export.
      */
     public function printCard(?string $slug = null): Response
     {
         $guest = $slug ? Guest::where('slug', $slug)->first() : null;
-        $settings = WeddingSetting::getAll();
-        $invitationUrl = $guest 
-            ? route('invitation.show', ['slug' => $guest->slug]) 
+        $settings = ConcertSetting::getAll();
+        $invitationUrl = $guest
+            ? route('invitation.show', ['slug' => $guest->slug])
             : route('invitation.preview');
 
         return Inertia::render('Invitation/PrintCard', [
@@ -88,7 +88,7 @@ class InvitationController extends Controller
     }
 
     /**
-     * Submit RSVP.
+     * Submit RSVP for the concert.
      */
     public function rsvp(Request $request, string $slug)
     {
@@ -96,22 +96,31 @@ class InvitationController extends Controller
 
         $validated = $request->validate([
             'status' => 'required|in:attending,declined',
-            'attending_count' => 'nullable|integer|min:0',
+            'attending_count' => 'nullable|integer|min:0|max:20',
+            'special_requests' => 'nullable|string|max:500',
             'dietary_notes' => 'nullable|string|max:500',
         ]);
 
+        $maxAllowed = max(1, (int)($guest->max_guests ?? 1));
+        $attendingCount = $validated['status'] === 'attending'
+            ? min($maxAllowed, max(1, (int)($validated['attending_count'] ?? 1)))
+            : 0;
+
+        $requestsNote = $validated['special_requests'] ?? $validated['dietary_notes'] ?? null;
+
         $guest->update([
             'status' => $validated['status'],
-            'attending_count' => $validated['status'] === 'attending' ? ($validated['attending_count'] ?? 1) : 0,
-            'dietary_notes' => $validated['dietary_notes'] ?? null,
+            'attending_count' => $attendingCount,
+            'special_requests' => $requestsNote,
+            'dietary_notes' => $requestsNote,
             'rsvp_at' => now(),
         ]);
 
-        return back()->with('success', 'Thank you! Your RSVP response has been joyfully recorded.');
+        return back()->with('success', 'Thank you! Your concert RSVP has been confirmed.');
     }
 
     /**
-     * Leave a sweet wish in the guestbook.
+     * Leave an encouraging message or wish for the academy & performers.
      */
     public function wish(Request $request, string $slug)
     {
@@ -129,6 +138,6 @@ class InvitationController extends Controller
             'is_approved' => true,
         ]);
 
-        return back()->with('success', 'Your heartwarming blessings have been posted to the couple’s guestbook!');
+        return back()->with('success', 'Thank you! Your message of encouragement has been posted to the concert guestbook.');
     }
 }

@@ -6,12 +6,12 @@ const getInitialLang = () => {
         const urlLang = urlParams.get('lang');
         if (urlLang === 'si' || urlLang === 'en') {
             if (window.localStorage) {
-                window.localStorage.setItem('wedding_lang', urlLang);
+                window.localStorage.setItem('concert_lang', urlLang);
             }
             return urlLang;
         }
         if (window.localStorage) {
-            const stored = window.localStorage.getItem('wedding_lang');
+            const stored = window.localStorage.getItem('concert_lang');
             if (stored === 'si' || stored === 'en') {
                 return stored;
             }
@@ -24,151 +24,158 @@ const currentLang = ref(getInitialLang());
 
 export const translations = {
     nav: {
-        home: { en: 'Home', si: 'මුල් පිටුව' },
-        events: { en: 'Events', si: 'උත්සව' },
+        home: { en: 'Invitation', si: 'ආරාධනය' },
+        program: { en: 'Program', si: 'වැඩසටහන' },
         venue: { en: 'Venue', si: 'ස්ථානය' },
-        rsvp: { en: 'RSVP', si: 'RSVP' },
+        rsvp: { en: 'RSVP', si: 'පැමිණීම' },
+        wishes: { en: 'Wishes', si: 'සුබ පැතුම්' },
     },
-    door: {
-        holyMatrimony: { en: 'Holy Matrimony', si: 'ශුද්ධ වූ විවාහ මංගල්‍යය' },
-        theWeddingOf: { en: 'The Wedding Of', si: 'මංගල ආරාධනය' },
-        groomName: { en: 'Buddhima', si: 'බුද්ධිම' },
-        brideName: { en: 'Shavindi', si: 'ශාවින්දි' },
-        dateText: { en: 'Tuesday, 29th December 2026', si: '2026 දෙසැම්බර් 29 අඟහරුවාදා' },
-        cordiallyInviting: { en: 'Cordially Inviting', si: 'සාදරයෙන් ඇරයුම් කරමු' },
-        openDoors: { en: 'Push to Open Doors', si: 'ආරාධනා පත්‍රය විවෘත කරන්න' },
-        skip: { en: 'Skip', si: 'ඉදිරියට' },
-        enter: { en: 'Enter', si: 'ඇතුල් වන්න' },
-        knock: { en: 'Knock', si: 'තට්ටු කරන්න' },
+    cover: {
+        presents: { en: 'Official Concert Invitation', si: 'නිල සංගීත ප්‍රසංග ආරාධනය' },
+        cordiallyInvites: { en: 'Cordially Inviting', si: 'සාදරයෙන් ආරාධනා කරමු' },
+        openEnvelope: { en: 'Open Invitation', si: 'ආරාධනා පත්‍රය විවෘත කරන්න' },
+        tapSeal: { en: 'Tap the musical seal to unveil', si: 'විවෘත කිරීමට සංගීත මුද්‍රාව මත ඔබන්න' },
+        skip: { en: 'Enter Directly', si: 'ඉදිරියට' },
     },
-    header: {
-        holyMatrimony: { en: 'The Holy Matrimony', si: 'ශුද්ධ වූ විවාහ මංගල්‍යය' },
-        subtitle: { en: 'Celebrating Love & Faith Before God', si: 'දෙවියන් වහන්සේ ඉදිරියේ ප්‍රේමය සහ විශ්වාසය එක්තැන් කරමින්' },
-        groomName: { en: 'Buddhima', si: 'බුද්ධිම' },
-        brideName: { en: 'Shavindi', si: 'ශාවින්දි' },
-        cordiallyInviting: { en: 'CORDIALLY INVITING', si: 'සාදරයෙන් ඇරයුම් කරමු' },
-        requestBlessings: { en: 'Request the honour of your presence and blessings', si: 'ඔබ සැමගේ ආශීර්වාදය සහ සහභාගීත්වය ගෞරවයෙන් අපේක්ෂා කරමු' },
-        sonOf: { en: 'SON OF', si: 'පුත්' },
-        daughterOf: { en: 'DAUGHTER OF', si: 'දියණිය' },
-        groomParents: { en: '(Late) Mr. Sumith Rodrigo & Mrs. Banduwathi', si: '(ස්වර්ගස්ථ) සුමිත් රුද්‍රිගු මහතා සහ බන්දුවතී මහත්මිය' },
-        brideParents: { en: 'Mr. Lalith Fernando & Mrs. Priska Pieris', si: 'ලලිත් ප්‍රනාන්දු මහතා සහ ප්‍රිස්කා පීරිස් මහත්මිය' },
-        month: { en: 'DECEMBER', si: 'දෙසැම්බර්' },
-        year: { en: '2026', si: '2026' },
-        day: { en: '29', si: '29' },
-        time: { en: 'TUESDAY · 4:00 PM', si: 'අඟහරුවාදා · පස්වරු 4:00' },
-        scriptureVerse: {
-            en: '“And now these three remain: faith, hope and love. But the greatest of these is love.”',
-            si: '“දැන් ඇදහිල්ල, බලාපොරොත්තුව හා ප්‍රේමය යන මේ තුන පවතී; මින් උතුම්ම ධර්මය ප්‍රේමයයි.”'
-        },
-        scriptureCitation: { en: '1 CORINTHIANS 13:13', si: '1 කොරින්ති 13:13' },
-        scrollToExplore: { en: 'SCROLL TO EXPLORE', si: 'තවදුරටත් පහළට බලන්න' },
+    hero: {
+        cordiallyInvites: { en: 'CORDIALLY INVITES', si: 'සාදරයෙන් ආරාධනා කරමු' },
+        onwards: { en: 'ONWARDS', si: 'සිට' },
+        scrollToExplore: { en: 'SCROLL FOR PROGRAMME & RSVP', si: 'වැඩසටහන සහ RSVP සඳහා පහළට' },
     },
     countdown: {
-        theBigDay: { en: 'THE BIG DAY AWAITS', si: 'මංගල දිනය උදාවන තෙක්' },
+        eyebrow: { en: 'THE CURTAIN RISES IN', si: 'ප්‍රසංගය ආරම්භ වීමට තව' },
+        heading: { en: 'Counting Down to the Overture', si: 'සුමධුර සැන්දෑව උදාවන තෙක්' },
         days: { en: 'Days', si: 'දින' },
         hours: { en: 'Hours', si: 'පැය' },
         minutes: { en: 'Minutes', si: 'මිනිත්තු' },
         seconds: { en: 'Seconds', si: 'තත්පර' },
-        untilWeSay: { en: 'Until We Say "I Do" Before God', si: 'අප දෙවියන් වහන්සේ ඉදිරියේ එක්වන ඒ සුබ මොහොත දක්වා' },
     },
-    events: {
-        celebrateWithUs: { en: 'Celebrate With Us', si: 'අප හා එක්වන්න' },
-        weddingEvents: { en: 'Wedding Events', si: 'විවාහ මංගල උත්සවය' },
-        weddingMass: { en: 'THE WEDDING MASS', si: 'ශුද්ධ වූ මංගල දිව්‍ය පූජාව' },
-        massDate: { en: '29th December 2026', si: '2026 දෙසැම්බර් 29' },
-        massTime: { en: '4:00 PM', si: 'පස්වරු 4:00' },
-        massVenue: { en: "St. Sebastian's Church, Moratuwa", si: 'මොරටුව ශාන්ත සෙබස්තියන් දේවස්ථානය' },
-        reception: { en: 'THE RECEPTION', si: 'මංගල සාදය' },
-        receptionDate: { en: '29th December 2026', si: '2026 දෙසැම්බර් 29' },
-        receptionTime: { en: '6:30 PM to 12:00 AM', si: 'පස්වරු 6:30 සිට රාත්‍රී 12:00 දක්වා' },
-        receptionVenue: { en: 'Vinrich Lake Resort, Piliyandala', si: 'පිළියන්දල වින්රිච් ලේක් රිසෝට්' },
+    program: {
+        eyebrow: { en: 'AN AFTERNOON OF MELODY & MOTION', si: 'සංගීතය, නර්තනය සහ කලාවේ සුසංයෝගය' },
+        heading: { en: 'Concert Programme', si: 'ප්‍රසංග වැඩසටහන' },
+        subtitle: {
+            en: 'Experience a curated showcase of classical recitals, orchestral harmony, and graceful choreography performed by our academy artistes.',
+            si: 'අප ඇකඩමියේ දක්ෂ සිසුන් හා ආචාර්යවරුන් ඉදිරිපත් කරන ශාස්ත්‍රීය සංගීතය, නර්තනය සහ කලා නිර්මාණ රසවිඳින්න.',
+        },
     },
     venue: {
-        theSetting: { en: 'The Setting', si: 'ස්ථානයන්' },
-        weddingVenue: { en: 'Wedding Venue', si: 'මංගල උත්සව ස්ථාන' },
-        ceremonyReception: { en: 'Ceremony & Reception', si: 'දිව්‍ය පූජාව සහ මංගල සාදය' },
-        venueName: { en: "St. Sebastian's Church & Vinrich Lake Resort", si: 'ශාන්ත සෙබස්තියන් දේවස්ථානය සහ වින්රිච් ලේක් රිසෝට්' },
-        venueAddress: { en: 'Moratuwa & Piliyandala, Sri Lanka', si: 'මොරටුව සහ පිළියන්දල, ශ්‍රී ලංකාව' },
-        description: {
-            en: "We warmly welcome you to St. Sebastian's Church in Moratuwa for the Wedding Mass at 4:00 PM, followed by the Wedding Reception at Vinrich Lake Resort, Piliyandala from 6:30 PM to 12:00 AM.",
-            si: "2026 දෙසැම්බර් 29 දින පස්වරු 4:00 ට මොරටුව ශාන්ත සෙබස්තියන් දේවස්ථානයේදී පැවැත්වෙන ශුද්ධ වූ මංගල දිව්‍ය පූජාවටත්, ඉන් අනතුරුව පස්වරු 6:30 සිට පිළියන්දල වින්රිච් ලේක් රිසෝට් හිදී පැවැත්වෙන මංගල සාදයටත් ඔබ සැමට සාදරයෙන් ආරාධනා කරමු."
-        },
+        eyebrow: { en: 'THE CONCERT HALL', si: 'ප්‍රසංග ශාලාව' },
+        heading: { en: 'Venue & Directions', si: 'ස්ථානය සහ මාර්ගෝපදේශය' },
+        auditorium: { en: 'Performance Auditorium', si: 'ප්‍රධාන ප්‍රසංග ශාලාව' },
         getDirections: { en: 'Get Driving Directions ↗', si: 'මාර්ග උපදෙස් ලබාගන්න ↗' },
         openInMaps: { en: 'Open in Maps', si: 'සිතියම බලන්න' },
-        interactiveNav: { en: 'Interactive Navigation', si: 'සිතියම් මාර්ගෝපදේශය' },
+        interactiveNav: { en: 'Interactive Google Map', si: 'සිතියම් මාර්ගෝපදේශය' },
+        doorsNote: {
+            en: 'Doors open 30 minutes prior to the concert. Guests are kindly requested to be seated before 2.00 P.M.',
+            si: 'ප්‍රසංගය ආරම්භ වීමට මිනිත්තු 30 කට පෙර ශාලාව විවෘත කෙරේ. කරුණාකර පස්වරු 2.00 ට පෙර අසුන් ගන්න.',
+        },
     },
     rsvp: {
-        kindlyReply: { en: 'Kindly Reply', si: 'ඔබගේ පැමිණීම දන්වන්න' },
-        willYouJoin: { en: 'Will You Join Us?', si: 'ඔබ අප හා එක්වන්නේද?' },
-        subtitle: { en: 'We joyfully await your presence. Please let us know if you will be celebrating with us.', si: 'ඔබගේ පැමිණීම අපි ඉමහත් සතුටින් අපේක්ෂා කරමු. ඔබගේ සහභාගීත්වය කාරුණිකව දන්වන්න.' },
-        respondBy: { en: 'Kindly respond by 1st December 2026', si: 'කරුණාකර 2026 දෙසැම්බර් 1 දිනට පෙර දන්වන්න' },
+        eyebrow: { en: 'KINDLY REPLY', si: 'ඔබගේ පැමිණීම දන්වන්න' },
+        heading: { en: 'Reserve Your Seats', si: 'ඔබගේ ආසන වෙන් කරගන්න' },
+        subtitle: {
+            en: 'Your presence will inspire our young musicians, dancers, and artists. Kindly confirm your attendance.',
+            si: 'අපගේ තරුණ කලාකරුවන් දිරිමත් කිරීමට ඔබගේ පැමිණීම ඉමහත් ශක්තියකි. කරුණාකර ඔබගේ සහභාගීත්වය තහවුරු කරන්න.',
+        },
+        respondBy: { en: (deadline) => `Kindly respond by ${deadline}`, si: (deadline) => `කරුණාකර ${deadline} දිනට පෙර දන්වන්න` },
         reservedFor: { en: 'Invitation Reserved For', si: 'ආරාධනය වෙන් කර ඇත' },
-        reservedForCount: { en: (n) => `Reserved for up to ${n} ${n > 1 ? 'guests' : 'guest'}`, si: (n) => `අමුත්තන් ${n} දෙනෙකු සඳහා ආරාධිතයි` },
+        reservedForCount: {
+            en: (n) => `Reserved for up to ${n} ${n > 1 ? 'seats' : 'seat'}`,
+            si: (n) => `ආසන ${n} ක් දක්වා වෙන් කර ඇත`,
+        },
         willYouAttend: { en: 'Will you be attending?', si: 'ඔබ සහභාගී වන්නේද?' },
-        joyfullyAccept: { en: 'Joyfully Accept', si: 'සතුටින් සහභාගී වෙමි' },
-        regretfullyDecline: { en: 'Regretfully Decline', si: 'සහභාගී විය නොහැක' },
-        sendRsvp: { en: 'Send RSVP', si: 'RSVP තහවුරු කරන්න' },
-        recording: { en: 'Recording RSVP...', si: 'තහවුරු කරමින්...' },
-        confirmedAttending: { en: 'Response Confirmed: Joyfully Accepting', si: 'තහවුරු කරන ලදී: සතුටින් සහභාගී වෙමි' },
-        confirmedDeclined: { en: 'Response Confirmed: Regretfully Declining', si: 'තහවුරු කරන ලදී: සහභාගී විය නොහැක' },
-        attendingMessage: { en: "We are truly honored that you will be joining us. We look forward to celebrating together in God's grace!", si: 'ඔබ අප හා එක්වීම අපට ඉමහත් ගෞරවයකි. දෙවියන් වහන්සේගේ ආශීර්වාදය මැද ඔබ සමඟ සමරන්නට බලාපොරොත්තු වෙමු!' },
-        declinedMessage: { en: 'We regret you cannot be with us in person, but your warm prayers and blessings will remain in our hearts.', si: 'ඔබට අප හා එක්වීමට නොහැකි වීම පිළිබඳ කනගාටු වන අතර, ඔබගේ ආශීර්වාදය සහ ප්‍රාර්ථනා අප හදවත් තුළ සදා රැඳෙනු ඇත.' },
-        changeResponse: { en: 'Change RSVP response', si: 'පිළිතුර වෙනස් කරන්න' },
-        contactInquiries: { en: 'For inquiries or RSVP assistance:', si: 'විමසීම් හෝ වැඩිදුර තොරතුරු සඳහා අමතන්න:' },
+        joyfullyAccept: { en: 'Delighted to Attend', si: 'සතුටින් සහභාගී වෙමි' },
+        regretfullyDecline: { en: 'Unable to Attend', si: 'සහභාගී විය නොහැක' },
+        numberOfSeats: { en: 'Number of Seats Required', si: 'අවශ්‍ය ආසන සංඛ්‍යාව' },
+        specialRequests: { en: 'Seating or Accessibility Notes (Optional)', si: 'විශේෂ ආසන හෝ ඉල්ලීම් (අත්‍යවශ්‍ය නොවේ)' },
+        specialPlaceholder: { en: 'e.g. Aisle seat, wheelchair access, family seating...', si: 'උදා: විශේෂ ආසන අවශ්‍යතා ඇත්නම් සඳහන් කරන්න...' },
+        sendRsvp: { en: 'Confirm Attendance', si: 'පැමිණීම තහවුරු කරන්න' },
+        recording: { en: 'Confirming...', si: 'තහවුරු කරමින්...' },
+        confirmedAttending: { en: 'Seats Confirmed — See You at the Concert!', si: 'ආසන තහවුරු කරන ලදී — ප්‍රසංගයේදී හමුවෙමු!' },
+        confirmedDeclined: { en: 'Response Recorded — We Will Miss You', si: 'පිළිතුර සටහන් කරන ලදී' },
+        attendingMessage: {
+            en: 'We are truly delighted that you will join us at Hall De Galle for an unforgettable afternoon of artistry.',
+            si: 'හෝල් ඩි ගෝල් හි පැවැත්වෙන මෙම සංගීත ප්‍රසංගයට ඔබ සහභාගී වීම අපට ඉමහත් සතුටකි.',
+        },
+        declinedMessage: {
+            en: 'Thank you for letting us know. We warmly appreciate your continued support for Harmonious Academy.',
+            si: 'දැනුම් දීම පිළිබඳ ස්තූතියි. හාමෝනියස් ඇකඩමිය වෙත ඔබ දක්වන සහයෝගය අපි ඉතා අගය කරමු.',
+        },
+        changeResponse: { en: 'Update RSVP response', si: 'පිළිතුර වෙනස් කරන්න' },
+        contactInquiries: { en: 'For concert inquiries or seating assistance:', si: 'විමසීම් හෝ ආසන පිළිබඳ වැඩිදුර තොරතුරු සඳහා:' },
         call: { en: 'Call', si: 'ඇමතුම්' },
         whatsapp: { en: 'WhatsApp', si: 'WhatsApp' },
     },
+    wishes: {
+        eyebrow: { en: 'APPLAUSE & ENCOURAGEMENT', si: 'සුබ පැතුම් සහ දිරිගැන්වීම්' },
+        heading: { en: 'Concert Guestbook', si: 'ප්‍රේක්ෂක සුබ පැතුම් පොත' },
+        subtitle: {
+            en: 'Leave a note of encouragement for the students, performers, and faculty of Harmonious Academy.',
+            si: 'හාමෝනියස් ඇකඩමියේ සිසුන්, කලාකරුවන් සහ ආචාර්ය මණ්ඩලය වෙනුවෙන් ඔබගේ සුබ පැතුම් එක් කරන්න.',
+        },
+        yourName: { en: 'Your Name', si: 'ඔබගේ නම' },
+        namePlaceholder: { en: 'Enter your name...', si: 'ඔබගේ නම ඇතුළත් කරන්න...' },
+        yourMessage: { en: 'Message for the Performers & Academy', si: 'ඔබගේ සුබ පැතුම' },
+        messagePlaceholder: {
+            en: 'Wishing every young musician, dancer, and artist a radiant performance at Harmonic Grace 2026...',
+            si: 'හාමෝනික් ග්‍රේස් 2026 ප්‍රසංගය අති සාර්ථක වේවායි සුබ පතමු...',
+        },
+        submit: { en: 'Post Encouragement', si: 'සුබ පැතුම එක් කරන්න' },
+        submitting: { en: 'Posting...', si: 'එක් කරමින්...' },
+        empty: { en: 'Be the first to share words of applause and encouragement.', si: 'පළමු සුබ පැතුම එක් කරන්න.' },
+    },
     footer: {
-        saveTheDate: { en: 'SAVE THE DATE', si: 'මංගල දිනය' },
-        thankYou: { en: 'Thank you for being part of our special day.', si: 'අපගේ විශේෂ දිනයේ කොටස්කරුවෙකු වීම පිළිබඳ ඔබට ස්තූතියි.' },
-        withBlessings: { en: 'With blessings and gratitude', si: 'ආශීර්වාදය සහ ගෞරවය සමඟින්' },
+        saveTheDate: { en: 'SAVE THE DATE', si: 'දිනය සටහන් කරගන්න' },
+        thankYou: { en: 'Thank you for celebrating music, dance, and art with us.', si: 'සංගීතය, නර්තනය සහ කලාව අප සමඟ සැමරීම පිළිබඳ ස්තූතියි.' },
+        presentedBy: { en: 'Presented with gratitude by', si: 'ගෞරවයෙන් ඉදිරිපත් කරන්නේ' },
     },
     scroll: {
         scroll: { en: 'Scroll', si: 'පහළට' },
-    }
+    },
 };
 
 export const sinhalaMonths = {
     1: 'ජනවාරි', 2: 'පෙබරවාරි', 3: 'මාර්තු', 4: 'අප්‍රේල්',
     5: 'මැයි', 6: 'ජූනි', 7: 'ජූලි', 8: 'අගෝස්තු',
-    9: 'සැප්තැම්බර්', 10: 'ඔක්තෝබර්', 11: 'නොවැම්බර්', 12: 'දෙසැම්බර්'
+    9: 'සැප්තැම්බර්', 10: 'ඔක්තෝබර්', 11: 'නොවැම්බර්', 12: 'දෙසැම්බර්',
 };
 
 export const englishMonths = {
     1: 'JANUARY', 2: 'FEBRUARY', 3: 'MARCH', 4: 'APRIL',
     5: 'MAY', 6: 'JUNE', 7: 'JULY', 8: 'AUGUST',
-    9: 'SEPTEMBER', 10: 'OCTOBER', 11: 'NOVEMBER', 12: 'DECEMBER'
+    9: 'SEPTEMBER', 10: 'OCTOBER', 11: 'NOVEMBER', 12: 'DECEMBER',
 };
 
 export const sinhalaDays = {
     0: 'ඉරිදා', 1: 'සඳුදා', 2: 'අඟහරුවාදා', 3: 'බදාදා',
-    4: 'බ්‍රහස්පතින්දා', 5: 'සිකුරාදා', 6: 'සෙනසුරාදා'
+    4: 'බ්‍රහස්පතින්දා', 5: 'සිකුරාදා', 6: 'සෙනසුරාදා',
 };
 
 export const englishDays = {
     0: 'SUNDAY', 1: 'MONDAY', 2: 'TUESDAY', 3: 'WEDNESDAY',
-    4: 'THURSDAY', 5: 'FRIDAY', 6: 'SATURDAY'
+    4: 'THURSDAY', 5: 'FRIDAY', 6: 'SATURDAY',
 };
 
 const formatSingleTimeSinhala = (str) => {
     if (!str) return '';
     const s = str.trim();
-    if (/12(?::00)?\s*AM/i.test(s)) return 'මධ්‍යම රාත්‍රී 12:00';
-    if (/12(?::00)?\s*PM/i.test(s)) return 'මධ්‍යාහ්න 12:00';
+    const hasOnwards = /onwards/i.test(s);
+    const cleaned = s.replace(/onwards/i, '').replace(/p\.m\.?/i, 'PM').replace(/a\.m\.?/i, 'AM').trim();
 
-    const pmMatch = s.match(/(\d{1,2}(?::\d{2})?)\s*PM/i);
+    let result = cleaned;
+    const pmMatch = cleaned.match(/(\d{1,2}(?:[.:]\d{2})?)\s*PM/i);
     if (pmMatch) {
         const hour = parseInt(pmMatch[1], 10);
         const prefix = hour >= 7 && hour < 12 ? 'රාත්‍රී' : 'පස්වරු';
-        return `${prefix} ${pmMatch[1]}`;
+        result = `${prefix} ${pmMatch[1]}`;
+    } else {
+        const amMatch = cleaned.match(/(\d{1,2}(?:[.:]\d{2})?)\s*AM/i);
+        if (amMatch) {
+            result = `පෙරවරු ${amMatch[1]}`;
+        }
     }
 
-    const amMatch = s.match(/(\d{1,2}(?::\d{2})?)\s*AM/i);
-    if (amMatch) {
-        return `පෙරවරු ${amMatch[1]}`;
-    }
-
-    return s.replace(/PM/gi, 'පස්වරු').replace(/AM/gi, 'පෙරවරු');
+    return hasOnwards ? `${result} සිට` : result;
 };
 
 export const formatTimeSinhala = (timeStr) => {
@@ -183,30 +190,39 @@ export const formatTimeSinhala = (timeStr) => {
     return formatSingleTimeSinhala(res);
 };
 
-export const parseDateParts = (dateString = '2026-12-29 16:00:00') => {
+export const parseDateParts = (dateString = '2026-12-27 14:00:00') => {
+    const fallback = {
+        day: '27',
+        dayOrdinalEn: '27TH',
+        monthNum: '12',
+        year: '2026',
+        shortYear: '26',
+        monthEn: 'DECEMBER',
+        monthSi: 'දෙසැම්බර්',
+        dayOfWeekEn: 'SUNDAY',
+        dayOfWeekSi: 'ඉරිදා',
+        cardDateEn: '27TH DECEMBER 2026',
+        cardDateSi: '2026 දෙසැම්බර් 27',
+        fullEn: 'Sunday, 27th December 2026',
+        fullSi: '2026 දෙසැම්බර් 27 ඉරිදා',
+    };
+
     try {
-        const cleaned = (dateString || '2026-12-29').replace(/-/g, '/');
+        const cleaned = (dateString || '2026-12-27 14:00:00').replace(/-/g, '/');
         const d = new Date(cleaned);
         if (isNaN(d.getTime())) {
-            return {
-                day: '29',
-                year: '2026',
-                monthEn: 'DECEMBER',
-                monthSi: 'දෙසැම්බර්',
-                dayOfWeekEn: 'TUESDAY',
-                dayOfWeekSi: 'අඟහරුවාදා',
-                fullEn: 'Tuesday, 29th December 2026',
-                fullSi: '2026 දෙසැම්බර් 29 අඟහරුවාදා',
-            };
+            return fallback;
         }
-        const day = String(d.getDate());
+        const dayNum = d.getDate();
+        const day = String(dayNum);
         const year = String(d.getFullYear());
+        const shortYear = year.slice(-2);
         const mIdx = d.getMonth() + 1;
         const wIdx = d.getDay();
         const monthEn = englishMonths[mIdx] || 'DECEMBER';
         const monthSi = sinhalaMonths[mIdx] || 'දෙසැම්බර්';
-        const dayOfWeekEn = englishDays[wIdx] || 'TUESDAY';
-        const dayOfWeekSi = sinhalaDays[wIdx] || 'අඟහරුවාදා';
+        const dayOfWeekEn = englishDays[wIdx] || 'SUNDAY';
+        const dayOfWeekSi = sinhalaDays[wIdx] || 'ඉරිදා';
 
         const suffix = (n) => {
             if (n >= 11 && n <= 13) return 'th';
@@ -218,55 +234,42 @@ export const parseDateParts = (dateString = '2026-12-29 16:00:00') => {
             }
         };
 
-        const monthNameProper = ['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()];
-        const fullEn = `${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][wIdx]}, ${day}${suffix(d.getDate())} ${monthNameProper} ${year}`;
+        const ord = `${day}${suffix(dayNum)}`;
+        const monthNameProper = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()];
+        const fullEn = `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][wIdx]}, ${ord} ${monthNameProper} ${year}`;
         const fullSi = `${year} ${monthSi} ${day} ${dayOfWeekSi}`;
 
         return {
             day,
+            dayOrdinalEn: ord.toUpperCase(),
+            monthNum: String(mIdx).padStart(2, '0'),
             year,
+            shortYear,
             monthEn,
             monthSi,
             dayOfWeekEn,
             dayOfWeekSi,
+            cardDateEn: `${ord.toUpperCase()} ${monthEn} ${year}`,
+            cardDateSi: `${year} ${monthSi} ${day}`,
             fullEn,
             fullSi,
         };
     } catch (_) {
-        return {
-            day: '29',
-            year: '2026',
-            monthEn: 'DECEMBER',
-            monthSi: 'දෙසැම්බර්',
-            dayOfWeekEn: 'TUESDAY',
-            dayOfWeekSi: 'අඟහරුවාදා',
-            fullEn: 'Tuesday, 29th December 2026',
-            fullSi: '2026 දෙසැම්බර් 29 අඟහරුවාදා',
-        };
+        return fallback;
     }
 };
 
 export const translateVenueName = (name) => {
     if (!name) return '';
     const lower = name.toLowerCase();
-    if (lower.includes('sebastian')) return 'ශාන්ත සෙබස්තියන් දේවස්ථානය';
-    if (lower.includes('vinrich')) return 'වින්රිච් ලේක් රිසෝට්';
-    if (lower.includes('mary')) return 'ශාන්ත මරියා දේවස්ථානය';
+    if (lower.includes('hall de galle')) return 'හෝල් ඩි ගෝල් (Hall De Galle)';
     return name;
 };
 
 export const translateAddress = (addr) => {
     if (!addr) return '';
     const lower = addr.toLowerCase();
-    if (lower.includes('moratuwa') && (lower.includes('duwawatta') || lower.includes('piliyandala'))) {
-        return 'මොරටුව, ශ්‍රී ලංකාව සහ නො. 18/3, දූවවත්ත පාර, පිළියන්දල';
-    }
-    if (lower.includes('duwawatta') || lower.includes('piliyandala')) {
-        return 'නො. 18/3, දූවවත්ත පාර, පිළියන්දල';
-    }
-    if (lower.includes('moratuwa')) {
-        return 'මොරටුව, ශ්‍රී ලංකාව';
-    }
+    if (lower.includes('galle')) return 'ගාල්ල, ශ්‍රී ලංකාව';
     return addr;
 };
 
@@ -281,7 +284,6 @@ const applyDomLanguage = (lang) => {
     }
 };
 
-// Initialize DOM lang
 if (typeof window !== 'undefined') {
     applyDomLanguage(currentLang.value);
 }
@@ -297,7 +299,7 @@ export function useLanguage() {
         currentLang.value = lang;
         applyDomLanguage(lang);
         if (typeof window !== 'undefined' && window.localStorage) {
-            window.localStorage.setItem('wedding_lang', lang);
+            window.localStorage.setItem('concert_lang', lang);
         }
     };
 

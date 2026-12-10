@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ConcertSetting;
 use App\Models\Guest;
-use App\Models\WeddingSetting;
 use App\Models\Wish;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -11,7 +11,7 @@ use Inertia\Response;
 class DashboardController extends Controller
 {
     /**
-     * Display the main admin wedding command center.
+     * Display the main academy concert command center.
      */
     public function index(): Response
     {
@@ -34,7 +34,7 @@ class DashboardController extends Controller
             ->take(6)
             ->get();
 
-        $settings = WeddingSetting::getAll();
+        $settings = ConcertSetting::getAll();
 
         return Inertia::render('Dashboard', [
             'metrics' => $metrics,
