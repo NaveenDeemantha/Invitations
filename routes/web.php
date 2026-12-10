@@ -1,15 +1,15 @@
 <?php
 
+use App\Http\Controllers\ConcertSettingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\WeddingSettingController;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Public Wedding Invitation Routes
+| Public Musical Concert Invitation Routes
 |--------------------------------------------------------------------------
 */
 Route::get('/', [InvitationController::class, 'preview'])->name('home');
@@ -22,22 +22,22 @@ Route::post('/invite/{slug}/wish', [InvitationController::class, 'wish'])->name(
 
 /*
 |--------------------------------------------------------------------------
-| Authenticated Admin Dashboard Routes
+| Authenticated Academy Admin Portal Routes
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Guest Management
+    // Guest & Invitee Management
     Route::get('/guests', [GuestController::class, 'index'])->name('guests.index');
     Route::post('/guests', [GuestController::class, 'store'])->name('guests.store');
     Route::post('/guests/bulk', [GuestController::class, 'bulkStore'])->name('guests.bulk');
     Route::put('/guests/{guest}', [GuestController::class, 'update'])->name('guests.update');
     Route::delete('/guests/{guest}', [GuestController::class, 'destroy'])->name('guests.destroy');
 
-    // Wedding Settings
-    Route::get('/settings', [WeddingSettingController::class, 'index'])->name('settings.index');
-    Route::post('/settings', [WeddingSettingController::class, 'update'])->name('settings.update');
+    // Concert Settings & Programme
+    Route::get('/settings', [ConcertSettingController::class, 'index'])->name('settings.index');
+    Route::post('/settings', [ConcertSettingController::class, 'update'])->name('settings.update');
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

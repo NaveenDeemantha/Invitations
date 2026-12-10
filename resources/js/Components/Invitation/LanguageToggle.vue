@@ -1,47 +1,27 @@
 <template>
-    <div class="fixed top-4 left-4 z-[60]">
+    <div class="fixed top-3 left-3 sm:top-4 sm:left-4 z-[60]">
         <div
-            class="flex items-center p-1 rounded-full bg-white/95 hover:bg-white text-stone-800 shadow-md border border-[#d8ab43]/60 backdrop-blur-md transition-all select-none"
+            class="flex items-center p-0.5 sm:p-1 rounded-full bg-[#0f1826]/88 text-[#faf6ee] shadow-md border border-[#e3c37b]/40 backdrop-blur-md select-none"
             role="group"
             aria-label="Language selection"
         >
-            <!-- Language Icon -->
-            <div class="pl-2 pr-1 text-gold-700 hidden xs:flex items-center">
-                <svg class="w-3.5 h-3.5 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="2" y1="12" x2="22" y2="12"></line>
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
-            </div>
-
-            <!-- English Option -->
             <button
                 type="button"
                 @click="setLanguage('en')"
                 :class="[
-                    'px-2.5 py-1 rounded-full font-serif text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all cursor-pointer',
-                    !isSinhala
-                        ? 'bg-[#ad2c51] text-gold-100 shadow-sm ring-1 ring-[#d8ab43]/70'
-                        : 'text-stone-600 hover:text-[#ad2c51]'
+                    'px-2.5 sm:px-3 py-1 rounded-full font-card text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] transition-all cursor-pointer',
+                    !isSinhala ? 'bg-[#e3c37b] text-[#0f1826]' : 'text-[#d7d0c4] hover:text-white'
                 ]"
-                title="Switch to English"
-                aria-label="English language"
             >
                 EN
             </button>
-
-            <!-- Sinhala Option -->
             <button
                 type="button"
                 @click="setLanguage('si')"
                 :class="[
-                    'px-2.5 py-1 rounded-full font-serif text-[11px] sm:text-xs font-bold tracking-normal transition-all cursor-pointer',
-                    isSinhala
-                        ? 'bg-[#ad2c51] text-gold-100 shadow-sm ring-1 ring-[#d8ab43]/70'
-                        : 'text-stone-600 hover:text-[#ad2c51]'
+                    'px-2.5 sm:px-3 py-1 rounded-full font-serif text-[11px] sm:text-xs font-bold transition-all cursor-pointer',
+                    isSinhala ? 'bg-[#e3c37b] text-[#0f1826]' : 'text-[#d7d0c4] hover:text-white'
                 ]"
-                title="සිංහල භාෂාවට මාරු වන්න"
-                aria-label="Sinhala language"
             >
                 සිංහල
             </button>

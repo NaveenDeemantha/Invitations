@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\ConcertSetting;
 use App\Models\Guest;
 use App\Models\User;
-use App\Models\WeddingSetting;
 use App\Models\Wish;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -13,84 +13,99 @@ use Illuminate\Support\Facades\Schema;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database.
+     * Seed the application's database for Harmonic Grace 2026.
      */
     public function run(): void
     {
         Schema::disableForeignKeyConstraints();
 
         // Admin User
-        User::firstOrCreate(
-            ['email' => 'admin@wedding.com'],
+        User::updateOrCreate(
+            ['email' => 'admin@harmoniousacademy.com'],
             [
-                'name' => 'Wedding Host',
+                'name' => 'Academy Director',
                 'password' => Hash::make('password'),
             ]
         );
 
-        // Reset settings
-        WeddingSetting::truncate();
-        foreach (WeddingSetting::getAll() as $key => $val) {
-            WeddingSetting::set($key, $val);
+        // Reset concert settings to Harmonic Grace 2026 defaults
+        ConcertSetting::truncate();
+        foreach (ConcertSetting::defaults() as $key => $val) {
+            ConcertSetting::set($key, $val);
         }
 
-        // Clean and reseed sample guests
+        // Clean and reseed sample concert invitees & audience wishes
         Wish::truncate();
         Guest::truncate();
 
         Schema::enableForeignKeyConstraints();
 
         $guest1 = Guest::create([
-            'name' => 'Mr & Mrs Silva',
-            'slug' => 'mr-mrs-silva',
+            'name' => 'Prof. & Mrs. Ananda Wijesekera',
+            'slug' => 'prof-ananda-wijesekera',
             'phone' => '+94771234567',
-            'custom_greeting' => 'MR & MRS SILVA',
-            'max_guests' => 2,
-            'status' => 'pending',
-            'attending_count' => 1,
-            'dietary_notes' => null,
-            'notes' => 'Close family friends',
-            'opened_at' => now()->subHours(2),
-        ]);
-
-        $guest2 = Guest::create([
-            'name' => 'Dr. & Mrs. Roshan Rodrigo',
-            'slug' => 'roshan-rodrigo',
-            'phone' => '+94719876543',
-            'custom_greeting' => 'DR. & MRS. ROSHAN RODRIGO',
+            'custom_greeting' => 'Chief Guest — Prof. & Mrs. Ananda Wijesekera',
+            'guest_category' => 'Chief Guest',
             'max_guests' => 2,
             'status' => 'attending',
             'attending_count' => 2,
-            'notes' => 'Family physician',
+            'notes' => 'Front row reserved seating',
             'opened_at' => now()->subDays(1),
-            'rsvp_at' => now()->subHours(8),
+            'rsvp_at' => now()->subHours(10),
+        ]);
+
+        $guest2 = Guest::create([
+            'name' => 'Mr. & Mrs. Dilshan Perera',
+            'slug' => 'mr-mrs-dilshan-perera',
+            'phone' => '+94719876543',
+            'custom_greeting' => 'Mr. & Mrs. Dilshan Perera & Family',
+            'guest_category' => 'Parent',
+            'max_guests' => 4,
+            'status' => 'pending',
+            'attending_count' => 0,
+            'notes' => 'Violin ensemble parent',
+            'opened_at' => now()->subHours(3),
         ]);
 
         $guest3 = Guest::create([
-            'name' => 'Rev. Fr. Jude Peiris',
-            'slug' => 'fr-jude-peiris',
+            'name' => 'Ms. Kavindi Jayasuriya',
+            'slug' => 'kavindi-jayasuriya',
             'phone' => '+94773344556',
-            'custom_greeting' => 'REV. FR. JUDE PEIRIS',
-            'max_guests' => 1,
+            'custom_greeting' => 'Ms. Kavindi Jayasuriya',
+            'guest_category' => 'VIP Guest',
+            'max_guests' => 2,
             'status' => 'attending',
-            'attending_count' => 1,
-            'notes' => 'Officiating Priest',
-            'opened_at' => now()->subDays(1),
-            'rsvp_at' => now()->subHours(12),
+            'attending_count' => 2,
+            'special_requests' => 'Aisle seating preferred',
+            'notes' => 'Guest Choreographer & Alumni',
+            'opened_at' => now()->subDays(2),
+            'rsvp_at' => now()->subHours(6),
         ]);
 
-        // Sample wishes
+        $guest4 = Guest::create([
+            'name' => 'Dr. Ruwantha & Family',
+            'slug' => 'dr-ruwantha-family',
+            'phone' => '+94764455667',
+            'custom_greeting' => 'Dr. Ruwantha & Family',
+            'guest_category' => 'Patron',
+            'max_guests' => 3,
+            'status' => 'pending',
+            'attending_count' => 0,
+            'notes' => 'Academy Arts Patron',
+        ]);
+
+        // Sample audience wishes & applause
         Wish::create([
             'guest_id' => $guest1->id,
-            'guest_name' => 'Mr & Mrs Silva',
-            'message' => 'May the Lord abundantly bless your marriage with endless joy, peace, and health! Buddhima & Shavindi, you both look so radiant together.',
+            'guest_name' => 'Prof. Ananda Wijesekera',
+            'message' => 'Warmest congratulations to Harmonious Academy on Harmonic Grace 2026! Looking forward to a truly inspiring afternoon of music, dance, and artistry at Hall De Galle.',
             'is_approved' => true,
         ]);
 
         Wish::create([
             'guest_id' => $guest3->id,
-            'guest_name' => 'Rev. Fr. Jude Peiris',
-            'message' => 'May God unite your hearts in Holy Matrimony and guide your steps every day of your shared life. Prayers and blessings for Buddhima and Shavindi.',
+            'guest_name' => 'Kavindi Jayasuriya',
+            'message' => 'Bravo to all the dedicated students and teachers preparing for the big stage! May every note and gesture shine with grace and passion.',
             'is_approved' => true,
         ]);
     }

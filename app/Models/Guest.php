@@ -16,10 +16,12 @@ class Guest extends Model
         'slug',
         'phone',
         'custom_greeting',
+        'guest_category',
         'max_guests',
         'status',
         'attending_count',
         'dietary_notes',
+        'special_requests',
         'notes',
         'opened_at',
         'rsvp_at',
@@ -67,18 +69,24 @@ class Guest extends Model
     public function getWhatsappUrlAttribute(): string
     {
         $phone = preg_replace('/[^0-9]/', '', (string)$this->phone);
-        $bride = WeddingSetting::get('bride_name', 'Shavindi');
-        $groom = WeddingSetting::get('groom_name', 'Buddhima');
+        $settings = ConcertSetting::getAll();
         $greeting = $this->custom_greeting ?: $this->name;
-        
-        $defaultTemplate = "Dear :greeting,\n\nTogether with our families, we cordially invite you to celebrate the Holy Matrimony of :groom & :bride on Tuesday, 29th December 2026.\n\nWedding Mass: 4:00 PM at St. Sebastian's Church, Moratuwa.\nFollowed by the Reception from 6:30 PM to 12:00 AM at Vinrich Lake Resort, Piliyandala.\n\nPlease find your exclusive, personalized invitation card here:\n:link\n\nKindly RSVP (Buddhima - 0718626389). We joyfully await your presence and prayers!\n\nWarm regards,\nThe Rodrigo & Fernando Families";
-        $template = WeddingSetting::get('whatsapp_template', $defaultTemplate);
 
+        $template = $settings['whatsapp_template'] ?? ConcertSetting::defaults()['whatsapp_template'];
         $link = url("/invite/{$this->slug}?lang=en");
 
         $message = str_replace(
-            [':greeting', ':name', ':bride', ':groom', ':link'],
-            [$greeting, $this->name, $bride, $groom, $link],
+            [':greeting', ':name', ':academy', ':concert', ':date', ':time', ':venue', ':link'],
+            [
+                $greeting,
+                $this->name,
+                $settings['academy_name'] ?? 'Harmonious Academy of Music, Dance & Art',
+                $settings['concert_title'] ?? 'HARMONIC GRACE 2026',
+                '27th December 2026',
+                $settings['concert_time'] ?? '2.00 P.M ONWARDS',
+                $settings['venue_name'] ?? 'Hall De Galle',
+                $link,
+            ],
             $template
         );
 
@@ -90,18 +98,24 @@ class Guest extends Model
     public function getWhatsappUrlSiAttribute(): string
     {
         $phone = preg_replace('/[^0-9]/', '', (string)$this->phone);
-        $bride = 'ශාවින්දි';
-        $groom = 'බුද්ධිම';
+        $settings = ConcertSetting::getAll();
         $greeting = $this->custom_greeting ?: $this->name;
-        
-        $defaultTemplateSi = "ආදරණීය :greeting,\n\nඅප දෙපාර්ශවයේ දෙමාපියන්ගේ ආශීර්වාදය ඇතිව, :groom සහ :bride වන අපගේ ශුද්ධ වූ විවාහ මංගලෝත්සවය සඳහා ඔබ සැමට සාදරයෙන් ඇරයුම් කරමු.\n\nශුද්ධ වූ මංගල දිව්‍ය පූජාව: 2026 දෙසැම්බර් 29 වන අඟහරුවාදා පස්වරු 4:00 ට මොරටුව ශාන්ත සෙබස්තියන් දේවස්ථානයේදී.\nඉන් අනතුරුව මංගල සාදය: පස්වරු 6:30 සිට පිළියන්දල වින්රිච් ලේක් රිසෝට් හිදී.\n\nඔබ වෙනුවෙන්ම වෙන් කළ විශේෂ ඩිජිටල් ආරාධනා පත්‍රය මෙතැනින් විවෘත කරන්න:\n:link\n\nඔබගේ පැමිණීම කාරුණිකව දන්වන්න (බුද්ධිම - 0718626389). ඔබ සැමගේ ආශීර්වාදය සහ සහභාගීත්වය ඉමහත් සතුටින් අපේක්ෂා කරමු!\n\nමෙත් සිතින්,\nරුද්‍රිගු සහ ප්‍රනාන්දු පවුල්වල සැම";
-        $template = WeddingSetting::get('whatsapp_template_si', $defaultTemplateSi);
 
+        $template = $settings['whatsapp_template_si'] ?? ConcertSetting::defaults()['whatsapp_template_si'];
         $link = url("/invite/{$this->slug}?lang=si");
 
         $message = str_replace(
-            [':greeting', ':name', ':bride', ':groom', ':link'],
-            [$greeting, $this->name, $bride, $groom, $link],
+            [':greeting', ':name', ':academy', ':concert', ':date', ':time', ':venue', ':link'],
+            [
+                $greeting,
+                $this->name,
+                $settings['academy_name_si'] ?? 'හාමෝනියස් සංගීත, නර්තන හා කලා ඇකඩමිය',
+                $settings['concert_title_si'] ?? 'හාමෝනික් ග්‍රේස් 2026',
+                '2026 දෙසැම්බර් 27',
+                $settings['concert_time'] ?? 'පස්වරු 2.00 සිට',
+                $settings['venue_name'] ?? 'Hall De Galle',
+                $link,
+            ],
             $template
         );
 

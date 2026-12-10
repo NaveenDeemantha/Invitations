@@ -10,7 +10,7 @@ use Inertia\Response;
 class GuestController extends Controller
 {
     /**
-     * Display a listing of wedding guests with search, filters & metrics.
+     * Display a listing of concert invitees with search, filters & metrics.
      */
     public function index(Request $request): Response
     {
@@ -21,6 +21,7 @@ class GuestController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                   ->orWhere('custom_greeting', 'like', "%{$search}%")
+                  ->orWhere('guest_category', 'like', "%{$search}%")
                   ->orWhere('phone', 'like', "%{$search}%");
             });
         }
@@ -48,7 +49,7 @@ class GuestController extends Controller
     }
 
     /**
-     * Store a newly created guest.
+     * Store a newly created concert invitee.
      */
     public function store(Request $request)
     {
@@ -56,19 +57,20 @@ class GuestController extends Controller
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:30',
             'custom_greeting' => 'nullable|string|max:255',
+            'guest_category' => 'nullable|string|max:100',
             'max_guests' => 'nullable|integer|min:1|max:20',
             'notes' => 'nullable|string|max:1000',
         ]);
 
-        $validated['max_guests'] = $validated['max_guests'] ?? 1;
+        $validated['max_guests'] = $validated['max_guests'] ?? 2;
 
         Guest::create($validated);
 
-        return back()->with('success', 'Guest invitation generated successfully!');
+        return back()->with('success', 'Concert invitation generated successfully!');
     }
 
     /**
-     * Bulk store guests from multiline input.
+     * Bulk store invitees from multiline input (Name, Phone, Seats, Category).
      */
     public function bulkStore(Request $request)
     {
@@ -83,29 +85,33 @@ class GuestController extends Controller
 
         foreach ($lines as $line) {
             $line = trim($line);
-            if (empty($line)) continue;
+            if (empty($line)) {
+                continue;
+            }
 
             $parts = array_map('trim', explode(',', $line));
             $name = $parts[0] ?? '';
             $phone = $parts[1] ?? null;
             $maxGuests = isset($parts[2]) && is_numeric($parts[2]) ? (int)$parts[2] : $defaultMax;
+            $category = $parts[3] ?? null;
 
             if (!empty($name)) {
                 Guest::create([
                     'name' => $name,
-                    'phone' => $phone,
+                    'phone' => $phone ?: null,
                     'custom_greeting' => $name,
+                    'guest_category' => $category ?: null,
                     'max_guests' => $maxGuests,
                 ]);
                 $created++;
             }
         }
 
-        return back()->with('success', "{$created} guests added with personal invitation links!");
+        return back()->with('success', "{$created} guests added with personal concert invitation links!");
     }
 
     /**
-     * Update the specified guest.
+     * Update the specified invitee.
      */
     public function update(Request $request, Guest $guest)
     {
@@ -113,15 +119,29 @@ class GuestController extends Controller
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:30',
             'custom_greeting' => 'nullable|string|max:255',
+            'guest_category' => 'nullable|string|max:100',
             'max_guests' => 'nullable|integer|min:1|max:20',
             'status' => 'required|in:pending,attending,declined',
-            'attending_count' => 'nullable|integer|min:0',
+            'attending_count' => 'nullable|integer|min:0|max:20',
+            'special_requests' => 'nullable|string|max:500',
             'dietary_notes' => 'nullable|string|max:500',
             'notes' => 'nullable|string|max:1000',
         ]);
 
-        $validated['max_guests'] = $validated['max_guests'] ?? $guest->max_guests ?? 1;
-        $validated['attending_count'] = ($validated['status'] === 'attending') ? 1 : 0;
+        $validated['max_guests'] = $validated['max_guests'] ?? $guest->max_guests ?? 2;
+
+        if ($validated['status'] === 'attending') {
+            $count = isset($validated['attending_count']) && $validated['attending_count'] > 0
+                ? (int)$validated['attending_count']
+                : ($guest->attending_count > 0 ? $guest->attending_count : 1);
+            $validated['attending_count'] = min($validated['max_guests'], $count);
+        } else {
+            $validated['attending_count'] = 0;
+        }
+
+        if (isset($validated['special_requests'])) {
+            $validated['dietary_notes'] = $validated['special_requests'];
+        }
 
         $guest->update($validated);
 
@@ -129,7 +149,7 @@ class GuestController extends Controller
     }
 
     /**
-     * Remove the specified guest.
+     * Remove the specified invitee.
      */
     public function destroy(Guest $guest)
     {

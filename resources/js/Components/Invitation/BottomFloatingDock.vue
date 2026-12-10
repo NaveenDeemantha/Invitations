@@ -1,149 +1,53 @@
 <template>
     <nav
-        aria-label="Invitation Navigation"
-        class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-auto select-none"
+        aria-label="Concert Invitation Navigation"
+        class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.25rem)] max-w-[420px] sm:w-auto sm:max-w-none select-none pb-[env(safe-area-inset-bottom)]"
     >
-        <div class="flex items-center gap-1.5 sm:gap-2.5 md:gap-4 px-3 sm:px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-[#d8ab43]/50 shadow-2xl text-stone-700 transition-all duration-300">
-            <!-- Home -->
+        <div class="grid grid-cols-5 sm:flex sm:items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-2xl sm:rounded-full bg-[#0f1826]/92 backdrop-blur-lg border border-[#e3c37b]/40 shadow-[0_14px_38px_-6px_rgba(8,13,22,0.65)] text-[#d7d0c4]">
             <a
-                href="#hero"
-                @click="scrollToSection($event, 'hero')"
+                v-for="item in navItems"
+                :key="item.id"
+                :href="`#${item.id}`"
+                @click="scrollToSection($event, item.id)"
                 :class="[
-                    'transition-all duration-300 flex items-center gap-1.5 rounded-full transform active:scale-95 group',
-                    activeSection === 'hero'
-                        ? 'bg-[#ad2c51] text-gold-100 ring-2 ring-[#d8ab43]/80 border border-[#f5dc8a]/35 shadow-md px-3 sm:px-3.5 py-1.5 scale-105'
-                        : 'text-stone-700 hover:text-[#ad2c51] hover:bg-stone-100/70 p-2 sm:px-3 sm:py-1.5'
+                    'transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 px-1 sm:px-3.5 sm:py-2 rounded-xl sm:rounded-full active:scale-95',
+                    activeSection === item.id
+                        ? 'bg-gradient-to-r from-[#d4b475] to-[#e8ce93] text-[#0f1826] font-bold shadow-sm'
+                        : 'text-[#d4cfc6] hover:text-white'
                 ]"
-                title="Home"
+                :aria-current="activeSection === item.id ? 'page' : undefined"
             >
-                <svg
-                    class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-colors"
-                    :class="activeSection === 'hero' ? 'text-gold-200' : 'text-stone-700 group-hover:text-[#ad2c51]'"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                    <polyline points="9 22 9 12 15 12 15 22"/>
+                <!-- Stage / Home Icon -->
+                <svg v-if="item.id === 'hero'" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
                 </svg>
-                <span
-                    :class="[
-                        'font-serif text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300',
-                        activeSection === 'hero'
-                            ? 'inline-block text-gold-100'
-                            : 'hidden md:inline text-stone-700 group-hover:text-[#ad2c51]'
-                    ]"
-                >{{ t('nav', 'home') }}</span>
-            </a>
+                <!-- Programme Icon -->
+                <svg v-else-if="item.id === 'program'" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <!-- Venue Icon -->
+                <svg v-else-if="item.id === 'venue'" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                </svg>
+                <!-- RSVP Icon -->
+                <svg v-else-if="item.id === 'rsvp'" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                    <path d="M13 5v2M13 17v2M13 11v2" />
+                </svg>
+                <!-- Applause / Wishes Icon -->
+                <svg v-else class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
 
-            <!-- Events -->
-            <a
-                href="#events"
-                @click="scrollToSection($event, 'events')"
-                :class="[
-                    'transition-all duration-300 flex items-center gap-1.5 rounded-full transform active:scale-95 group',
-                    activeSection === 'events'
-                        ? 'bg-[#ad2c51] text-gold-100 ring-2 ring-[#d8ab43]/80 border border-[#f5dc8a]/35 shadow-md px-3 sm:px-3.5 py-1.5 scale-105'
-                        : 'text-stone-700 hover:text-[#ad2c51] hover:bg-stone-100/70 p-2 sm:px-3 sm:py-1.5'
-                ]"
-                title="Events"
-            >
-                <svg
-                    class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-colors"
-                    :class="activeSection === 'events' ? 'text-gold-200' : 'text-stone-700 group-hover:text-[#ad2c51]'"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                    <line x1="16" y1="2" x2="16" y2="6"/>
-                    <line x1="8" y1="2" x2="8" y2="6"/>
-                    <line x1="3" y1="10" x2="21" y2="10"/>
-                </svg>
-                <span
-                    :class="[
-                        'font-serif text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300',
-                        activeSection === 'events'
-                            ? 'inline-block text-gold-100'
-                            : 'hidden md:inline text-stone-700 group-hover:text-[#ad2c51]'
-                    ]"
-                >{{ t('nav', 'events') }}</span>
-            </a>
-
-            <!-- Venue -->
-            <a
-                href="#venue"
-                @click="scrollToSection($event, 'venue')"
-                :class="[
-                    'transition-all duration-300 flex items-center gap-1.5 rounded-full transform active:scale-95 group',
-                    activeSection === 'venue'
-                        ? 'bg-[#ad2c51] text-gold-100 ring-2 ring-[#d8ab43]/80 border border-[#f5dc8a]/35 shadow-md px-3 sm:px-3.5 py-1.5 scale-105'
-                        : 'text-stone-700 hover:text-[#ad2c51] hover:bg-stone-100/70 p-2 sm:px-3 sm:py-1.5'
-                ]"
-                title="Venue"
-            >
-                <svg
-                    class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-colors"
-                    :class="activeSection === 'venue' ? 'text-gold-200' : 'text-stone-700 group-hover:text-[#ad2c51]'"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span
-                    :class="[
-                        'font-serif text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300',
-                        activeSection === 'venue'
-                            ? 'inline-block text-gold-100'
-                            : 'hidden md:inline text-stone-700 group-hover:text-[#ad2c51]'
-                    ]"
-                >{{ t('nav', 'venue') }}</span>
-            </a>
-
-            <!-- RSVP -->
-            <a
-                href="#rsvp"
-                @click="scrollToSection($event, 'rsvp')"
-                :class="[
-                    'transition-all duration-300 flex items-center gap-1.5 rounded-full transform active:scale-95 group',
-                    activeSection === 'rsvp'
-                        ? 'bg-[#ad2c51] text-gold-100 ring-2 ring-[#d8ab43]/80 border border-[#f5dc8a]/35 shadow-md px-3 sm:px-3.5 py-1.5 scale-105'
-                        : 'bg-[#ad2c51]/10 text-[#ad2c51] border border-[#ad2c51]/25 hover:bg-[#ad2c51]/20 p-2 sm:px-3 sm:py-1.5'
-                ]"
-                title="RSVP"
-            >
-                <svg
-                    class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-colors"
-                    :class="activeSection === 'rsvp' ? 'text-gold-200' : 'text-[#ad2c51]'"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                </svg>
-                <span
-                    :class="[
-                        'font-serif text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300',
-                        activeSection === 'rsvp'
-                            ? 'inline-block text-gold-100'
-                            : 'hidden sm:inline text-[#ad2c51]'
-                    ]"
-                >{{ t('nav', 'rsvp') }}</span>
+                <span class="font-card text-[8.5px] sm:text-[10.5px] uppercase tracking-[0.04em] sm:tracking-[0.16em] leading-none truncate max-w-full">
+                    {{ t('nav', item.labelKey) }}
+                </span>
             </a>
         </div>
     </nav>
@@ -153,10 +57,18 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '@/composables/useLanguage';
 
-const { t, isSinhala } = useLanguage();
+const { t } = useLanguage();
+
+const navItems = [
+    { id: 'hero', labelKey: 'home' },
+    { id: 'program', labelKey: 'program' },
+    { id: 'venue', labelKey: 'venue' },
+    { id: 'rsvp', labelKey: 'rsvp' },
+    { id: 'wishes', labelKey: 'wishes' },
+];
 
 const activeSection = ref('hero');
-const sectionIds = ['rsvp', 'venue', 'events', 'hero'];
+const sectionIds = ['wishes', 'rsvp', 'venue', 'program', 'hero'];
 let sectionTops = {};
 
 const measureSectionTops = () => {
@@ -174,21 +86,16 @@ const updateActiveSection = () => {
     const windowHeight = window.innerHeight || 800;
     const docHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
 
-    // Bottom check: if scrolled near the bottom of page, highlight 'rsvp'
     if (scrollY + windowHeight >= docHeight - 120) {
-        activeSection.value = 'rsvp';
+        activeSection.value = 'wishes';
         return;
     }
-
-    // Top check: if scrolled less than 200px, highlight 'hero'
     if (scrollY < 200) {
         activeSection.value = 'hero';
         return;
     }
 
-    // Viewport sweet spot trigger point (40% down from top of viewport)
     const viewportTrigger = scrollY + windowHeight * 0.4;
-
     for (const id of sectionIds) {
         const top = sectionTops[id];
         if (top !== undefined && viewportTrigger >= top - 60) {
@@ -196,7 +103,6 @@ const updateActiveSection = () => {
             return;
         }
     }
-
     activeSection.value = 'hero';
 };
 
@@ -231,9 +137,8 @@ const handleResize = () => {
 onMounted(() => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
-    // Initial measure after DOM mounts and after fonts/images load
     setTimeout(handleResize, 150);
-    setTimeout(handleResize, 1200);
+    setTimeout(handleResize, 900);
 });
 
 onUnmounted(() => {
