@@ -31,7 +31,7 @@ class DashboardController extends Controller
             ->get();
 
         $recentWishes = Wish::latest()
-            ->take(6)
+            ->take(50)
             ->get();
 
         $settings = ConcertSetting::getAll();
@@ -42,6 +42,17 @@ class DashboardController extends Controller
             'recentWishes' => $recentWishes,
             'settings' => $settings,
             'previewUrl' => route('invitation.preview'),
+            'generalUrl' => route('invitation.general'),
         ]);
+    }
+
+    /**
+     * Delete a private guest feedback / wish from the academy inbox.
+     */
+    public function destroyWish(Wish $wish)
+    {
+        $wish->delete();
+
+        return back()->with('success', 'Guest feedback removed.');
     }
 }

@@ -39,21 +39,31 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <!-- Left: Frosted Luminous RSVP Card -->
                 <div class="lg:col-span-6 rounded-2xl sm:rounded-3xl bg-[#faf6ee]/95 backdrop-blur-md text-[#121e31] border border-[#e3c37b]/55 p-5 sm:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.4)]">
-                    <!-- Confirmed State -->
-                    <div v-if="guestStatus !== 'pending' && !isEditing" class="text-center py-4">
+                    <!-- Confirmed State (Personalized Guest or General Invitation) -->
+                    <div v-if="(guestStatus !== 'pending' || generalConfirmed) && !isEditing" class="text-center py-4">
                         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-card text-[10px] uppercase tracking-[0.22em] font-semibold">
-                            {{ guestStatus === 'attending' ? 'Seats Confirmed' : 'Response Recorded' }}
+                            {{ (generalConfirmed ? form.status : guestStatus) === 'attending' ? 'Attendance Confirmed' : 'Response Recorded' }}
                         </span>
                         <h3 class="mt-3 font-editorial text-2xl sm:text-3xl text-[#101c2f]">
-                            {{ guestStatus === 'attending' ? t('rsvp', 'confirmedAttending') : t('rsvp', 'confirmedDeclined') }}
+                            {{ (generalConfirmed ? form.status : guestStatus) === 'attending' ? t('rsvp', 'confirmedAttending') : t('rsvp', 'confirmedDeclined') }}
                         </h3>
                         <p class="mt-3 font-serif text-base text-[#4f463c] leading-relaxed">
-                            {{ guestStatus === 'attending' ? t('rsvp', 'attendingMessage') : t('rsvp', 'declinedMessage') }}
+                            {{ (generalConfirmed ? form.status : guestStatus) === 'attending' ? t('rsvp', 'attendingMessage') : t('rsvp', 'declinedMessage') }}
                         </p>
+                        <div v-if="isGeneral && rsvpPhone" class="mt-5">
+                            <a
+                                :href="generalWhatsappRsvpUrl"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 py-2.5 px-5 rounded-full bg-[#208a52] hover:bg-[#176e40] text-white font-card text-[10.5px] uppercase tracking-[0.2em] font-semibold shadow-sm transition-colors"
+                            >
+                                Confirm via Academy WhatsApp ↗
+                            </a>
+                        </div>
                         <button
                             type="button"
-                            @click="isEditing = true"
-                            class="mt-6 font-card text-[10.5px] uppercase tracking-[0.22em] text-[#8a7043] underline underline-offset-4 hover:text-[#101c2f] cursor-pointer"
+                            @click="isEditing = true; generalConfirmed = false"
+                            class="mt-5 block mx-auto font-card text-[10.5px] uppercase tracking-[0.22em] text-[#8a7043] underline underline-offset-4 hover:text-[#101c2f] cursor-pointer"
                         >
                             {{ t('rsvp', 'changeResponse') }}
                         </button>
@@ -68,9 +78,6 @@
                             <h3 class="mt-1 font-serif italic text-2xl sm:text-3xl text-[#101c2f]">
                                 {{ displayGuestName }}
                             </h3>
-                            <p v-if="maxGuests" class="font-card text-[10px] uppercase tracking-[0.18em] text-[#7a6443] mt-0.5">
-                                {{ t('rsvp', 'reservedForCount', maxGuests) }}
-                            </p>
                         </div>
 
                         <div>
@@ -97,27 +104,6 @@
                                         : 'bg-white text-[#2a3444] border-[#d4b475]/55 hover:border-[#5a5044]'"
                                 >
                                     {{ t('rsvp', 'regretfullyDecline') }}
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Live Interactive Seat Counter (Updates the 3D Pass Instantly!) -->
-                        <div v-if="form.status === 'attending' && maxGuests > 1">
-                            <label class="block font-card text-[10px] uppercase tracking-[0.22em] font-semibold text-[#4c443a] mb-2">
-                                {{ t('rsvp', 'numberOfSeats') }}
-                            </label>
-                            <div class="flex flex-wrap gap-2">
-                                <button
-                                    v-for="n in maxGuests"
-                                    :key="n"
-                                    type="button"
-                                    @click="form.attending_count = n"
-                                    class="w-11 h-11 rounded-xl font-serif text-lg font-bold border transition-all cursor-pointer"
-                                    :class="form.attending_count === n
-                                        ? 'bg-[#4e8a88] text-white border-[#4e8a88] shadow-sm scale-105'
-                                        : 'bg-white text-[#162742] border-[#d4b475]/55 hover:border-[#4e8a88]'"
-                                >
-                                    {{ n }}
                                 </button>
                             </div>
                         </div>
@@ -166,18 +152,17 @@
                     </div>
                 </div>
 
-                <!-- Right: Live Interactive 3D Gold-Foil Concert Pass -->
+                <!-- Right: Interactive 3D Gold-Foil Digital Concert Invitation -->
                 <div class="lg:col-span-6 flex flex-col items-center">
                     <p class="font-card text-[10px] uppercase tracking-[0.28em] text-[#e3c37b] mb-4">
-                        {{ isSinhala ? 'ඔබගේ ඩිජිටල් ප්‍රවේශ පත්‍රය' : 'Your Interactive Digital Seat Pass · Tilt to Inspect' }}
+                        Your Digital Concert Keepsake · Tilt to Inspect
                     </p>
                     <ConcertPassTicket
                         :guest-name="displayGuestName"
-                        :seats="form.status === 'attending' ? (form.attending_count || 1) : (attendingCount || maxGuests || 1)"
                         :academy-name="academyName"
                     />
                     <p class="mt-4 font-serif italic text-sm text-[#c7d1df] text-center max-w-sm">
-                        {{ isSinhala ? 'ඔබගේ ආසන ගණන තෝරන විට මෙම ප්‍රවේශ පත්‍රය ස්වයංක්‍රීයව යාවත්කාලීන වේ.' : 'Select your seats on the left to update your personalized Hall De Galle admission pass live.' }}
+                        We look forward to welcoming you at Hall De Galle for Harmonic Grace 2026.
                     </p>
                 </div>
             </div>
@@ -193,43 +178,50 @@ import ConcertPassTicket from '@/Components/Invitation/ConcertPassTicket.vue';
 import { playHarpGlissando } from '@/Utils/concertSynth';
 import { useLanguage } from '@/composables/useLanguage';
 
-const { t, isSinhala } = useLanguage();
+const { t } = useLanguage();
 
 const props = defineProps({
     guestSlug: { type: String, default: '' },
     guestName: { type: String, default: 'Honored Guest & Family' },
     guestGreeting: { type: String, default: '' },
     guestStatus: { type: String, default: 'pending' },
-    attendingCount: { type: Number, default: 1 },
-    maxGuests: { type: Number, default: 2 },
     specialRequests: { type: String, default: '' },
     isPreview: { type: Boolean, default: false },
+    isGeneral: { type: Boolean, default: false },
     rsvpPhone: { type: String, default: '+94 77 123 4567' },
     rsvpContactName: { type: String, default: 'Academy Secretariat' },
     rsvpDeadline: { type: String, default: '20th December 2026' },
     academyName: { type: String, default: 'Harmonious Academy of Music, Dance & Art' },
 });
 
-const displayGuestName = computed(() => {
-    if (isSinhala.value && (!props.guestName || props.guestName === 'Honored Guest & Family')) {
-        return 'ගෞරවනීය ආරාධිත අමුත්තන් සහ පවුලේ සැම';
-    }
-    return props.guestGreeting || props.guestName;
-});
+const displayGuestName = computed(() => props.guestGreeting || props.guestName);
 
 const cleanPhone = computed(() => (props.rsvpPhone || '').replace(/\s+/g, ''));
 const whatsappDigits = computed(() => (props.rsvpPhone || '').replace(/[^0-9]/g, ''));
 const isEditing = ref(false);
+const generalConfirmed = ref(false);
 
 const form = useForm({
     status: props.guestStatus === 'pending' ? 'attending' : props.guestStatus,
-    attending_count: props.attendingCount > 0 ? props.attendingCount : Math.min(2, props.maxGuests || 1),
+    attending_count: 1,
     special_requests: props.specialRequests || '',
+});
+
+const generalWhatsappRsvpUrl = computed(() => {
+    const responseLabel = form.status === 'attending' ? 'attending' : 'unable to attend';
+    const note = form.special_requests ? ` Note: ${form.special_requests}` : '';
+    const msg = `Hello ${props.academyName}, I would like to confirm that I will be ${responseLabel} HARMONIC GRACE 2026.${note}`;
+    return `https://wa.me/${whatsappDigits.value}?text=${encodeURIComponent(msg)}`;
 });
 
 const submitRsvp = () => {
     if (form.status === 'attending') {
         playHarpGlissando();
+    }
+    if (props.isGeneral) {
+        generalConfirmed.value = true;
+        isEditing.value = false;
+        return;
     }
     if (props.isPreview) {
         alert('Preview Mode: Concert RSVP confirmed! (Use a personalized guest link to save live responses.)');

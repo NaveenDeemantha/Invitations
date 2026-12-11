@@ -45,10 +45,9 @@ const movements = [
     { id: 'hero', numeral: 'I', label: 'Overture', freq: 261.63 },
     { id: 'invitation', numeral: 'II', label: 'Invitation', freq: 293.66 },
     { id: 'countdown', numeral: 'III', label: 'Countdown', freq: 329.63 },
-    { id: 'program', numeral: 'IV', label: 'Programme', freq: 392.00 },
-    { id: 'venue', numeral: 'V', label: 'Hall De Galle', freq: 440.00 },
-    { id: 'rsvp', numeral: 'VI', label: 'R.S.V.P.', freq: 493.88 },
-    { id: 'wishes', numeral: 'VII', label: 'Applause', freq: 523.25 },
+    { id: 'venue', numeral: 'IV', label: 'Hall De Galle', freq: 440.00 },
+    { id: 'rsvp', numeral: 'V', label: 'R.S.V.P.', freq: 493.88 },
+    { id: 'wishes', numeral: 'VI', label: 'Guestbook', freq: 523.25 },
 ];
 
 const scrollPct = ref(0);

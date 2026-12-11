@@ -3,7 +3,7 @@
         aria-label="Concert Invitation Navigation"
         class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.25rem)] max-w-[420px] sm:w-auto sm:max-w-none select-none pb-[env(safe-area-inset-bottom)]"
     >
-        <div class="grid grid-cols-5 sm:flex sm:items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-2xl sm:rounded-full bg-[#0f1826]/92 backdrop-blur-lg border border-[#e3c37b]/40 shadow-[0_14px_38px_-6px_rgba(8,13,22,0.65)] text-[#d7d0c4]">
+        <div class="grid grid-cols-4 sm:flex sm:items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-2xl sm:rounded-full bg-[#0f1826]/92 backdrop-blur-lg border border-[#e3c37b]/40 shadow-[0_14px_38px_-6px_rgba(8,13,22,0.65)] text-[#d7d0c4]">
             <a
                 v-for="item in navItems"
                 :key="item.id"
@@ -22,13 +22,6 @@
                     <path d="M9 18V5l12-2v13" />
                     <circle cx="6" cy="18" r="3" />
                     <circle cx="18" cy="16" r="3" />
-                </svg>
-                <!-- Programme Icon -->
-                <svg v-else-if="item.id === 'program'" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2" />
-                    <line x1="8" y1="2" x2="8" y2="6" />
-                    <line x1="16" y1="2" x2="16" y2="6" />
-                    <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
                 <!-- Venue Icon -->
                 <svg v-else-if="item.id === 'venue'" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -61,14 +54,13 @@ const { t } = useLanguage();
 
 const navItems = [
     { id: 'hero', labelKey: 'home' },
-    { id: 'program', labelKey: 'program' },
     { id: 'venue', labelKey: 'venue' },
     { id: 'rsvp', labelKey: 'rsvp' },
     { id: 'wishes', labelKey: 'wishes' },
 ];
 
 const activeSection = ref('hero');
-const sectionIds = ['wishes', 'rsvp', 'venue', 'program', 'hero'];
+const sectionIds = ['wishes', 'rsvp', 'venue', 'hero'];
 let sectionTops = {};
 
 const measureSectionTops = () => {

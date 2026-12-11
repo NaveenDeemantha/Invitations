@@ -25,10 +25,10 @@
                         </span>
 
                         <h3 class="mt-4 font-editorial text-3xl sm:text-4xl font-normal text-[#101c2f] leading-tight">
-                            {{ displayVenueName }}
+                            {{ venueName }}
                         </h3>
                         <p class="mt-1.5 font-serif italic text-lg text-[#5c5144]">
-                            {{ displayAddress }}
+                            {{ venueAddress }}
                         </p>
 
                         <div class="w-12 h-px bg-[#c4a462]/70 my-6"></div>
@@ -41,8 +41,8 @@
                                     <line x1="3" y1="9.5" x2="21" y2="9.5" />
                                 </svg>
                                 <div>
-                                    <dt class="font-card text-[9.5px] uppercase tracking-[0.22em] text-[#8a7043] font-semibold">{{ isSinhala ? 'දිනය' : 'Date' }}</dt>
-                                    <dd class="font-serif text-lg text-[#121e31]">{{ isSinhala ? parsedDate.fullSi : parsedDate.fullEn }}</dd>
+                                    <dt class="font-card text-[9.5px] uppercase tracking-[0.22em] text-[#8a7043] font-semibold">Date</dt>
+                                    <dd class="font-serif text-lg text-[#121e31]">{{ parsedDate.fullEn }}</dd>
                                 </div>
                             </div>
                             <div class="flex items-start gap-3">
@@ -50,8 +50,8 @@
                                     <circle cx="12" cy="12" r="9.5" /><polyline points="12 7 12 12 15.5 14" />
                                 </svg>
                                 <div>
-                                    <dt class="font-card text-[9.5px] uppercase tracking-[0.22em] text-[#8a7043] font-semibold">{{ isSinhala ? 'වේලාව' : 'Performance Time' }}</dt>
-                                    <dd class="font-serif text-lg text-[#121e31]">{{ isSinhala ? formatTimeSinhala(concertTime) : concertTime }}</dd>
+                                    <dt class="font-card text-[9.5px] uppercase tracking-[0.22em] text-[#8a7043] font-semibold">Performance Time</dt>
+                                    <dd class="font-serif text-lg text-[#121e31]">{{ concertTime }}</dd>
                                 </div>
                             </div>
                         </dl>
@@ -86,7 +86,7 @@
                         ></iframe>
                     </div>
                     <div class="px-6 py-3.5 bg-[#faf6ee] border-t border-[#c4a462]/30 flex items-center justify-between text-[11px] font-card uppercase tracking-[0.2em]">
-                        <span class="text-[#5c5144] font-semibold">{{ displayVenueName }}</span>
+                        <span class="text-[#5c5144] font-semibold">{{ venueName }}</span>
                         <a :href="venueMapUrl" target="_blank" rel="noopener noreferrer" class="text-[#162742] hover:text-[#4e8a88] font-bold">
                             {{ t('venue', 'openInMaps') }} ↗
                         </a>
@@ -100,9 +100,9 @@
 <script setup>
 import { computed } from 'vue';
 import MusicalNotationRibbon from '@/Components/Invitation/MusicalNotationRibbon.vue';
-import { useLanguage, parseDateParts, formatTimeSinhala, translateVenueName, translateAddress } from '@/composables/useLanguage';
+import { useLanguage, parseDateParts } from '@/composables/useLanguage';
 
-const { t, isSinhala } = useLanguage();
+const { t } = useLanguage();
 
 const props = defineProps({
     venueName: { type: String, default: 'Hall De Galle' },
@@ -113,8 +113,6 @@ const props = defineProps({
 });
 
 const parsedDate = computed(() => parseDateParts(props.concertDate));
-const displayVenueName = computed(() => isSinhala.value ? translateVenueName(props.venueName) : props.venueName);
-const displayAddress = computed(() => isSinhala.value ? translateAddress(props.venueAddress) : props.venueAddress);
 
 const embedMapUrl = computed(() => {
     const query = encodeURIComponent(`${props.venueName || 'Hall De Galle'}, ${props.venueAddress || 'Galle, Sri Lanka'}`);

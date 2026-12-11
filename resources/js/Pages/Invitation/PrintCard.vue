@@ -243,7 +243,7 @@ const props = defineProps({
     settings: { type: Object, required: true },
     guest: { type: Object, default: null },
     invitationUrl: { type: String, default: '' },
-    backUrl: { type: String, default: '/preview' },
+    backUrl: { type: String, default: '/HAMDA' },
 });
 
 const dateParts = computed(() => parseDateParts(props.settings?.concert_date));
@@ -290,9 +290,9 @@ const guestInput = ref(props.guest?.name || '');
 const fullUrl = computed(() => {
     if (props.invitationUrl) return props.invitationUrl;
     if (typeof window !== 'undefined') {
-        return window.location.origin + (props.guest?.slug ? `/invite/${props.guest.slug}` : '/preview');
+        return window.location.origin + (props.guest?.slug ? `/HAMDA/${props.guest.slug}` : '/HAMDA');
     }
-    return 'http://localhost:8000/preview';
+    return 'https://hoomansdigital.com/HAMDA';
 });
 
 const qrData = computed(() => {

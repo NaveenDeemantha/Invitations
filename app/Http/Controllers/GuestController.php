@@ -30,11 +30,14 @@ class GuestController extends Controller
             $query->where('status', $request->input('status'));
         }
 
+        if ($request->filled('category') && $request->input('category') !== 'all') {
+            $query->where('guest_category', $request->input('category'));
+        }
+
         $guests = $query->latest()->paginate(15)->withQueryString();
 
         $metrics = [
             'total_guests' => Guest::count(),
-            'total_attending_people' => (int)Guest::where('status', 'attending')->sum('attending_count'),
             'attending_count' => Guest::where('status', 'attending')->count(),
             'declined_count' => Guest::where('status', 'declined')->count(),
             'pending_count' => Guest::where('status', 'pending')->count(),
@@ -43,8 +46,54 @@ class GuestController extends Controller
 
         return Inertia::render('Guests/Index', [
             'guests' => $guests,
-            'filters' => $request->only(['search', 'status']),
+            'filters' => $request->only(['search', 'status', 'category']),
             'metrics' => $metrics,
+            'generalUrl' => route('invitation.general'),
+        ]);
+    }
+
+    /**
+     * Export the guest directory as a UTF-8 CSV file.
+     */
+    public function export()
+    {
+        $guests = Guest::latest()->get();
+        $filename = 'harmonic-grace-2026-guests.csv';
+
+        return response()->streamDownload(function () use ($guests) {
+            $out = fopen('php://output', 'w');
+            // UTF-8 BOM for clean Excel opening
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, [
+                'Name',
+                'Salutation',
+                'Category',
+                'Phone / WhatsApp',
+                'RSVP Status',
+                'Opened',
+                'RSVP Date',
+                'Guest Note',
+                'Internal Note',
+                'Personal Invitation Link',
+            ]);
+
+            foreach ($guests as $g) {
+                fputcsv($out, [
+                    $g->name,
+                    $g->custom_greeting ?: $g->name,
+                    $g->guest_category ?: '',
+                    $g->phone ?: '',
+                    ucfirst($g->status),
+                    $g->opened_at ? $g->opened_at->format('Y-m-d H:i') : 'No',
+                    $g->rsvp_at ? $g->rsvp_at->format('Y-m-d H:i') : '',
+                    $g->special_requests ?: $g->dietary_notes ?: '',
+                    $g->notes ?: '',
+                    $g->invitation_url,
+                ]);
+            }
+            fclose($out);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
     }
 
@@ -92,8 +141,14 @@ class GuestController extends Controller
             $parts = array_map('trim', explode(',', $line));
             $name = $parts[0] ?? '';
             $phone = $parts[1] ?? null;
-            $maxGuests = isset($parts[2]) && is_numeric($parts[2]) ? (int)$parts[2] : $defaultMax;
-            $category = $parts[3] ?? null;
+            // Support both "Name, Phone, Category" and legacy "Name, Phone, Seats, Category"
+            if (isset($parts[2]) && is_numeric($parts[2])) {
+                $maxGuests = (int)$parts[2];
+                $category = $parts[3] ?? null;
+            } else {
+                $maxGuests = $defaultMax;
+                $category = $parts[2] ?? null;
+            }
 
             if (!empty($name)) {
                 Guest::create([

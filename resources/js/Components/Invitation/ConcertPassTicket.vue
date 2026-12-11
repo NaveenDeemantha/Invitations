@@ -29,10 +29,10 @@
                 <div class="p-5 sm:p-7 text-left border-b sm:border-b-0 sm:border-r border-dashed border-[#c4a462]/50">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-card text-[8.5px] sm:text-[9px] uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#c4a462] font-semibold">
-                            Official Concert Pass
+                            Official Invitation
                         </span>
                         <span class="font-card text-[9px] uppercase tracking-[0.2em] text-[#e8d5a8] border border-[#c4a462]/50 px-2 py-0.5 rounded">
-                            Admit {{ seats }}
+                            2026
                         </span>
                     </div>
 
@@ -46,7 +46,7 @@
                     <div class="w-10 h-px bg-[#c4a462]/60 my-4"></div>
 
                     <p class="font-card text-[8.5px] uppercase tracking-[0.24em] text-[#a7b3c4]">
-                        Reserved For
+                        Cordially Inviting
                     </p>
                     <p class="font-serif italic text-xl sm:text-2xl text-[#f5e6c4] mt-0.5 leading-snug">
                         {{ guestName }}
@@ -67,8 +67,8 @@
                         <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
                     </svg>
                     <div class="sm:my-4">
-                        <p class="font-card text-[8.5px] uppercase tracking-[0.24em] text-[#9aa6b8]">Seats</p>
-                        <p class="font-serif text-3xl text-white leading-none mt-1">{{ String(seats).padStart(2, '0') }}</p>
+                        <p class="font-card text-[8.5px] uppercase tracking-[0.24em] text-[#9aa6b8]">Dec</p>
+                        <p class="font-serif text-3xl text-white leading-none mt-1">27</p>
                     </div>
                     <p class="font-card text-[8px] uppercase tracking-[0.22em] text-[#c4a462]">
                         Galle · SL
@@ -84,7 +84,6 @@ import { ref, computed } from 'vue';
 
 defineProps({
     guestName: { type: String, default: 'Honored Guest & Family' },
-    seats: { type: Number, default: 2 },
     academyName: { type: String, default: 'Harmonious Academy of Music, Dance & Art' },
 });
 

@@ -4,10 +4,10 @@
         <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#b89a64]/35 mb-2.5 px-1">
             <div class="flex items-center gap-2 min-w-0">
                 <span class="font-card text-[9px] sm:text-[9.5px] uppercase tracking-[0.18em] sm:tracking-[0.26em] text-[#7a5f32] font-semibold truncate">
-                    {{ isSinhala ? 'ස්වර වාදනය කරන්න' : 'Concert Keys' }}
+                    Concert Keys
                 </span>
                 <span class="hidden sm:inline font-serif italic text-xs text-[#6f6558]">
-                    — {{ lastPlayedLabel || (isSinhala ? 'යතුරු මත තට්ටු කරන්න' : 'Tap any key or play the overture') }}
+                    — {{ lastPlayedLabel || 'Tap any key or play the overture' }}
                 </span>
             </div>
 
@@ -25,7 +25,7 @@
                 <svg v-else class="w-3 h-3 fill-current" viewBox="0 0 24 24">
                     <rect x="6" y="6" width="12" height="12" />
                 </svg>
-                <span>{{ isPlayingOverture ? (isSinhala ? 'නවතන්න' : 'Stop') : (isSinhala ? 'ආරම්භක නාදය' : 'Play Overture') }}</span>
+                <span>{{ isPlayingOverture ? 'Stop' : 'Play Overture' }}</span>
             </button>
         </div>
 
@@ -91,9 +91,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { PIANO_KEYS, playPianoNote, playOvertureSequence } from '@/Utils/concertSynth';
-import { useLanguage } from '@/composables/useLanguage';
-
-const { isSinhala } = useLanguage();
 
 const whiteKeys = computed(() => PIANO_KEYS.filter((k) => k.type === 'white'));
 const blackKeys = computed(() => PIANO_KEYS.filter((k) => k.type === 'black'));

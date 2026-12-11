@@ -9,16 +9,41 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Public Musical Concert Invitation Routes
+| Company Landing Page (hoomansdigital.com)
 |--------------------------------------------------------------------------
 */
-Route::get('/', [InvitationController::class, 'preview'])->name('home');
+Route::view('/', 'home')->name('home');
+
+/*
+|--------------------------------------------------------------------------
+| Public Musical Concert Invitation Routes (HAMDA — Harmonious Academy)
+|--------------------------------------------------------------------------
+*/
+Route::get('/HAMDA', [InvitationController::class, 'general'])->name('invitation.general');
+Route::get('/HAMDA/print', [InvitationController::class, 'printCard'])->name('invitation.hamda.print');
+Route::post('/HAMDA/wish', [InvitationController::class, 'generalWish'])->name('invitation.general.wish');
+Route::get('/HAMDA/{slug}/print', [InvitationController::class, 'printCard'])->name('invitation.guest.print');
+Route::post('/HAMDA/{slug}/rsvp', [InvitationController::class, 'rsvp'])->name('invitation.rsvp');
+Route::post('/HAMDA/{slug}/wish', [InvitationController::class, 'wish'])->name('invitation.wish');
+Route::get('/HAMDA/{slug}', [InvitationController::class, 'show'])->name('invitation.show');
+
+// Case-insensitive /hamda convenience aliases
+Route::get('/hamda', [InvitationController::class, 'general']);
+Route::get('/hamda/print', [InvitationController::class, 'printCard']);
+Route::post('/hamda/wish', [InvitationController::class, 'generalWish']);
+Route::get('/hamda/{slug}/print', [InvitationController::class, 'printCard']);
+Route::post('/hamda/{slug}/rsvp', [InvitationController::class, 'rsvp']);
+Route::post('/hamda/{slug}/wish', [InvitationController::class, 'wish']);
+Route::get('/hamda/{slug}', [InvitationController::class, 'show']);
+
+// Admin Preview, Print Card & Legacy /invite Backward Compatibility
 Route::get('/preview', [InvitationController::class, 'preview'])->name('invitation.preview');
 Route::get('/print/card', [InvitationController::class, 'printCard'])->name('invitation.print');
-Route::get('/invite/{slug}', [InvitationController::class, 'show'])->name('invitation.show');
-Route::get('/invite/{slug}/print', [InvitationController::class, 'printCard'])->name('invitation.guest.print');
-Route::post('/invite/{slug}/rsvp', [InvitationController::class, 'rsvp'])->name('invitation.rsvp');
-Route::post('/invite/{slug}/wish', [InvitationController::class, 'wish'])->name('invitation.wish');
+Route::redirect('/invite', '/HAMDA');
+Route::get('/invite/{slug}/print', [InvitationController::class, 'printCard']);
+Route::post('/invite/{slug}/rsvp', [InvitationController::class, 'rsvp']);
+Route::post('/invite/{slug}/wish', [InvitationController::class, 'wish']);
+Route::get('/invite/{slug}', [InvitationController::class, 'show']);
 
 /*
 |--------------------------------------------------------------------------
@@ -27,9 +52,11 @@ Route::post('/invite/{slug}/wish', [InvitationController::class, 'wish'])->name(
 */
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::delete('/wishes/{wish}', [DashboardController::class, 'destroyWish'])->name('wishes.destroy');
 
     // Guest & Invitee Management
     Route::get('/guests', [GuestController::class, 'index'])->name('guests.index');
+    Route::get('/guests/export', [GuestController::class, 'export'])->name('guests.export');
     Route::post('/guests', [GuestController::class, 'store'])->name('guests.store');
     Route::post('/guests/bulk', [GuestController::class, 'bulkStore'])->name('guests.bulk');
     Route::put('/guests/{guest}', [GuestController::class, 'update'])->name('guests.update');

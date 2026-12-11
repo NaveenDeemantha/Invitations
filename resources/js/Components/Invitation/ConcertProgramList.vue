@@ -59,7 +59,7 @@
                     <div class="flex flex-wrap items-center gap-3 mb-2">
                         <span class="font-serif italic text-3xl text-[#9e7e43] leading-none">{{ romanNumeral(selectedIndex) }}</span>
                         <span class="font-card text-xs uppercase tracking-[0.2em] font-bold text-[#162742]">
-                            {{ isSinhala ? formatTimeSinhala(activeEvent.time) : activeEvent.time }}
+                            {{ activeEvent.time }}
                         </span>
                         <span class="text-[#c4a462]">·</span>
                         <span class="font-serif italic text-sm text-[#4e8a88] font-medium">
@@ -102,7 +102,7 @@
                         </svg>
                     </button>
                     <span class="font-card text-[9.5px] uppercase tracking-[0.22em] text-[#162742] font-semibold">
-                        {{ playingIndex === selectedIndex ? (isSinhala ? 'වාදනය වේ' : 'Sounding Motif') : (isSinhala ? 'නාදය අසන්න' : 'Hear Motif') }}
+                        {{ playingIndex === selectedIndex ? 'Sounding Motif' : 'Hear Motif' }}
                     </span>
                 </div>
             </div>
@@ -125,7 +125,7 @@
                                 {{ romanNumeral(idx) }}
                             </span>
                             <span class="font-card text-[10px] uppercase tracking-[0.16em] font-semibold" :class="selectedIndex === idx ? 'text-[#88c4be]' : 'text-[#4e8a88]'">
-                                {{ isSinhala ? formatTimeSinhala(event.time) : event.time }}
+                                {{ event.time }}
                             </span>
                         </div>
                         <h4 class="font-editorial text-base font-normal leading-snug">
@@ -145,9 +145,9 @@
 import { ref, computed } from 'vue';
 import MusicalNotationRibbon from '@/Components/Invitation/MusicalNotationRibbon.vue';
 import { playActMotif } from '@/Utils/concertSynth';
-import { useLanguage, formatTimeSinhala } from '@/composables/useLanguage';
+import { useLanguage } from '@/composables/useLanguage';
 
-const { t, isSinhala } = useLanguage();
+const { t } = useLanguage();
 
 const props = defineProps({
     events: {

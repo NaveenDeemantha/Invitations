@@ -14,11 +14,8 @@
             :guest-greeting="guest.custom_greeting"
             :guest-category="guest.guest_category"
             :academy-name="settings.academy_name"
-            :academy-name-si="settings.academy_name_si"
             :concert-title="settings.concert_title"
-            :concert-title-si="settings.concert_title_si"
             :concert-tagline="settings.concert_tagline"
-            :concert-tagline-si="settings.concert_tagline_si"
             :concert-date="settings.concert_date"
             :venue-name="settings.venue_name"
             @opened="onCurtainsOpened"
@@ -27,8 +24,7 @@
         <!-- Conductor Score Top Progress & Movement Navigation Rail -->
         <ConductorScrollRail />
 
-        <!-- Frosted Glass Bilingual Switcher & Live Equalizer Sound Control -->
-        <LanguageToggle />
+        <!-- Live Equalizer Sound Control -->
         <MusicPlayer ref="musicPlayerRef" :music-url="settings.music_url" />
 
         <!-- Floating Frosted Stage Navigation Dock -->
@@ -52,11 +48,8 @@
             <!-- Chapter 1 (100vh): Full-Bleed Multi-Color Watercolor Stage + Playable Grand Piano -->
             <ConcertHeroHeader
                 :academy-name="settings.academy_name"
-                :academy-name-si="settings.academy_name_si"
                 :concert-title="settings.concert_title"
-                :concert-title-si="settings.concert_title_si"
                 :concert-tagline="settings.concert_tagline"
-                :concert-tagline-si="settings.concert_tagline_si"
                 :concert-date="settings.concert_date"
                 :concert-time="settings.concert_time"
                 :venue-name="settings.venue_name"
@@ -68,7 +61,6 @@
                 :guest-name="guest.name"
                 :guest-greeting="guest.custom_greeting"
                 :guest-category="guest.guest_category"
-                :max-guests="guest.max_guests"
                 :about-concert="settings.about_concert"
             />
 
@@ -77,12 +69,7 @@
                 :concert-date="settings.concert_date"
             />
 
-            <!-- Chapter 4: Luminous Seafoam Teal & Honey Gold Interactive Concert Programme -->
-            <ConcertProgramList
-                :events="settings.events"
-            />
-
-            <!-- Chapter 5: Hall De Galle Watercolor Venue & Live Map -->
+            <!-- Chapter 4: Hall De Galle Watercolor Venue & Live Map -->
             <ConcertVenueSection
                 :venue-name="settings.venue_name"
                 :venue-address="settings.venue_address"
@@ -91,38 +78,34 @@
                 :concert-time="settings.concert_time"
             />
 
-            <!-- Chapter 6: Nocturnal Twilight Watercolor RSVP + Live 3D Gold-Foil Seat Pass -->
+            <!-- Chapter 5: Nocturnal Twilight Watercolor RSVP + Interactive Digital Invitation Pass -->
             <ConcertRsvpCard
                 :guest-slug="guest.slug"
                 :guest-name="guest.name"
                 :guest-greeting="guest.custom_greeting"
                 :guest-status="guest.status"
-                :attending-count="guest.attending_count"
-                :max-guests="guest.max_guests"
                 :special-requests="guest.special_requests || guest.dietary_notes || ''"
                 :is-preview="isPreview"
+                :is-general="isGeneral"
                 :rsvp-phone="settings.rsvp_phone"
                 :rsvp-contact-name="settings.rsvp_contact_name"
                 :rsvp-deadline="settings.rsvp_deadline"
                 :academy-name="settings.academy_name"
             />
 
-            <!-- Chapter 7: Sunlit Watercolor Audience Applause Guestbook -->
+            <!-- Chapter 6: Compact Private Concert Guestbook & Feedback Form -->
             <AudienceWishesGuestbook
-                :wishes="wishes"
                 :guest-slug="guest.slug"
                 :guest-name="guest.name"
                 :is-preview="isPreview"
+                :is-general="isGeneral"
             />
 
             <!-- Chapter 8: Twilight Indigo & Gold Musical Notation Finale -->
             <ConcertFooter
                 :academy-name="settings.academy_name"
-                :academy-name-si="settings.academy_name_si"
                 :concert-title="settings.concert_title"
-                :concert-title-si="settings.concert_title_si"
                 :concert-tagline="settings.concert_tagline"
-                :concert-tagline-si="settings.concert_tagline_si"
                 :concert-date="settings.concert_date"
                 :venue-name="settings.venue_name"
             />
@@ -137,7 +120,6 @@ import WatercolorStageCover from '@/Components/Invitation/WatercolorStageCover.v
 import ConcertHeroHeader from '@/Components/Invitation/ConcertHeroHeader.vue';
 import GuestWelcomeSection from '@/Components/Invitation/GuestWelcomeSection.vue';
 import ConcertCountdown from '@/Components/Invitation/ConcertCountdown.vue';
-import ConcertProgramList from '@/Components/Invitation/ConcertProgramList.vue';
 import ConcertVenueSection from '@/Components/Invitation/ConcertVenueSection.vue';
 import ConcertRsvpCard from '@/Components/Invitation/ConcertRsvpCard.vue';
 import AudienceWishesGuestbook from '@/Components/Invitation/AudienceWishesGuestbook.vue';
@@ -145,13 +127,13 @@ import ConcertFooter from '@/Components/Invitation/ConcertFooter.vue';
 import BottomFloatingDock from '@/Components/Invitation/BottomFloatingDock.vue';
 import ConductorScrollRail from '@/Components/Invitation/ConductorScrollRail.vue';
 import MusicPlayer from '@/Components/Invitation/MusicPlayer.vue';
-import LanguageToggle from '@/Components/Invitation/LanguageToggle.vue';
 
 defineProps({
     guest: { type: Object, required: true },
     settings: { type: Object, required: true },
     wishes: { type: Array, default: () => [] },
     isPreview: { type: Boolean, default: false },
+    isGeneral: { type: Boolean, default: false },
 });
 
 const musicPlayerRef = ref(null);
