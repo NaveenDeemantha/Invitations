@@ -14,7 +14,7 @@
 
         <!-- Glowing Golden Treble Musical Notation Ribbon Across the Twilight Stage -->
         <div class="pointer-events-none absolute top-12 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="treble" tone="ivory" :opacity="0.2" />
+            <MusicalNotationRibbon variant="treble" tone="ivory" :opacity="0.48" />
         </div>
 
         <div class="relative z-10 max-w-6xl mx-auto">

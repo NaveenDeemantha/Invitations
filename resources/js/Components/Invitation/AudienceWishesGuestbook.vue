@@ -12,7 +12,7 @@
 
         <!-- Sweeping Bass-Clef Musical Notation Ribbon -->
         <div class="pointer-events-none absolute bottom-6 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="bass" tone="ink" :opacity="0.12" :flip="true" />
+            <MusicalNotationRibbon variant="bass" tone="ink" :opacity="0.36" :flip="true" />
         </div>
 
         <div class="relative z-10 max-w-4xl mx-auto">

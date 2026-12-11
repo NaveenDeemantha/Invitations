@@ -7,10 +7,10 @@ import MusicalNotationRibbon from '@/Components/Invitation/MusicalNotationRibbon
     <div class="auth-theme relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-12 bg-[#101927]">
         <!-- Engraved Burnished-Gold Musical Notation Ribbons -->
         <div class="pointer-events-none absolute top-10 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="treble" tone="ivory" :opacity="0.14" />
+            <MusicalNotationRibbon variant="treble" tone="ivory" :opacity="0.38" />
         </div>
         <div class="pointer-events-none absolute bottom-8 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="bass" tone="ivory" :opacity="0.12" :flip="true" />
+            <MusicalNotationRibbon variant="bass" tone="ivory" :opacity="0.34" :flip="true" />
         </div>
 
         <div class="pointer-events-none absolute inset-4 sm:inset-8 border border-[#c4a462]/20" aria-hidden="true"></div>

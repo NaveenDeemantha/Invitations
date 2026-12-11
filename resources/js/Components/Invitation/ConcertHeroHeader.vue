@@ -13,10 +13,10 @@
 
         <!-- Sweeping Engraved Musical Notation Ribbons Flowing Across the Full-Bleed Watercolor Stage -->
         <div class="pointer-events-none absolute top-4 sm:top-6 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="treble" tone="ink" :opacity="0.22" />
+            <MusicalNotationRibbon variant="treble" tone="ink" :opacity="0.58" />
         </div>
         <div class="pointer-events-none absolute bottom-10 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="crescendo" tone="gold" :opacity="0.26" :flip="true" />
+            <MusicalNotationRibbon variant="crescendo" tone="gold" :opacity="0.54" :flip="true" />
         </div>
 
         <!-- Theatrical Center Stage Content -->

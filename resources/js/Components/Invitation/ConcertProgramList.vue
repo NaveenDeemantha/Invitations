@@ -13,10 +13,10 @@
 
         <!-- Sweeping Engraved Musical Notation Ribbons -->
         <div class="pointer-events-none absolute top-6 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="treble" tone="ink" :opacity="0.16" :flip="true" />
+            <MusicalNotationRibbon variant="treble" tone="ink" :opacity="0.44" :flip="true" />
         </div>
         <div class="pointer-events-none absolute bottom-6 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="bass" tone="gold" :opacity="0.22" />
+            <MusicalNotationRibbon variant="bass" tone="gold" :opacity="0.5" />
         </div>
 
         <div class="relative z-10 max-w-5xl mx-auto">

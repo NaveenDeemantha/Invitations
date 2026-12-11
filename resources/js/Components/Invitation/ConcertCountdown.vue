@@ -14,7 +14,7 @@
 
         <!-- Glowing Champagne-Gold Twisting Musical Notation Ribbon Across the Twilight Sky -->
         <div class="pointer-events-none absolute top-1/2 -translate-y-1/2 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="crescendo" tone="ivory" :opacity="0.22" />
+            <MusicalNotationRibbon variant="crescendo" tone="ivory" :opacity="0.48" />
         </div>
 
         <div class="relative z-10 max-w-4xl mx-auto text-center">

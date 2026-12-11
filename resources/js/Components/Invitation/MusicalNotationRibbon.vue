@@ -5,12 +5,12 @@
         aria-hidden="true"
     >
         <svg
-            class="w-full h-auto block ribbon-sway"
+            class="block ribbon-sway w-[215%] -ml-[5%] sm:w-[145%] sm:-ml-[4%] lg:w-full lg:ml-0 h-auto"
             :viewBox="`0 0 ${W} ${H}`"
-            preserveAspectRatio="xMidYMid slice"
+            preserveAspectRatio="xMinYMid meet"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            :style="{ color: strokeColor, opacity }"
+            :style="{ color: strokeColor, opacity, filter: ribbonFilter }"
         >
             <!-- 5 Mathematically Smooth Twisting Silk Staff Lines (Converge, Twist & Fan Open) -->
             <g stroke="currentColor" stroke-linecap="round" fill="none">
@@ -20,8 +20,8 @@
                     :d="d"
                     class="ribbon-line"
                     :style="{ animationDelay: `${idx * 0.14}s` }"
-                    :stroke-width="idx === 0 || idx === 4 ? 1.15 : 0.9"
-                    :stroke-opacity="idx === 0 || idx === 4 ? 0.88 : 0.72"
+                    :stroke-width="idx === 0 || idx === 4 ? 1.85 : 1.4"
+                    :stroke-opacity="idx === 0 || idx === 4 ? 0.98 : 0.88"
                 />
             </g>
 
@@ -257,17 +257,23 @@ const W = 1440;
 const H = 260;
 
 const configs = {
-    treble:    { baseY: 132, amp: 44, freq: 0.92, twistFreq: 1.32, twistPhase: 0.12, maxHalfH: 23 },
-    bass:      { baseY: 128, amp: 40, freq: 0.84, twistFreq: 1.15, twistPhase: 0.52, maxHalfH: 22 },
-    crescendo: { baseY: 126, amp: 34, freq: 0.72, twistFreq: 1.02, twistPhase: -0.22, maxHalfH: 21 },
+    treble:    { baseY: 132, amp: 44, freq: 0.92, twistFreq: 1.32, twistPhase: 0.12, maxHalfH: 27 },
+    bass:      { baseY: 128, amp: 40, freq: 0.84, twistFreq: 1.15, twistPhase: 0.52, maxHalfH: 26 },
+    crescendo: { baseY: 126, amp: 34, freq: 0.72, twistFreq: 1.02, twistPhase: -0.22, maxHalfH: 25 },
 };
 
 const activeCfg = computed(() => configs[props.variant] || configs.treble);
 
 const strokeColor = computed(() => {
-    if (props.tone === 'gold') return '#9e7e43';
-    if (props.tone === 'ivory') return '#e8d5a8';
-    return '#1a2433';
+    if (props.tone === 'gold') return '#8c6724';
+    if (props.tone === 'ivory') return '#f5dfa8';
+    return '#0d1624';
+});
+
+const ribbonFilter = computed(() => {
+    if (props.tone === 'ivory') return 'drop-shadow(0 0 6px rgba(245, 223, 168, 0.45))';
+    if (props.tone === 'gold') return 'drop-shadow(0 1px 2px rgba(250, 246, 238, 0.65))';
+    return 'drop-shadow(0 1px 2px rgba(255, 252, 245, 0.75))';
 });
 
 const evalSpine = (t) => {
