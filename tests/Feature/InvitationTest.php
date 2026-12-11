@@ -21,6 +21,35 @@ class InvitationTest extends TestCase
         }
     }
 
+    public function test_home_page_shows_hoomans_digital_company_site(): void
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+        $response->assertSee('Hoomans Digital');
+    }
+
+    public function test_general_hamda_invitation_pages_are_accessible(): void
+    {
+        $this->get('/HAMDA')->assertStatus(200);
+        $this->get('/hamda')->assertStatus(200);
+        $this->get('/HAMDA/print')->assertStatus(200);
+        $this->get('/invite')->assertRedirect('/HAMDA');
+    }
+
+    public function test_guest_invitation_works_under_hamda_path(): void
+    {
+        $guest = Guest::create([
+            'name' => 'Prof. Ananda Wijesekera',
+            'slug' => 'prof-ananda-hamda',
+            'guest_category' => 'Chief Guest',
+            'max_guests' => 2,
+        ]);
+
+        $this->get("/HAMDA/{$guest->slug}")->assertStatus(200);
+        $this->get("/HAMDA/{$guest->slug}/print")->assertStatus(200);
+        $this->assertStringEndsWith("/HAMDA/{$guest->slug}", $guest->invitation_url);
+    }
+
     public function test_preview_page_is_accessible(): void
     {
         $response = $this->get('/preview');

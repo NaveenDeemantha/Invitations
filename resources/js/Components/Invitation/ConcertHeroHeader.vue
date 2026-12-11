@@ -23,7 +23,7 @@
         <div class="relative z-10 max-w-5xl mx-auto w-full text-center flex flex-col items-center">
             <!-- Academy Name -->
             <p class="font-card text-[9.5px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.34em] font-semibold text-[#1d3557] leading-relaxed max-w-xs sm:max-w-none drop-shadow-[0_1px_1px_rgba(255,255,255,0.85)]">
-                {{ isSinhala ? academyNameSi : academyName }}
+                {{ academyName }}
             </p>
 
             <!-- Fine Watercolor Gold Divider -->
@@ -37,25 +37,20 @@
 
             <!-- Monumental Concert Title -->
             <h1 class="font-editorial font-normal text-[#101c2f] leading-[1.04] drop-shadow-[0_2px_18px_rgba(255,255,255,0.75)]">
-                <template v-if="isSinhala">
-                    <span class="block text-3xl sm:text-6xl md:text-7xl font-semibold">{{ concertTitleSi }}</span>
-                </template>
-                <template v-else>
-                    <span class="block text-[2.45rem] sm:text-7xl md:text-[5.8rem] uppercase tracking-[0.05em] sm:tracking-[0.07em]">
-                        {{ titleMain }}
-                    </span>
-                    <span
-                        v-if="titleYear"
-                        class="block font-serif italic font-normal text-2xl sm:text-5xl md:text-[3.6rem] text-[#8d6b2d] tracking-[0.18em] sm:tracking-[0.2em] mt-0.5 sm:mt-1"
-                    >
-                        {{ titleYear }}
-                    </span>
-                </template>
+                <span class="block text-[2.45rem] sm:text-7xl md:text-[5.8rem] uppercase tracking-[0.05em] sm:tracking-[0.07em]">
+                    {{ titleMain }}
+                </span>
+                <span
+                    v-if="titleYear"
+                    class="block font-serif italic font-normal text-2xl sm:text-5xl md:text-[3.6rem] text-[#8d6b2d] tracking-[0.18em] sm:tracking-[0.2em] mt-0.5 sm:mt-1"
+                >
+                    {{ titleYear }}
+                </span>
             </h1>
 
             <!-- Tagline -->
             <p class="mt-3 sm:mt-4 font-serif italic text-lg sm:text-2xl md:text-[1.8rem] text-[#2b3442] font-medium px-2">
-                “{{ isSinhala ? concertTaglineSi : concertTagline }}”
+                “{{ concertTagline }}”
             </p>
 
             <!-- Frosted Watercolor Glass Event Spotlight Bar (Always Crisp 3-Column Row on Mobile & Desktop!) -->
@@ -67,10 +62,10 @@
                         <line x1="3" y1="9.5" x2="21" y2="9.5" />
                     </svg>
                     <span class="font-card text-[10px] sm:text-sm font-bold tracking-[0.05em] sm:tracking-[0.12em] text-[#121e31] uppercase leading-tight">
-                        {{ isSinhala ? parsedDate.cardDateSi : `${parsedDate.dayOrdinalEn} ${parsedDate.monthEn.slice(0,3)} ${parsedDate.year}` }}
+                        {{ `${parsedDate.dayOrdinalEn} ${parsedDate.monthEn.slice(0,3)} ${parsedDate.year}` }}
                     </span>
                     <span class="font-serif italic text-[11px] sm:text-xs text-[#4e5c6e] mt-0.5">
-                        {{ isSinhala ? parsedDate.dayOfWeekSi : properWeekday }}
+                        {{ properWeekday }}
                     </span>
                 </div>
 
@@ -80,10 +75,10 @@
                         <polyline points="12 7 12 12 15.5 14" />
                     </svg>
                     <span class="font-card text-[10px] sm:text-sm font-bold tracking-[0.05em] sm:tracking-[0.12em] text-[#121e31] uppercase leading-tight">
-                        {{ isSinhala ? formattedTimeSi : concertTime }}
+                        {{ concertTime }}
                     </span>
                     <span class="font-serif italic text-[11px] sm:text-xs text-[#4e5c6e] mt-0.5">
-                        {{ isSinhala ? 'දොරටු 1.30 ට' : 'Doors 1.30 P.M.' }}
+                        Doors 1.30 P.M.
                     </span>
                 </div>
 
@@ -93,10 +88,10 @@
                         <circle cx="12" cy="10" r="2.8" />
                     </svg>
                     <span class="font-card text-[10px] sm:text-sm font-bold tracking-[0.05em] sm:tracking-[0.12em] text-[#121e31] uppercase leading-tight">
-                        {{ isSinhala ? 'හෝල් ඩි ගෝල්' : venueName }}
+                        {{ venueName }}
                     </span>
                     <span class="font-serif italic text-[11px] sm:text-xs text-[#3b7270] mt-0.5 group-hover:underline">
-                        {{ isSinhala ? 'ගාල්ල ↓' : 'Galle · Map ↓' }}
+                        Galle · Map ↓
                     </span>
                 </a>
             </div>
@@ -107,13 +102,13 @@
                     href="#rsvp"
                     class="px-3 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#162742] hover:bg-[#1f365a] text-[#faf6ee] font-card text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] font-semibold shadow-[0_12px_30px_rgba(22,39,66,0.28)] border border-[#d4b475]/45 transition-all active:scale-95 text-center"
                 >
-                    {{ isSinhala ? 'ආසන වෙන් කරන්න' : 'Reserve Seats' }}
+                    RSVP Now
                 </a>
                 <a
-                    href="#program"
+                    href="#venue"
                     class="px-3 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white/80 hover:bg-white text-[#162742] font-card text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] font-semibold border border-[#162742]/20 backdrop-blur-sm transition-all active:scale-95 text-center"
                 >
-                    {{ isSinhala ? 'වැඩසටහන' : 'Programme' }}
+                    Venue &amp; Map
                 </a>
             </div>
 
@@ -132,17 +127,12 @@
 import { computed } from 'vue';
 import MusicalNotationRibbon from '@/Components/Invitation/MusicalNotationRibbon.vue';
 import PlayablePianoStrip from '@/Components/Invitation/PlayablePianoStrip.vue';
-import { useLanguage, parseDateParts, formatTimeSinhala } from '@/composables/useLanguage';
-
-const { isSinhala } = useLanguage();
+import { parseDateParts } from '@/composables/useLanguage';
 
 const props = defineProps({
     academyName: { type: String, default: 'Harmonious Academy of Music, Dance & Art' },
-    academyNameSi: { type: String, default: 'හාමෝනියස් සංගීත, නර්තන හා කලා ඇකඩමිය' },
     concertTitle: { type: String, default: 'HARMONIC GRACE 2026' },
-    concertTitleSi: { type: String, default: 'හාමෝනික් ග්‍රේස් 2026' },
     concertTagline: { type: String, default: 'Artistry in every note & gesture' },
-    concertTaglineSi: { type: String, default: 'සෑම ස්වරයකම සහ චලනයකම කලාත්මක බව' },
     concertDate: { type: String, default: '2026-12-27 14:00:00' },
     concertTime: { type: String, default: '2.00 P.M ONWARDS' },
     venueName: { type: String, default: 'Hall De Galle' },
@@ -150,7 +140,6 @@ const props = defineProps({
 });
 
 const parsedDate = computed(() => parseDateParts(props.concertDate));
-const formattedTimeSi = computed(() => formatTimeSinhala(props.concertTime || '2.00 P.M ONWARDS'));
 
 const titleMain = computed(() => {
     const raw = (props.concertTitle || 'HARMONIC GRACE 2026').trim();

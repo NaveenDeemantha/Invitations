@@ -25,19 +25,19 @@
             <div class="w-16 h-px bg-gradient-to-r from-transparent via-[#e3c37b] to-transparent mx-auto my-6"></div>
 
             <h3 class="font-editorial text-2xl sm:text-4xl tracking-[0.12em] uppercase text-white">
-                {{ isSinhala ? concertTitleSi : concertTitle }}
+                {{ concertTitle }}
             </h3>
 
             <p class="mt-2.5 font-serif italic text-lg sm:text-xl text-[#e2d6be]">
-                “{{ isSinhala ? concertTaglineSi : concertTagline }}”
+                “{{ concertTagline }}”
             </p>
 
             <p class="mt-5 font-card text-[11px] uppercase tracking-[0.28em] text-[#88c4be] font-semibold">
-                {{ isSinhala ? 'හෝල් ඩි ගෝල් · ගාල්ල' : `${venueName} · Galle, Sri Lanka` }}
+                {{ `${venueName} · Galle, Sri Lanka` }}
             </p>
 
             <p class="mt-8 font-serif italic text-sm text-[#c7d1df]">
-                {{ t('footer', 'presentedBy') }} {{ isSinhala ? academyNameSi : academyName }}
+                {{ t('footer', 'presentedBy') }} {{ academyName }}
             </p>
         </div>
     </footer>
@@ -48,15 +48,12 @@ import { computed } from 'vue';
 import MusicalNotationRibbon from '@/Components/Invitation/MusicalNotationRibbon.vue';
 import { useLanguage, parseDateParts } from '@/composables/useLanguage';
 
-const { t, isSinhala } = useLanguage();
+const { t } = useLanguage();
 
 const props = defineProps({
     academyName: { type: String, default: 'Harmonious Academy of Music, Dance & Art' },
-    academyNameSi: { type: String, default: 'හාමෝනියස් සංගීත, නර්තන හා කලා ඇකඩමිය' },
     concertTitle: { type: String, default: 'HARMONIC GRACE 2026' },
-    concertTitleSi: { type: String, default: 'හාමෝනික් ග්‍රේස් 2026' },
     concertTagline: { type: String, default: 'Artistry in every note & gesture' },
-    concertTaglineSi: { type: String, default: 'සෑම ස්වරයකම සහ චලනයකම කලාත්මක බව' },
     concertDate: { type: String, default: '2026-12-27 14:00:00' },
     venueName: { type: String, default: 'Hall De Galle' },
 });

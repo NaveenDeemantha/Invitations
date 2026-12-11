@@ -1,25 +1,23 @@
 <script setup>
+import { ref } from 'vue';
 import Checkbox from '@/Components/Checkbox.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import InputError from '@/Components/InputError.vue';
 import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
 defineProps({
-    canResetPassword: {
-        type: Boolean,
-    },
-    status: {
-        type: String,
-    },
+    canResetPassword: { type: Boolean },
+    status: { type: String },
 });
+
+const showPassword = ref(false);
 
 const form = useForm({
     email: '',
     password: '',
-    remember: false,
+    remember: true,
 });
 
 const submit = () => {
@@ -31,70 +29,73 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Log in" />
+        <Head title="Admin Sign In" />
 
-        <div v-if="status" class="mb-4 text-sm font-medium text-green-600">
+        <div v-if="status" class="mb-4 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
             {{ status }}
         </div>
 
-        <form @submit.prevent="submit">
+        <form @submit.prevent="submit" class="space-y-4">
             <div>
-                <InputLabel for="email" value="Email" />
-
+                <InputLabel for="email" value="Email Address" />
                 <TextInput
                     id="email"
                     type="email"
-                    class="mt-1 block w-full"
+                    class="mt-1.5 block w-full"
                     v-model="form.email"
                     required
                     autofocus
                     autocomplete="username"
+                    placeholder="admin@harmoniousacademy.com"
                 />
-
-                <InputError class="mt-2" :message="form.errors.email" />
+                <InputError class="mt-1.5" :message="form.errors.email" />
             </div>
 
-            <div class="mt-4">
+            <div>
                 <InputLabel for="password" value="Password" />
-
-                <TextInput
-                    id="password"
-                    type="password"
-                    class="mt-1 block w-full"
-                    v-model="form.password"
-                    required
-                    autocomplete="current-password"
-                />
-
-                <InputError class="mt-2" :message="form.errors.password" />
-            </div>
-
-            <div class="mt-4 block">
-                <label class="flex items-center">
-                    <Checkbox name="remember" v-model:checked="form.remember" />
-                    <span class="ms-2 text-sm text-stone-700"
-                        >Remember me</span
+                <div class="relative mt-1.5">
+                    <TextInput
+                        id="password"
+                        :type="showPassword ? 'text' : 'password'"
+                        class="block w-full pr-16"
+                        v-model="form.password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="••••••••"
+                    />
+                    <button
+                        type="button"
+                        @click="showPassword = !showPassword"
+                        class="absolute inset-y-0 right-0 px-3.5 text-[11px] font-semibold text-[#6b5a3e] hover:text-[#1d3557] cursor-pointer"
                     >
-                </label>
+                        {{ showPassword ? 'Hide' : 'Show' }}
+                    </button>
+                </div>
+                <InputError class="mt-1.5" :message="form.errors.password" />
             </div>
 
-            <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center justify-between pt-1">
+                <label class="flex items-center cursor-pointer !normal-case !tracking-normal !text-xs !font-medium !text-stone-600">
+                    <Checkbox name="remember" v-model:checked="form.remember" />
+                    <span class="ms-2">Keep me signed in</span>
+                </label>
+
                 <Link
                     v-if="canResetPassword"
                     :href="route('password.request')"
-                    class="rounded-md text-sm text-[#8c6d37] underline hover:text-[#5e4822] focus:outline-none focus:ring-2 focus:ring-amber-300"
+                    class="text-xs font-medium text-[#8c6d37] underline underline-offset-4 hover:text-[#1d3557]"
                 >
-                    Forgot your password?
+                    Forgot password?
                 </Link>
-
-                <PrimaryButton
-                    class="ms-auto"
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
-                    Log in
-                </PrimaryButton>
             </div>
+
+            <button
+                type="submit"
+                :disabled="form.processing"
+                class="w-full mt-2 py-3 px-6 rounded-xl bg-[#162742] hover:bg-[#1f365a] active:scale-[0.99] text-[#faf6ee] font-card text-xs uppercase tracking-[0.2em] font-semibold shadow-md transition-all disabled:opacity-50 cursor-pointer"
+            >
+                {{ form.processing ? 'Signing in...' : 'Sign In to Portal' }}
+            </button>
         </form>
     </GuestLayout>
 </template>

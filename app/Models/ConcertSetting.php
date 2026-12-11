@@ -37,11 +37,8 @@ class ConcertSetting extends Model
     {
         return [
             'academy_name' => 'Harmonious Academy of Music, Dance & Art',
-            'academy_name_si' => 'හාමෝනියස් සංගීත, නර්තන හා කලා ඇකඩමිය',
             'concert_title' => 'HARMONIC GRACE 2026',
-            'concert_title_si' => 'හාමෝනික් ග්‍රේස් 2026',
             'concert_tagline' => 'Artistry in every note & gesture',
-            'concert_tagline_si' => 'සෑම ස්වරයකම සහ චලනයකම කලාත්මක බව',
             'concert_date' => '2026-12-27 14:00:00',
             'concert_time' => '2.00 P.M ONWARDS',
             'venue_name' => 'Hall De Galle',
@@ -90,8 +87,7 @@ class ConcertSetting extends Model
                     'icon' => 'finale',
                 ],
             ],
-            'whatsapp_template' => "Dear :greeting,\n\n:academy cordially invites you to our annual musical & performing arts showcase:\n\n✨ *:concert*\n_\"Artistry in every note & gesture\"_\n\n📅 Date: Sunday, 27th December 2026\n🕑 Time: :time\n📍 Venue: :venue, Galle\n\nPlease open your personalized digital invitation and confirm your attendance here:\n:link\n\nWe look forward to sharing an unforgettable afternoon of music, dance, and art with you!\n\nWarm regards,\n:academy",
-            'whatsapp_template_si' => "හිතවත් :greeting,\n\nහාමෝනියස් සංගීත, නර්තන හා කලා ඇකඩමිය විසින් සංවිධානය කරනු ලබන වාර්ෂික සංගීත හා කලා ප්‍රසංගය සඳහා ඔබට සාදරයෙන් ආරාධනා කරමු.\n\n✨ *:concert*\n_\"සෑම ස්වරයකම සහ චලනයකම කලාත්මක බව\"_\n\n📅 දිනය: 2026 දෙසැම්බර් 27 ඉරිදා\n🕑 වේලාව: පස්වරු 2.00 සිට\n📍 ස්ථානය: හෝල් ඩි ගෝල් (Hall De Galle), ගාල්ල\n\nඔබ වෙනුවෙන්ම වෙන් කළ ඩිජිටල් ආරාධනා පත්‍රය මෙතැනින් විවෘත කර ඔබගේ පැමිණීම තහවුරු කරන්න:\n:link\n\nසංගීතය, නර්තනය සහ කලාවෙන් පිරි මෙම සුන්දර සැන්දෑවට ඔබගේ පැමිණීම ඉමහත් සතුටින් අපේක්ෂා කරමු!\n\nමෙයට,\nහාමෝනියස් සංගීත, නර්තන හා කලා ඇකඩමිය",
+            'whatsapp_template' => "Dear :greeting,\n\nWith great pleasure, *:academy* cordially invites you to our annual showcase of music, dance, and the performing arts.\n\n*:concert*\n_\":tagline\"_\n\n*Event Details*\nDate: :date\nTime: :time (Doors open at 1.30 P.M.)\nVenue: :venue, :address\n\n*Personal Digital Invitation & RSVP*\nPlease open your personalized invitation below to view venue directions, confirm your attendance, and share a note with the academy:\n:link\n\nYour gracious presence will be a wonderful encouragement to our students, performers, and faculty. We look forward to welcoming you.\n\nWarm regards,\n*:academy*",
         ];
     }
 

@@ -61,18 +61,18 @@
             <div class="max-w-md sm:max-w-xl mx-auto w-full flex flex-col items-center">
                 <!-- Academy Name -->
                 <p class="font-card text-[9.5px] sm:text-xs uppercase tracking-[0.24em] sm:tracking-[0.34em] text-[#e3c37b] font-medium leading-relaxed px-2">
-                    {{ isSinhala ? academyNameSi : academyName }}
+                    {{ academyName }}
                 </p>
 
                 <div class="w-14 h-px bg-gradient-to-r from-transparent via-[#e3c37b]/80 to-transparent my-3.5 sm:my-5"></div>
 
                 <!-- Concert Title -->
                 <h1 class="font-editorial text-[2.25rem] sm:text-6xl md:text-7xl font-normal text-white tracking-[0.06em] sm:tracking-[0.08em] uppercase leading-[1.08] drop-shadow-[0_6px_28px_rgba(0,0,0,0.45)]">
-                    {{ isSinhala ? concertTitleSi : concertTitle }}
+                    {{ concertTitle }}
                 </h1>
 
                 <p class="mt-2.5 sm:mt-3 font-serif italic text-base sm:text-2xl text-[#e6dbc5] font-light">
-                    “{{ isSinhala ? concertTaglineSi : concertTagline }}”
+                    “{{ concertTagline }}”
                 </p>
 
                 <!-- Glowing Frosted Glass Guest Dedication Plaque -->
@@ -102,7 +102,7 @@
                 </button>
 
                 <p class="mt-3.5 font-card text-[9.5px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.26em] text-[#c7d1df]/85">
-                    {{ isSinhala ? parsedDate.fullSi : parsedDate.fullEn }} · {{ venueName }}
+                    {{ parsedDate.fullEn }} · {{ venueName }}
                 </p>
             </div>
         </div>
@@ -115,18 +115,15 @@ import MusicalNotationRibbon from '@/Components/Invitation/MusicalNotationRibbon
 import { playHarpGlissando } from '@/Utils/concertSynth';
 import { useLanguage, parseDateParts } from '@/composables/useLanguage';
 
-const { t, isSinhala } = useLanguage();
+const { t } = useLanguage();
 
 const props = defineProps({
     guestName: { type: String, default: 'Honored Guest & Family' },
     guestGreeting: { type: String, default: '' },
     guestCategory: { type: String, default: '' },
     academyName: { type: String, default: 'Harmonious Academy of Music, Dance & Art' },
-    academyNameSi: { type: String, default: 'හාමෝනියස් සංගීත, නර්තන හා කලා ඇකඩමිය' },
     concertTitle: { type: String, default: 'HARMONIC GRACE 2026' },
-    concertTitleSi: { type: String, default: 'හාමෝනික් ග්‍රේස් 2026' },
     concertTagline: { type: String, default: 'Artistry in every note & gesture' },
-    concertTaglineSi: { type: String, default: 'සෑම ස්වරයකම සහ චලනයකම කලාත්මක බව' },
     concertDate: { type: String, default: '2026-12-27 14:00:00' },
     venueName: { type: String, default: 'Hall De Galle' },
 });
@@ -140,12 +137,7 @@ let timers = [];
 
 const parsedDate = computed(() => parseDateParts(props.concertDate));
 
-const displayGuestName = computed(() => {
-    if (isSinhala.value && (!props.guestName || props.guestName === 'Honored Guest & Family')) {
-        return 'ගෞරවනීය ආරාධිත අමුත්තන් සහ පවුලේ සැම';
-    }
-    return props.guestGreeting || props.guestName || 'Honored Guest & Family';
-});
+const displayGuestName = computed(() => props.guestGreeting || props.guestName || 'Honored Guest & Family');
 
 const partCurtains = () => {
     if (isOpening.value) return;

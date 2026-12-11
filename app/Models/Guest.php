@@ -37,7 +37,6 @@ class Guest extends Model
     protected $appends = [
         'invitation_url',
         'whatsapp_url',
-        'whatsapp_url_si',
     ];
 
     protected static function booted(): void
@@ -63,7 +62,7 @@ class Guest extends Model
 
     public function getInvitationUrlAttribute(): string
     {
-        return url("/invite/{$this->slug}");
+        return url("/HAMDA/{$this->slug}");
     }
 
     public function getWhatsappUrlAttribute(): string
@@ -73,53 +72,35 @@ class Guest extends Model
         $greeting = $this->custom_greeting ?: $this->name;
 
         $template = $settings['whatsapp_template'] ?? ConcertSetting::defaults()['whatsapp_template'];
-        $link = url("/invite/{$this->slug}?lang=en");
+        $link = url("/HAMDA/{$this->slug}");
+
+        $formattedDate = 'Sunday, 27th December 2026';
+        if (!empty($settings['concert_date'])) {
+            try {
+                $formattedDate = \Carbon\Carbon::parse($settings['concert_date'])->format('l, jS F Y');
+            } catch (\Throwable) {
+                $formattedDate = 'Sunday, 27th December 2026';
+            }
+        }
 
         $message = str_replace(
-            [':greeting', ':name', ':academy', ':concert', ':date', ':time', ':venue', ':link'],
+            [':greeting', ':name', ':academy', ':concert', ':tagline', ':date', ':time', ':venue', ':address', ':link'],
             [
                 $greeting,
                 $this->name,
                 $settings['academy_name'] ?? 'Harmonious Academy of Music, Dance & Art',
                 $settings['concert_title'] ?? 'HARMONIC GRACE 2026',
-                '27th December 2026',
+                $settings['concert_tagline'] ?? 'Artistry in every note & gesture',
+                $formattedDate,
                 $settings['concert_time'] ?? '2.00 P.M ONWARDS',
                 $settings['venue_name'] ?? 'Hall De Galle',
+                $settings['venue_address'] ?? 'Galle, Sri Lanka',
                 $link,
             ],
             $template
         );
 
-        $encoded = urlencode($message);
-
-        return $phone ? "https://wa.me/{$phone}?text={$encoded}" : "https://wa.me/?text={$encoded}";
-    }
-
-    public function getWhatsappUrlSiAttribute(): string
-    {
-        $phone = preg_replace('/[^0-9]/', '', (string)$this->phone);
-        $settings = ConcertSetting::getAll();
-        $greeting = $this->custom_greeting ?: $this->name;
-
-        $template = $settings['whatsapp_template_si'] ?? ConcertSetting::defaults()['whatsapp_template_si'];
-        $link = url("/invite/{$this->slug}?lang=si");
-
-        $message = str_replace(
-            [':greeting', ':name', ':academy', ':concert', ':date', ':time', ':venue', ':link'],
-            [
-                $greeting,
-                $this->name,
-                $settings['academy_name_si'] ?? 'හාමෝනියස් සංගීත, නර්තන හා කලා ඇකඩමිය',
-                $settings['concert_title_si'] ?? 'හාමෝනික් ග්‍රේස් 2026',
-                '2026 දෙසැම්බර් 27',
-                $settings['concert_time'] ?? 'පස්වරු 2.00 සිට',
-                $settings['venue_name'] ?? 'Hall De Galle',
-                $link,
-            ],
-            $template
-        );
-
-        $encoded = urlencode($message);
+        $encoded = rawurlencode($message);
 
         return $phone ? "https://wa.me/{$phone}?text={$encoded}" : "https://wa.me/?text={$encoded}";
     }

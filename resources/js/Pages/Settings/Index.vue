@@ -1,7 +1,7 @@
 <script setup>
+import { computed, ref } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
 
 const props = defineProps({
     settings: { type: Object, required: true },
@@ -9,11 +9,8 @@ const props = defineProps({
 
 const form = useForm({
     academy_name: props.settings.academy_name || 'Harmonious Academy of Music, Dance & Art',
-    academy_name_si: props.settings.academy_name_si || 'හාමෝනියස් සංගීත, නර්තන හා කලා ඇකඩමිය',
     concert_title: props.settings.concert_title || 'HARMONIC GRACE 2026',
-    concert_title_si: props.settings.concert_title_si || 'හාමෝනික් ග්‍රේස් 2026',
     concert_tagline: props.settings.concert_tagline || 'Artistry in every note & gesture',
-    concert_tagline_si: props.settings.concert_tagline_si || 'සෑම ස්වරයකම සහ චලනයකම කලාත්මක බව',
     concert_date: props.settings.concert_date || '2026-12-27 14:00:00',
     concert_time: props.settings.concert_time || '2.00 P.M ONWARDS',
     venue_name: props.settings.venue_name || 'Hall De Galle',
@@ -25,27 +22,63 @@ const form = useForm({
     about_concert: props.settings.about_concert || '',
     music_url: props.settings.music_url || '/music/concert.mp3',
     whatsapp_template: props.settings.whatsapp_template || '',
-    whatsapp_template_si: props.settings.whatsapp_template_si || '',
-    events: Array.isArray(props.settings.events) ? JSON.parse(JSON.stringify(props.settings.events)) : [],
 });
 
-const activeTemplateTab = ref('en');
+const templateTextarea = ref(null);
 
-const addEvent = () => {
-    form.events.push({
-        name: 'NEW PROGRAMME SEGMENT',
-        date: '27th December 2026',
-        time: '3:00 PM',
-        venue: `Main Auditorium, ${form.venue_name}`,
-        dress_code: 'Instrumental & Vocal Performance',
-        tag: 'Showcase',
-        icon: 'music',
+const placeholders = [
+    ':greeting', ':name', ':academy', ':concert',
+    ':tagline', ':date', ':time', ':venue', ':address', ':link',
+];
+
+const insertPlaceholder = (ph) => {
+    const el = templateTextarea.value;
+    if (!el) {
+        form.whatsapp_template += ph;
+        return;
+    }
+    const start = el.selectionStart ?? form.whatsapp_template.length;
+    const end = el.selectionEnd ?? start;
+    form.whatsapp_template =
+        form.whatsapp_template.slice(0, start) + ph + form.whatsapp_template.slice(end);
+    requestAnimationFrame(() => {
+        el.focus();
+        el.setSelectionRange(start + ph.length, start + ph.length);
     });
 };
 
-const removeEvent = (index) => {
-    form.events.splice(index, 1);
-};
+const formattedSampleDate = computed(() => {
+    try {
+        const d = new Date((form.concert_date || '2026-12-27 14:00:00').replace(' ', 'T'));
+        if (isNaN(d.getTime())) return 'Sunday, 27th December 2026';
+        const day = d.getDate();
+        const suffix = (day % 10 === 1 && day !== 11) ? 'st' : (day % 10 === 2 && day !== 12) ? 'nd' : (day % 10 === 3 && day !== 13) ? 'rd' : 'th';
+        return `${d.toLocaleDateString('en-US', { weekday: 'long' })}, ${day}${suffix} ${d.toLocaleDateString('en-US', { month: 'long' })} ${d.getFullYear()}`;
+    } catch {
+        return 'Sunday, 27th December 2026';
+    }
+});
+
+const liveWhatsappPreview = computed(() => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://hoomansdigital.com';
+    const replacements = {
+        ':greeting': 'Prof. & Mrs. Ananda Wijesekera',
+        ':name': 'Prof. & Mrs. Ananda Wijesekera',
+        ':academy': form.academy_name || 'Harmonious Academy of Music, Dance & Art',
+        ':concert': form.concert_title || 'HARMONIC GRACE 2026',
+        ':tagline': form.concert_tagline || 'Artistry in every note & gesture',
+        ':date': formattedSampleDate.value,
+        ':time': form.concert_time || '2.00 P.M ONWARDS',
+        ':venue': form.venue_name || 'Hall De Galle',
+        ':address': form.venue_address || 'Galle, Sri Lanka',
+        ':link': `${origin}/HAMDA/prof-ananda-wijesekera`,
+    };
+    let text = form.whatsapp_template || '';
+    for (const [k, v] of Object.entries(replacements)) {
+        text = text.split(k).join(v);
+    }
+    return text;
+});
 
 const submit = () => {
     form.post(route('settings.update'), {
@@ -55,42 +88,40 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Concert Settings &amp; Programme" />
+    <Head title="Concert Settings" />
 
     <AuthenticatedLayout>
         <template #header>
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="inline-block w-2 h-2 rounded-full bg-[#4e8a88]"></span>
-                        <span class="text-[11px] font-semibold uppercase tracking-widest text-stone-500">Concert Configuration</span>
+                        <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-stone-500">Concert Configuration</span>
                     </div>
-                    <h2 class="font-serif text-2xl font-bold leading-tight text-[#1d3557] mt-1">
-                        Concert Details, Programme &amp; Templates
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold leading-tight text-[#1d3557] mt-0.5 sm:mt-1">
+                        Concert Details &amp; WhatsApp Template
                     </h2>
-                    <p class="text-xs text-stone-500 mt-0.5">
-                        Customize academy identity, concert schedule, Hall De Galle venue details, and bilingual WhatsApp messages
+                    <p class="text-xs text-stone-500 mt-0.5 hidden sm:block">
+                        Customize academy identity, Hall De Galle venue details, music track, and WhatsApp invitation message
                     </p>
                 </div>
-                <div>
-                    <button
-                        type="button"
-                        @click="submit"
-                        :disabled="form.processing"
-                        class="px-5 py-2.5 rounded-xl bg-[#1d3557] hover:bg-[#13243b] text-white text-xs font-semibold shadow-2xs disabled:opacity-50 transition-colors"
-                    >
-                        {{ form.processing ? 'Saving...' : 'Save Settings' }}
-                    </button>
-                </div>
+                <button
+                    type="button"
+                    @click="submit"
+                    :disabled="form.processing"
+                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#1d3557] hover:bg-[#13243b] active:scale-[0.98] text-white text-xs font-semibold shadow-2xs disabled:opacity-50 transition-all cursor-pointer"
+                >
+                    {{ form.processing ? 'Saving...' : 'Save Settings' }}
+                </button>
             </div>
         </template>
 
-        <div class="py-8">
-            <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-7">
-                <form @submit.prevent="submit" novalidate class="space-y-7">
+        <div class="py-5 sm:py-8">
+            <div class="mx-auto max-w-5xl px-3.5 sm:px-6 lg:px-8 space-y-5 sm:space-y-7">
+                <form @submit.prevent="submit" novalidate class="space-y-5 sm:space-y-7">
                     <!-- Success / Error Banners -->
-                    <div v-if="form.recentlySuccessful" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium">
-                        Concert details, programme, and WhatsApp templates saved successfully!
+                    <div v-if="form.recentlySuccessful" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-medium">
+                        Concert details and WhatsApp template saved successfully!
                     </div>
                     <div v-if="form.hasErrors" class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs space-y-1">
                         <p class="font-bold">Please review the errors below:</p>
@@ -100,39 +131,27 @@ const submit = () => {
                     </div>
 
                     <!-- Academy & Concert Identity -->
-                    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#e8e1d4] space-y-5">
-                        <div class="border-b border-[#f0ece3] pb-4 flex items-center justify-between">
+                    <div class="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#e8e1d4] space-y-5">
+                        <div class="border-b border-[#f0ece3] pb-3.5 flex items-center justify-between gap-2">
                             <div>
-                                <h3 class="font-serif text-lg font-bold text-[#1d3557]">Academy &amp; Concert Identity</h3>
-                                <p class="text-xs text-stone-500 mt-0.5">Displayed on the watercolor invitation card, envelope cover, print card, and social previews</p>
+                                <h3 class="font-serif text-base sm:text-lg font-bold text-[#1d3557]">Academy &amp; Concert Identity</h3>
+                                <p class="text-xs text-stone-500 mt-0.5">Displayed on the digital invitation, curtains, printable card, and social previews</p>
                             </div>
-                            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#4e8a88] bg-[#4e8a88]/10 px-2.5 py-1 rounded-full">Identity</span>
+                            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#4e8a88] bg-[#4e8a88]/10 px-2.5 py-1 rounded-full shrink-0">Identity</span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                            <div>
-                                <label class="block font-semibold text-stone-700 mb-1">Academy Name (English) *</label>
-                                <input type="text" v-model="form.academy_name" required class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                            <div class="sm:col-span-2">
+                                <label class="block font-semibold text-stone-700 mb-1">Academy Name *</label>
+                                <input type="text" v-model="form.academy_name" required class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
                             </div>
                             <div>
-                                <label class="block font-semibold text-stone-700 mb-1">Academy Name (සිංහල)</label>
-                                <input type="text" v-model="form.academy_name_si" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                                <label class="block font-semibold text-stone-700 mb-1">Concert Title *</label>
+                                <input type="text" v-model="form.concert_title" required class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
                             </div>
                             <div>
-                                <label class="block font-semibold text-stone-700 mb-1">Concert Title (English) *</label>
-                                <input type="text" v-model="form.concert_title" required class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-stone-700 mb-1">Concert Title (සිංහල)</label>
-                                <input type="text" v-model="form.concert_title_si" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-stone-700 mb-1">Tagline / Theme (English)</label>
-                                <input type="text" v-model="form.concert_tagline" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-stone-700 mb-1">Tagline / Theme (සිංහල)</label>
-                                <input type="text" v-model="form.concert_tagline_si" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                                <label class="block font-semibold text-stone-700 mb-1">Tagline / Theme</label>
+                                <input type="text" v-model="form.concert_tagline" class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block font-semibold text-stone-700 mb-1">About the Concert (Welcome Note)</label>
@@ -140,139 +159,107 @@ const submit = () => {
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block font-semibold text-stone-700 mb-1">Background Concert Music Path or URL (MP3)</label>
-                                <input type="text" v-model="form.music_url" placeholder="/music/concert.mp3" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
-                                <p class="text-[11px] text-stone-400 mt-1">Place a custom track at <code>public/music/concert.mp3</code> or paste any direct MP3 URL. If unavailable, a gentle classical chamber arpeggio plays automatically.</p>
+                                <input type="text" v-model="form.music_url" placeholder="/music/concert.mp3" class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                                <p class="text-[11px] text-stone-400 mt-1">Place a custom track at <code>public/music/concert.mp3</code> or paste any direct MP3 URL. Falls back to the built-in classical chamber synth if unavailable.</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Date, Time, Venue & RSVP Contact -->
-                    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#e8e1d4] space-y-5">
-                        <div class="border-b border-[#f0ece3] pb-4 flex items-center justify-between">
+                    <!-- Date, Venue & RSVP Contact -->
+                    <div class="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#e8e1d4] space-y-5">
+                        <div class="border-b border-[#f0ece3] pb-3.5 flex items-center justify-between gap-2">
                             <div>
-                                <h3 class="font-serif text-lg font-bold text-[#1d3557]">Date, Concert Hall &amp; RSVP Contact</h3>
-                                <p class="text-xs text-stone-500 mt-0.5">Countdown target, venue details, Google Maps link, and academy RSVP contact</p>
+                                <h3 class="font-serif text-base sm:text-lg font-bold text-[#1d3557]">Date, Concert Hall &amp; Contact</h3>
+                                <p class="text-xs text-stone-500 mt-0.5">Countdown target, Hall De Galle map link, and academy inquiry details</p>
                             </div>
-                            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#82612b] bg-[#faf6ee] border border-[#d4b475]/50 px-2.5 py-1 rounded-full">Venue &amp; RSVP</span>
+                            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#82612b] bg-[#faf6ee] border border-[#d4b475]/50 px-2.5 py-1 rounded-full shrink-0">Venue</span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                             <div>
                                 <label class="block font-semibold text-stone-700 mb-1">Concert Date &amp; Start (YYYY-MM-DD HH:MM:SS) *</label>
-                                <input type="text" v-model="form.concert_date" required class="w-full font-mono text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                                <input type="text" v-model="form.concert_date" required class="w-full py-2.5 font-mono text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
                             </div>
                             <div>
                                 <label class="block font-semibold text-stone-700 mb-1">Display Time Label *</label>
-                                <input type="text" v-model="form.concert_time" required placeholder="2.00 P.M ONWARDS" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                                <input type="text" v-model="form.concert_time" required placeholder="2.00 P.M ONWARDS" class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
                             </div>
                             <div>
                                 <label class="block font-semibold text-stone-700 mb-1">Concert Hall / Venue Name *</label>
-                                <input type="text" v-model="form.venue_name" required class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                                <input type="text" v-model="form.venue_name" required class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
                             </div>
                             <div>
-                                <label class="block font-semibold text-stone-700 mb-1">Venue City / Full Address</label>
-                                <input type="text" v-model="form.venue_address" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                                <label class="block font-semibold text-stone-700 mb-1">Venue City / Address</label>
+                                <input type="text" v-model="form.venue_address" class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block font-semibold text-stone-700 mb-1">Google Maps Directions URL</label>
-                                <input type="url" v-model="form.venue_map_url" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                                <input type="url" v-model="form.venue_map_url" class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
                             </div>
                             <div>
-                                <label class="block font-semibold text-stone-700 mb-1">RSVP Contact Phone / WhatsApp</label>
-                                <input type="text" v-model="form.rsvp_phone" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                                <label class="block font-semibold text-stone-700 mb-1">Contact Phone / WhatsApp</label>
+                                <input type="text" v-model="form.rsvp_phone" class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
                             </div>
                             <div>
-                                <label class="block font-semibold text-stone-700 mb-1">RSVP Contact Person / Office</label>
-                                <input type="text" v-model="form.rsvp_contact_name" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                                <label class="block font-semibold text-stone-700 mb-1">Contact Person / Office</label>
+                                <input type="text" v-model="form.rsvp_contact_name" class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block font-semibold text-stone-700 mb-1">RSVP Deadline Label</label>
-                                <input type="text" v-model="form.rsvp_deadline" placeholder="20th December 2026" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
+                                <input type="text" v-model="form.rsvp_deadline" placeholder="20th December 2026" class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
                             </div>
                         </div>
                     </div>
 
-                    <!-- Concert Programme Builder -->
-                    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#e8e1d4] space-y-5">
-                        <div class="flex items-center justify-between border-b border-[#f0ece3] pb-4">
-                            <div>
-                                <h3 class="font-serif text-lg font-bold text-[#1d3557]">Concert Programme &amp; Acts</h3>
-                                <p class="text-xs text-stone-500 mt-0.5">Schedule highlights shown on the digital concert invitation</p>
-                            </div>
-                            <button type="button" @click="addEvent" class="px-3.5 py-1.5 rounded-xl bg-[#faf6ee] border border-[#d4b475]/70 text-[#1d3557] text-xs font-semibold hover:bg-[#f2ead8]">
-                                + Add Segment
+                    <!-- WhatsApp Message Template + Live Preview -->
+                    <div class="bg-gradient-to-b from-[#fafcf9] to-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border-2 border-emerald-500/30 space-y-5">
+                        <div class="border-b border-emerald-100 pb-3.5">
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-[#1d3557]">WhatsApp Concert Invitation Template</h3>
+                            <p class="text-xs text-stone-600 mt-0.5">Tap any placeholder pill below to insert it into your message</p>
+                        </div>
+
+                        <div class="text-xs bg-white p-3 rounded-2xl border border-emerald-200 flex flex-wrap items-center gap-1.5">
+                            <span class="font-bold text-stone-700 mr-1">Insert:</span>
+                            <button
+                                v-for="ph in placeholders"
+                                :key="ph"
+                                type="button"
+                                @click="insertPlaceholder(ph)"
+                                class="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 border border-emerald-200 rounded-md font-mono font-bold text-[11px] transition-all cursor-pointer"
+                            >
+                                {{ ph }}
                             </button>
                         </div>
 
-                        <div class="space-y-4">
-                            <div v-for="(ev, idx) in form.events" :key="idx" class="p-4 sm:p-5 rounded-2xl border border-[#e8e1d4] bg-[#faf8f4] space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-card font-bold text-xs text-[#1d3557] uppercase tracking-wider">Segment #{{ idx + 1 }}</span>
-                                    <button type="button" @click="removeEvent(idx)" class="text-stone-400 hover:text-rose-600 text-xs font-semibold">Remove</button>
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                                    <div>
-                                        <label class="block font-semibold text-stone-600 mb-1">Segment Title</label>
-                                        <input type="text" v-model="ev.name" class="w-full text-xs rounded-xl border-stone-200 bg-white" />
-                                    </div>
-                                    <div>
-                                        <label class="block font-semibold text-stone-600 mb-1">Time</label>
-                                        <input type="text" v-model="ev.time" class="w-full text-xs rounded-xl border-stone-200 bg-white" />
-                                    </div>
-                                    <div>
-                                        <label class="block font-semibold text-stone-600 mb-1">Badge / Tag</label>
-                                        <input type="text" v-model="ev.tag" placeholder="Act I · Music" class="w-full text-xs rounded-xl border-stone-200 bg-white" />
-                                    </div>
-                                    <div>
-                                        <label class="block font-semibold text-stone-600 mb-1">Hall / Stage Area</label>
-                                        <input type="text" v-model="ev.venue" class="w-full text-xs rounded-xl border-stone-200 bg-white" />
-                                    </div>
-                                    <div>
-                                        <label class="block font-semibold text-stone-600 mb-1">Description / Attire</label>
-                                        <input type="text" v-model="ev.dress_code" class="w-full text-xs rounded-xl border-stone-200 bg-white" />
-                                    </div>
-                                    <div>
-                                        <label class="block font-semibold text-stone-600 mb-1">Icon Style</label>
-                                        <select v-model="ev.icon" class="w-full text-xs rounded-xl border-stone-200 bg-white">
-                                            <option value="reception">Doors / Welcome</option>
-                                            <option value="music">Music / Recital</option>
-                                            <option value="dance">Dance / Gesture</option>
-                                            <option value="finale">Grand Finale</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Bilingual WhatsApp Message Templates -->
-                    <div class="bg-gradient-to-b from-[#fafcf9] to-white p-6 sm:p-8 rounded-3xl border-2 border-emerald-500/30 space-y-5">
-                        <div class="border-b border-emerald-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
                             <div>
-                                <h3 class="font-serif text-xl font-bold text-[#1d3557]">WhatsApp Concert Invitation Templates</h3>
-                                <p class="text-xs text-stone-600 mt-0.5">Used when clicking WhatsApp buttons on the Guest Directory</p>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1.5">Template Editor</label>
+                                <textarea
+                                    ref="templateTextarea"
+                                    v-model="form.whatsapp_template"
+                                    rows="12"
+                                    class="w-full font-mono text-xs leading-relaxed p-3.5 rounded-2xl border border-stone-300 focus:border-emerald-600 focus:ring-emerald-600 bg-white"
+                                ></textarea>
                             </div>
-                            <div class="flex items-center gap-1.5 p-1 bg-stone-100 rounded-xl border border-stone-200">
-                                <button type="button" @click="activeTemplateTab = 'en'" class="px-3.5 py-1.5 rounded-lg text-xs font-bold" :class="activeTemplateTab === 'en' ? 'bg-[#1d3557] text-white' : 'text-stone-600'">English</button>
-                                <button type="button" @click="activeTemplateTab = 'si'" class="px-3.5 py-1.5 rounded-lg text-xs font-bold" :class="activeTemplateTab === 'si' ? 'bg-[#25D366] text-white' : 'text-stone-600'">සිංහල</button>
+
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1.5">Live WhatsApp Preview</label>
+                                <div class="rounded-2xl bg-[#e7f7ec] border border-emerald-200/80 p-4 shadow-inner">
+                                    <div class="bg-white rounded-xl rounded-tl-xs p-3.5 shadow-xs text-[12px] text-stone-800 leading-relaxed whitespace-pre-wrap break-words font-sans">
+                                        {{ liveWhatsappPreview }}
+                                    </div>
+                                    <p class="text-[10px] text-emerald-800/70 text-right mt-2">Sample preview for Prof. &amp; Mrs. Ananda Wijesekera</p>
+                                </div>
                             </div>
-                        </div>
-
-                        <div class="text-xs bg-white p-3.5 rounded-2xl border border-emerald-200 flex flex-wrap items-center gap-2">
-                            <span class="font-bold text-stone-800">Placeholders:</span>
-                            <span v-for="ph in [':greeting', ':name', ':academy', ':concert', ':date', ':time', ':venue', ':link']" :key="ph" class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded font-mono font-bold text-[11px]">{{ ph }}</span>
-                        </div>
-
-                        <div v-show="activeTemplateTab === 'en'">
-                            <textarea v-model="form.whatsapp_template" rows="10" class="w-full font-mono text-xs sm:text-sm leading-relaxed p-4 rounded-2xl border border-stone-300 bg-white"></textarea>
-                        </div>
-                        <div v-show="activeTemplateTab === 'si'">
-                            <textarea v-model="form.whatsapp_template_si" rows="10" class="w-full font-mono text-xs sm:text-sm leading-relaxed p-4 rounded-2xl border border-emerald-300 bg-white"></textarea>
                         </div>
                     </div>
 
-                    <div class="flex justify-end pt-2">
-                        <button type="submit" :disabled="form.processing" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#1d3557] hover:bg-[#13243b] text-white font-semibold text-xs tracking-wider shadow-sm disabled:opacity-50">
+                    <div class="flex justify-end pt-1">
+                        <button
+                            type="submit"
+                            :disabled="form.processing"
+                            class="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#1d3557] hover:bg-[#13243b] active:scale-[0.99] text-white font-semibold text-xs tracking-wider shadow-sm disabled:opacity-50 cursor-pointer"
+                        >
                             {{ form.processing ? 'Saving...' : 'Save All Concert Settings' }}
                         </button>
                     </div>

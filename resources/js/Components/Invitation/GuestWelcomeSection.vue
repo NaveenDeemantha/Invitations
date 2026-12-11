@@ -16,37 +16,25 @@
                     {{ displayGuestName }}
                 </h2>
 
-                <div class="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <div v-if="guestCategory" class="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
                     <span
-                        v-if="guestCategory"
                         class="px-3.5 py-1 rounded-full bg-[#1d3557]/10 text-[#1d3557] font-card text-[10px] uppercase tracking-[0.22em] font-semibold"
                     >
                         {{ guestCategory }}
-                    </span>
-                    <span
-                        v-if="maxGuests"
-                        class="px-3.5 py-1 rounded-full bg-[#b8924a]/15 text-[#7c5d24] font-card text-[10px] uppercase tracking-[0.18em] font-semibold"
-                    >
-                        {{ t('rsvp', 'reservedForCount', maxGuests) }}
                     </span>
                 </div>
 
                 <div class="w-16 h-px bg-gradient-to-r from-[#b8924a] to-transparent mx-auto lg:mx-0 my-7"></div>
 
                 <p class="font-serif text-lg sm:text-xl text-[#38332c] leading-[1.8]">
-                    <template v-if="isSinhala">
-                        හාමෝනියස් සංගීත, නර්තන හා කලා ඇකඩමියේ දක්ෂ සිසුන් සහ ආචාර්ය මණ්ඩලය ඉදිරිපත් කරන සංගීතය, නර්තනය සහ කලා රසාස්වාදයෙන් පිරි <strong>හාමෝනික් ග්‍රේස් 2026</strong> ප්‍රසංගය සඳහා ඔබගේ ගෞරවනීය පැමිණීම සාදරයෙන් අපේක්ෂා කරමු.
-                    </template>
-                    <template v-else>
-                        {{ aboutConcert }}
-                    </template>
+                    {{ aboutConcert }}
                 </p>
             </div>
 
             <!-- Right Theatrical Column: 3 Interactive Musical Discipline Spotlight Cards -->
             <div class="lg:col-span-5 space-y-4">
                 <p class="font-card text-[10px] uppercase tracking-[0.28em] text-[#8a7043] font-semibold text-center lg:text-left">
-                    {{ isSinhala ? 'කලා අංශ — නාදය අසන්න' : 'Three Pillars of Artistry — Tap to Hear' }}
+                    Three Pillars of Artistry — Tap to Hear
                 </p>
 
                 <button
@@ -80,13 +68,13 @@
                         </div>
                         <div>
                             <h3 class="font-editorial text-xl font-normal tracking-wide">
-                                {{ isSinhala ? pillar.titleSi : pillar.title }}
+                                {{ pillar.title }}
                             </h3>
                             <p
                                 class="font-serif italic text-sm mt-0.5"
                                 :class="activePillar === pillar.id ? 'text-[#d8ccb5]' : 'text-[#5b5246]'"
                             >
-                                {{ isSinhala ? pillar.subtitleSi : pillar.subtitle }}
+                                {{ pillar.subtitle }}
                             </p>
                         </div>
                     </div>
@@ -113,13 +101,12 @@ import MusicalNotationRibbon from '@/Components/Invitation/MusicalNotationRibbon
 import { playActMotif } from '@/Utils/concertSynth';
 import { useLanguage } from '@/composables/useLanguage';
 
-const { t, isSinhala } = useLanguage();
+const { t } = useLanguage();
 
 const props = defineProps({
     guestName: { type: String, default: 'Honored Guest & Family' },
     guestGreeting: { type: String, default: '' },
     guestCategory: { type: String, default: '' },
-    maxGuests: { type: Number, default: 2 },
     aboutConcert: { type: String, default: '' },
 });
 
@@ -131,9 +118,7 @@ const pillars = [
         id: 'music',
         motif: 'music',
         title: 'Music',
-        titleSi: 'සංගීතය',
         subtitle: 'Piano, violin, vocal harmony & orchestra',
-        subtitleSi: 'පියානෝ, වයලීන, ගායනා සහ වාද්‍ය වෘන්දය',
         tintBg: 'rgba(29, 53, 87, 0.11)',
         tintFg: '#1d3557',
     },
@@ -141,9 +126,7 @@ const pillars = [
         id: 'dance',
         motif: 'dance',
         title: 'Dance',
-        titleSi: 'නර්තනය',
         subtitle: 'Classical grace & contemporary rhythm',
-        subtitleSi: 'සම්ප්‍රදායික සහ නවීන නර්තන අංග',
         tintBg: 'rgba(124, 106, 150, 0.14)',
         tintFg: '#634d82',
     },
@@ -151,9 +134,7 @@ const pillars = [
         id: 'art',
         motif: 'reception',
         title: 'Artistry',
-        titleSi: 'කලාත්මක බව',
         subtitle: 'Visual storytelling in every gesture',
-        subtitleSi: 'සෑම චලනයකම සෞන්දර්යය',
         tintBg: 'rgba(78, 138, 136, 0.14)',
         tintFg: '#356d6b',
     },
@@ -168,12 +149,7 @@ const soundPillar = (p) => {
     }, 1150);
 };
 
-const displayGuestName = computed(() => {
-    if (isSinhala.value && (!props.guestName || props.guestName === 'Honored Guest & Family')) {
-        return 'ගෞරවනීය ආරාධිත අමුත්තන් සහ පවුලේ සැම';
-    }
-    return props.guestGreeting || props.guestName || 'Honored Guest & Family';
-});
+const displayGuestName = computed(() => props.guestGreeting || props.guestName || 'Honored Guest & Family');
 </script>
 
 <style scoped>

@@ -23,16 +23,40 @@ class InvitationController extends Controller
         }
 
         $settings = ConcertSetting::getAll();
-        $wishes = Wish::where('is_approved', true)
-            ->latest()
-            ->take(20)
-            ->get();
 
         return Inertia::render('Invitation/Show', [
             'guest' => $guest,
             'settings' => $settings,
-            'wishes' => $wishes,
             'isPreview' => false,
+            'isGeneral' => false,
+        ]);
+    }
+
+    /**
+     * Public General Concert Invitation Page (/HAMDA) for anyone navigating back from a personal link or sharing generally.
+     */
+    public function general(): Response
+    {
+        $generalGuest = new Guest([
+            'id' => 0,
+            'name' => 'Honored Guest & Family',
+            'slug' => 'general',
+            'phone' => null,
+            'custom_greeting' => 'Distinguished Guest & Family',
+            'guest_category' => 'General Invitation',
+            'max_guests' => 4,
+            'status' => 'pending',
+            'attending_count' => 0,
+            'special_requests' => null,
+        ]);
+
+        $settings = ConcertSetting::getAll();
+
+        return Inertia::render('Invitation/Show', [
+            'guest' => $generalGuest,
+            'settings' => $settings,
+            'isPreview' => false,
+            'isGeneral' => true,
         ]);
     }
 
@@ -55,16 +79,12 @@ class InvitationController extends Controller
         ]);
 
         $settings = ConcertSetting::getAll();
-        $wishes = Wish::where('is_approved', true)
-            ->latest()
-            ->take(20)
-            ->get();
 
         return Inertia::render('Invitation/Show', [
             'guest' => $mockGuest,
             'settings' => $settings,
-            'wishes' => $wishes,
             'isPreview' => true,
+            'isGeneral' => false,
         ]);
     }
 
@@ -77,13 +97,13 @@ class InvitationController extends Controller
         $settings = ConcertSetting::getAll();
         $invitationUrl = $guest
             ? route('invitation.show', ['slug' => $guest->slug])
-            : route('invitation.preview');
+            : route('invitation.general');
 
         return Inertia::render('Invitation/PrintCard', [
             'settings' => $settings,
             'guest' => $guest,
             'invitationUrl' => $invitationUrl,
-            'backUrl' => $guest ? route('invitation.show', ['slug' => $guest->slug]) : route('invitation.preview'),
+            'backUrl' => $guest ? route('invitation.show', ['slug' => $guest->slug]) : route('invitation.general'),
         ]);
     }
 
@@ -133,6 +153,26 @@ class InvitationController extends Controller
 
         Wish::create([
             'guest_id' => $guest?->id,
+            'guest_name' => $validated['guest_name'],
+            'message' => $validated['message'],
+            'is_approved' => true,
+        ]);
+
+        return back()->with('success', 'Thank you! Your message of encouragement has been posted to the concert guestbook.');
+    }
+
+    /**
+     * Leave an encouraging message or wish from the general /HAMDA invitation page.
+     */
+    public function generalWish(Request $request)
+    {
+        $validated = $request->validate([
+            'guest_name' => 'required|string|max:100',
+            'message' => 'required|string|max:1000',
+        ]);
+
+        Wish::create([
+            'guest_id' => null,
             'guest_name' => $validated['guest_name'],
             'message' => $validated['message'],
             'is_approved' => true,

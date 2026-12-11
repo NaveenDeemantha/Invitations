@@ -26,11 +26,8 @@ class ConcertSettingController extends Controller
     {
         $validated = $request->validate([
             'academy_name' => 'required|string|max:200',
-            'academy_name_si' => 'nullable|string|max:250',
             'concert_title' => 'required|string|max:150',
-            'concert_title_si' => 'nullable|string|max:200',
             'concert_tagline' => 'nullable|string|max:250',
-            'concert_tagline_si' => 'nullable|string|max:250',
             'concert_date' => 'required|string|max:100',
             'concert_time' => 'required|string|max:100',
             'venue_name' => 'required|string|max:200',
@@ -42,7 +39,6 @@ class ConcertSettingController extends Controller
             'about_concert' => 'nullable|string|max:2000',
             'music_url' => 'nullable|string|max:500',
             'whatsapp_template' => 'nullable|string|max:3000',
-            'whatsapp_template_si' => 'nullable|string|max:3000',
             'events' => 'nullable|array',
             'events.*.name' => 'nullable|string|max:120',
             'events.*.date' => 'nullable|string|max:60',
