@@ -62,9 +62,11 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/guests/{guest}', [GuestController::class, 'update'])->name('guests.update');
     Route::delete('/guests/{guest}', [GuestController::class, 'destroy'])->name('guests.destroy');
 
-    // Concert Settings & Programme
+    // Concert Settings & Music Upload
     Route::get('/settings', [ConcertSettingController::class, 'index'])->name('settings.index');
     Route::post('/settings', [ConcertSettingController::class, 'update'])->name('settings.update');
+    Route::post('/settings/music', [ConcertSettingController::class, 'uploadMusic'])->name('settings.music.upload');
+    Route::delete('/settings/music', [ConcertSettingController::class, 'resetMusic'])->name('settings.music.reset');
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

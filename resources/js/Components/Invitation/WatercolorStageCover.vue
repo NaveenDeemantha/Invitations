@@ -142,8 +142,8 @@ const displayGuestName = computed(() => props.guestGreeting || props.guestName |
 const partCurtains = () => {
     if (isOpening.value) return;
     isOpening.value = true;
-    playHarpGlissando();
     emit('opened');
+    playHarpGlissando();
 
     timers.push(setTimeout(() => {
         isFadingOut.value = true;

@@ -50,9 +50,54 @@ class ConcertSettingController extends Controller
         ]);
 
         foreach ($validated as $key => $value) {
-            ConcertSetting::set($key, $value);
+            ConcertSetting::set($key, $value ?? '');
         }
 
-        return back()->with('success', 'Concert details, programme schedule, and templates updated successfully!');
+        return back()->with('success', 'Concert details and WhatsApp template updated successfully!');
+    }
+
+    /**
+     * Upload a custom MP3/M4A/WAV/OGG background concert track directly to public/music.
+     */
+    public function uploadMusic(Request $request)
+    {
+        $request->validate([
+            'music_file' => 'required|file|mimes:mp3,wav,m4a,aac,ogg,mp4|max:20480',
+        ]);
+
+        $musicDir = public_path('music');
+        if (!is_dir($musicDir)) {
+            mkdir($musicDir, 0755, true);
+        }
+
+        // Remove any previous custom uploaded tracks to keep storage clean
+        foreach (glob($musicDir . DIRECTORY_SEPARATOR . 'concert-custom-*') ?: [] as $oldFile) {
+            @unlink($oldFile);
+        }
+
+        $file = $request->file('music_file');
+        $ext = strtolower($file->getClientOriginalExtension() ?: 'mp3');
+        $filename = 'concert-custom-' . time() . '.' . $ext;
+        $file->move($musicDir, $filename);
+
+        $publicPath = '/music/' . $filename;
+        ConcertSetting::set('music_url', $publicPath);
+
+        return back()->with('success', 'New concert music track uploaded and activated!');
+    }
+
+    /**
+     * Remove custom uploaded track and switch back to the built-in classical concert theme.
+     */
+    public function resetMusic()
+    {
+        $musicDir = public_path('music');
+        foreach (glob($musicDir . DIRECTORY_SEPARATOR . 'concert-custom-*') ?: [] as $oldFile) {
+            @unlink($oldFile);
+        }
+
+        ConcertSetting::set('music_url', '');
+
+        return back()->with('success', 'Restored the built-in classical chamber music track.');
     }
 }

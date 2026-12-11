@@ -1,7 +1,8 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, useForm, router } from '@inertiajs/vue3';
+import { getBuiltInChamberBlobUrl } from '@/Utils/iosMediaAudio';
 
 const props = defineProps({
     settings: { type: Object, required: true },
@@ -20,8 +21,62 @@ const form = useForm({
     rsvp_contact_name: props.settings.rsvp_contact_name || 'Academy Secretariat',
     rsvp_deadline: props.settings.rsvp_deadline || '20th December 2026',
     about_concert: props.settings.about_concert || '',
-    music_url: props.settings.music_url || '/music/concert.mp3',
+    music_url: props.settings.music_url || '',
     whatsapp_template: props.settings.whatsapp_template || '',
+});
+
+watch(
+    () => props.settings.music_url,
+    (val) => {
+        form.music_url = val || '';
+    }
+);
+
+// Direct Audio File Upload Form
+const musicInputRef = ref(null);
+const musicUploadForm = useForm({
+    music_file: null,
+});
+const resettingMusic = ref(false);
+
+const onMusicFileSelected = (e) => {
+    const file = e.target.files?.[0] || null;
+    musicUploadForm.music_file = file;
+};
+
+const uploadMusicFile = () => {
+    if (!musicUploadForm.music_file) return;
+    musicUploadForm.post(route('settings.music.upload'), {
+        forceFormData: true,
+        preserveScroll: true,
+        onSuccess: () => {
+            musicUploadForm.reset();
+            if (musicInputRef.value) musicInputRef.value.value = '';
+        },
+    });
+};
+
+const resetToBuiltInMusic = () => {
+    if (!confirm('Remove custom uploaded audio and restore the built-in classical chamber track?')) return;
+    resettingMusic.value = true;
+    router.delete(route('settings.music.reset'), {
+        preserveScroll: true,
+        onFinish: () => {
+            resettingMusic.value = false;
+        },
+    });
+};
+
+const activePreviewAudioSrc = computed(() => {
+    const custom = (form.music_url || '').trim();
+    if (custom) return custom;
+    return typeof window !== 'undefined' ? getBuiltInChamberBlobUrl() : '';
+});
+
+const activeTrackLabel = computed(() => {
+    const custom = (form.music_url || '').trim();
+    if (!custom) return 'Built-in Classical Piano & Chamber Harp Loop';
+    return custom.split('/').pop() || custom;
 });
 
 const templateTextarea = ref(null);
@@ -157,10 +212,83 @@ const submit = () => {
                                 <label class="block font-semibold text-stone-700 mb-1">About the Concert (Welcome Note)</label>
                                 <textarea v-model="form.about_concert" rows="3" class="w-full text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]"></textarea>
                             </div>
-                            <div class="sm:col-span-2">
-                                <label class="block font-semibold text-stone-700 mb-1">Background Concert Music Path or URL (MP3)</label>
-                                <input type="text" v-model="form.music_url" placeholder="/music/concert.mp3" class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]" />
-                                <p class="text-[11px] text-stone-400 mt-1">Place a custom track at <code>public/music/concert.mp3</code> or paste any direct MP3 URL. Falls back to the built-in classical chamber synth if unavailable.</p>
+                        </div>
+                    </div>
+
+                    <!-- Background Concert Music Upload & Audio Manager -->
+                    <div class="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#d4b475]/55 space-y-5">
+                        <div class="border-b border-[#f0ece3] pb-3.5 flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-serif text-base sm:text-lg font-bold text-[#1d3557]">Background Concert Music</h3>
+                                <p class="text-xs text-stone-500 mt-0.5">Upload any MP3, M4A, WAV, or OGG track (up to 20 MB) — plays as Media Audio on iPhone even in Silent Mode</p>
+                            </div>
+                            <span class="text-[10px] font-semibold uppercase tracking-widest text-[#1d3557] bg-[#faf6ee] border border-[#d4b475]/60 px-2.5 py-1 rounded-full shrink-0">Audio</span>
+                        </div>
+
+                        <!-- Current Active Track + Live Player -->
+                        <div class="rounded-2xl bg-[#faf8f4] border border-[#e6decb] p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#4e8a88] block">Currently Active Track</span>
+                                    <p class="text-xs font-semibold text-[#1d3557] truncate mt-0.5">{{ activeTrackLabel }}</p>
+                                </div>
+                                <button
+                                    v-if="form.music_url"
+                                    type="button"
+                                    @click="resetToBuiltInMusic"
+                                    :disabled="resettingMusic"
+                                    class="px-3 py-1.5 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-rose-700 text-[11px] font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                                >
+                                    {{ resettingMusic ? 'Restoring...' : 'Use Built-in Track' }}
+                                </button>
+                            </div>
+                            <audio
+                                :key="activePreviewAudioSrc"
+                                :src="activePreviewAudioSrc"
+                                controls
+                                preload="metadata"
+                                class="w-full h-10"
+                            ></audio>
+                        </div>
+
+                        <!-- Upload New Audio File -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start text-xs">
+                            <div class="rounded-2xl border border-dashed border-[#c4a462]/70 bg-[#fcfaf5] p-4 space-y-3">
+                                <label class="block font-semibold text-[#1d3557]">Upload New Audio File</label>
+                                <input
+                                    ref="musicInputRef"
+                                    type="file"
+                                    accept=".mp3,.m4a,.wav,.ogg,.aac,audio/*"
+                                    @change="onMusicFileSelected"
+                                    class="block w-full text-xs text-stone-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#1d3557] file:text-white hover:file:bg-[#13243b] file:cursor-pointer cursor-pointer"
+                                />
+                                <p v-if="musicUploadForm.errors.music_file" class="text-[11px] text-rose-600 font-medium">
+                                    {{ musicUploadForm.errors.music_file }}
+                                </p>
+                                <div v-if="musicUploadForm.progress" class="w-full bg-stone-200 rounded-full h-1.5 overflow-hidden">
+                                    <div class="bg-[#4e8a88] h-full transition-all" :style="{ width: musicUploadForm.progress.percentage + '%' }"></div>
+                                </div>
+                                <button
+                                    type="button"
+                                    @click="uploadMusicFile"
+                                    :disabled="!musicUploadForm.music_file || musicUploadForm.processing"
+                                    class="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#4e8a88] hover:bg-[#3b6e6c] text-white font-semibold text-xs transition-colors disabled:opacity-45 cursor-pointer"
+                                >
+                                    {{ musicUploadForm.processing ? 'Uploading...' : 'Upload & Activate Track' }}
+                                </button>
+                            </div>
+
+                            <div class="rounded-2xl border border-stone-200 bg-white p-4 space-y-2.5">
+                                <label class="block font-semibold text-stone-700">Or Use Direct Audio URL</label>
+                                <input
+                                    type="text"
+                                    v-model="form.music_url"
+                                    placeholder="Leave empty for built-in track, or paste /music/song.mp3 or https://..."
+                                    class="w-full py-2.5 text-xs rounded-xl border-stone-200 focus:border-[#4e8a88] focus:ring-[#4e8a88]"
+                                />
+                                <p class="text-[11px] text-stone-400 leading-relaxed">
+                                    Tip: After pasting a URL, click <strong>Save Settings</strong> below. Uploading an audio file activates immediately.
+                                </p>
                             </div>
                         </div>
                     </div>

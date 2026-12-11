@@ -48,7 +48,7 @@ class ConcertSetting extends Model
             'rsvp_contact_name' => 'Academy Secretariat',
             'rsvp_deadline' => '20th December 2026',
             'about_concert' => 'Harmonious Academy of Music, Dance & Art warmly welcomes you to an enchanting afternoon celebrating classical and contemporary music, expressive dance, and fine artistry. Join us at Hall De Galle as our gifted students and faculty take the stage.',
-            'music_url' => '/music/concert.mp3',
+            'music_url' => '',
             'events' => [
                 [
                     'name' => 'DOORS OPEN & GUEST RECEPTION',
