@@ -1,6 +1,6 @@
 <template>
     <footer
-        class="relative overflow-hidden bg-cover bg-center text-[#faf8f3] pt-20 pb-32 sm:pt-28 sm:pb-32 px-4 sm:px-10 text-center"
+        class="relative overflow-hidden bg-cover bg-center text-[#faf8f3] pt-32 pb-32 sm:pt-44 sm:pb-36 px-4 sm:px-10 text-center"
         style="background-image: url('/images/concert/chapters/chapter_indigo_violet.jpg');"
     >
         <!-- Top Organic Watercolor Wave Transition -->
@@ -8,9 +8,9 @@
             <path d="M0,42 C320,84 620,6 960,44 C1180,68 1340,36 1440,24 L1440,80 L0,80 Z" />
         </svg>
 
-        <!-- Glowing Gold Engraved Musical Notation Ribbon Across Finale -->
-        <div class="pointer-events-none absolute top-1/2 -translate-y-1/2 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="crescendo" tone="ivory" :opacity="0.48" />
+        <!-- Glowing Gold Engraved Musical Notation Ribbon Clear Above Finale Text -->
+        <div class="pointer-events-none absolute top-9 sm:top-12 inset-x-0 z-0">
+            <MusicalNotationRibbon variant="crescendo" tone="ivory" :opacity="0.54" />
         </div>
 
         <div class="relative z-10 max-w-2xl mx-auto">

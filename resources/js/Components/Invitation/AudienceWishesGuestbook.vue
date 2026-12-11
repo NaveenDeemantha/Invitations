@@ -1,7 +1,7 @@
 <template>
     <section
         id="wishes"
-        class="relative overflow-hidden py-14 sm:py-24 px-4 sm:px-10 bg-cover bg-center scroll-mt-10"
+        class="relative overflow-hidden pt-16 pb-28 sm:pt-24 sm:pb-40 px-4 sm:px-10 bg-cover bg-center scroll-mt-10"
         style="background-image: url('/images/concert/chapters/chapter_teal_gold.jpg');"
     >
         <div
@@ -10,9 +10,9 @@
             aria-hidden="true"
         ></div>
 
-        <!-- Sweeping Bass-Clef Musical Notation Ribbon -->
-        <div class="pointer-events-none absolute bottom-6 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="bass" tone="ink" :opacity="0.36" :flip="true" />
+        <!-- Sweeping Bass-Clef Musical Notation Ribbon Clear Below Guestbook Feed -->
+        <div class="pointer-events-none absolute bottom-1 sm:bottom-3 inset-x-0 z-0">
+            <MusicalNotationRibbon variant="bass" tone="ink" :opacity="0.45" :flip="true" />
         </div>
 
         <div class="relative z-10 max-w-4xl mx-auto">

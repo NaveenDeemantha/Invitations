@@ -1,7 +1,7 @@
 <template>
     <section
         id="hero"
-        class="relative min-h-[100svh] w-full flex flex-col justify-center overflow-hidden bg-cover bg-center pt-16 sm:pt-20 pb-16 sm:pb-20 px-4 sm:px-8"
+        class="relative min-h-[100svh] w-full flex flex-col justify-center overflow-hidden bg-cover bg-center pt-32 sm:pt-40 pb-28 sm:pb-36 px-4 sm:px-8"
         style="background-image: url('/images/concert/chapters/hero_watercolor_stage.jpg');"
     >
         <!-- Soft Luminous Center Veil so Typography Reads Effortlessly Over Lush Watercolor Edges -->
@@ -11,12 +11,12 @@
             aria-hidden="true"
         ></div>
 
-        <!-- Sweeping Engraved Musical Notation Ribbons Flowing Across the Full-Bleed Watercolor Stage -->
-        <div class="pointer-events-none absolute top-4 sm:top-6 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="treble" tone="ink" :opacity="0.58" />
+        <!-- Sweeping Engraved Musical Notation Ribbons Framed Cleanly Above Title & Below Piano -->
+        <div class="pointer-events-none absolute top-11 sm:top-3 inset-x-0 z-0">
+            <MusicalNotationRibbon variant="treble" tone="ink" :opacity="0.62" />
         </div>
-        <div class="pointer-events-none absolute bottom-10 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="crescendo" tone="gold" :opacity="0.54" :flip="true" />
+        <div class="pointer-events-none absolute bottom-6 sm:bottom-8 inset-x-0 z-0">
+            <MusicalNotationRibbon variant="crescendo" tone="gold" :opacity="0.55" :flip="true" />
         </div>
 
         <!-- Theatrical Center Stage Content -->

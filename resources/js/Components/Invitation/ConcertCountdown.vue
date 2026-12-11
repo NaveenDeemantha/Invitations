@@ -1,7 +1,7 @@
 <template>
     <section
         id="countdown"
-        class="relative py-20 sm:py-28 px-4 sm:px-10 bg-cover bg-center text-[#faf8f3] scroll-mt-10 overflow-hidden"
+        class="relative pt-32 pb-24 sm:pt-44 sm:pb-32 px-4 sm:px-10 bg-cover bg-center text-[#faf8f3] scroll-mt-10 overflow-hidden"
         style="background-image: url('/images/concert/chapters/chapter_indigo_violet.jpg');"
     >
         <!-- Top & Bottom Organic Wave Transitions -->
@@ -12,9 +12,9 @@
             <path d="M0,36 C360,82 780,8 1120,52 C1280,72 1380,44 1440,32 L1440,80 L0,80 Z" />
         </svg>
 
-        <!-- Glowing Champagne-Gold Twisting Musical Notation Ribbon Across the Twilight Sky -->
-        <div class="pointer-events-none absolute top-1/2 -translate-y-1/2 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="crescendo" tone="ivory" :opacity="0.48" />
+        <!-- Glowing Champagne-Gold Twisting Musical Notation Ribbon Clear Above Countdown Title -->
+        <div class="pointer-events-none absolute top-9 sm:top-12 inset-x-0 z-0">
+            <MusicalNotationRibbon variant="crescendo" tone="ivory" :opacity="0.54" />
         </div>
 
         <div class="relative z-10 max-w-4xl mx-auto text-center">
