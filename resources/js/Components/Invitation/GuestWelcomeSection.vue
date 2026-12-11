@@ -2,7 +2,7 @@
     <section id="invitation" class="relative overflow-hidden bg-[#faf6ee] py-14 sm:py-24 px-4 sm:px-10 scroll-mt-10">
         <!-- Sweeping Bass-Clef Engraved Musical Notation Ribbon -->
         <div class="pointer-events-none absolute top-10 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="bass" tone="ink" :opacity="0.11" />
+            <MusicalNotationRibbon variant="bass" tone="ink" :opacity="0.32" />
         </div>
 
         <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">

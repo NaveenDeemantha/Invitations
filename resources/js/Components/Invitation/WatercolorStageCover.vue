@@ -34,13 +34,13 @@
             class="pointer-events-none absolute top-10 inset-x-0 z-10 transition-opacity duration-700"
             :class="isOpening ? 'opacity-0' : 'opacity-100'"
         >
-            <MusicalNotationRibbon variant="treble" tone="ivory" :opacity="0.22" />
+            <MusicalNotationRibbon variant="treble" tone="ivory" :opacity="0.52" />
         </div>
         <div
             class="pointer-events-none absolute bottom-10 inset-x-0 z-10 transition-opacity duration-700"
             :class="isOpening ? 'opacity-0' : 'opacity-100'"
         >
-            <MusicalNotationRibbon variant="bass" tone="ivory" :opacity="0.18" :flip="true" />
+            <MusicalNotationRibbon variant="bass" tone="ivory" :opacity="0.44" :flip="true" />
         </div>
 
         <!-- Discreet Skip Button (Desktop top-right; on mobile placed cleanly below CTA to avoid top-bar crowding) -->
