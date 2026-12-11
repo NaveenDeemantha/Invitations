@@ -20,8 +20,9 @@ class DatabaseSeeder extends Seeder
         Schema::disableForeignKeyConstraints();
 
         // Admin User
+        User::where('email', 'admin@harmoniousacademy.com')->delete();
         User::updateOrCreate(
-            ['email' => 'admin@harmoniousacademy.com'],
+            ['email' => 'hello@hoomansdigital.com'],
             [
                 'name' => 'Academy Director',
                 'password' => Hash::make('password'),
