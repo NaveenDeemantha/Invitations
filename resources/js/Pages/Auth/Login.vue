@@ -46,7 +46,7 @@ const submit = () => {
                     required
                     autofocus
                     autocomplete="username"
-                    placeholder="admin@harmoniousacademy.com"
+                    placeholder="hello@hoomansdigital.com"
                 />
                 <InputError class="mt-1.5" :message="form.errors.email" />
             </div>
