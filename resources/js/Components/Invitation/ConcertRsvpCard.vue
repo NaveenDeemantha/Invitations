@@ -1,7 +1,7 @@
 <template>
     <section
         id="rsvp"
-        class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-10 bg-cover bg-center text-[#faf8f3] scroll-mt-10"
+        class="relative overflow-hidden pt-32 pb-24 sm:pt-44 sm:pb-32 px-4 sm:px-10 bg-cover bg-center text-[#faf8f3] scroll-mt-10"
         style="background-image: url('/images/concert/chapters/chapter_indigo_violet.jpg');"
     >
         <!-- Top & Bottom Organic Wave Transitions -->
@@ -12,9 +12,9 @@
             <path d="M0,36 C360,82 780,8 1120,52 C1280,72 1380,44 1440,32 L1440,80 L0,80 Z" />
         </svg>
 
-        <!-- Glowing Golden Treble Musical Notation Ribbon Across the Twilight Stage -->
-        <div class="pointer-events-none absolute top-12 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="treble" tone="ivory" :opacity="0.48" />
+        <!-- Glowing Golden Treble Musical Notation Ribbon Clear Above RSVP Heading -->
+        <div class="pointer-events-none absolute top-9 sm:top-12 inset-x-0 z-0">
+            <MusicalNotationRibbon variant="treble" tone="ivory" :opacity="0.54" />
         </div>
 
         <div class="relative z-10 max-w-6xl mx-auto">

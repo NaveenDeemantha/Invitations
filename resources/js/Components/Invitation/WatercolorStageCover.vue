@@ -29,18 +29,18 @@
             <div class="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-[#d4b475]/70 to-transparent"></div>
         </div>
 
-        <!-- Glowing Golden Twisting Musical Notation Ribbons Across the Curtain -->
+        <!-- Glowing Golden Twisting Musical Notation Ribbons Framed Cleanly at Top & Bottom Curtain Edges -->
         <div
-            class="pointer-events-none absolute top-10 inset-x-0 z-10 transition-opacity duration-700"
+            class="pointer-events-none absolute top-11 sm:top-3 inset-x-0 z-10 transition-opacity duration-700"
             :class="isOpening ? 'opacity-0' : 'opacity-100'"
         >
-            <MusicalNotationRibbon variant="treble" tone="ivory" :opacity="0.52" />
+            <MusicalNotationRibbon variant="treble" tone="ivory" :opacity="0.55" />
         </div>
         <div
-            class="pointer-events-none absolute bottom-10 inset-x-0 z-10 transition-opacity duration-700"
+            class="pointer-events-none absolute bottom-1 sm:bottom-3 inset-x-0 z-10 transition-opacity duration-700"
             :class="isOpening ? 'opacity-0' : 'opacity-100'"
         >
-            <MusicalNotationRibbon variant="bass" tone="ivory" :opacity="0.44" :flip="true" />
+            <MusicalNotationRibbon variant="bass" tone="ivory" :opacity="0.48" :flip="true" />
         </div>
 
         <!-- Discreet Skip Button (Desktop top-right; on mobile placed cleanly below CTA to avoid top-bar crowding) -->
@@ -53,9 +53,9 @@
             {{ t('cover', 'skip') }} →
         </button>
 
-        <!-- Center Stage Invitation Crest -->
+        <!-- Center Stage Invitation Crest (Clear of Top & Bottom Notation Ribbons) -->
         <div
-            class="relative z-20 w-full h-[100dvh] flex flex-col items-center justify-center px-5 py-16 text-center transition-all duration-700 overflow-y-auto"
+            class="relative z-20 w-full h-[100dvh] flex flex-col items-center justify-center px-5 pt-28 pb-24 sm:py-28 text-center transition-all duration-700 overflow-y-auto"
             :class="isOpening ? 'opacity-0 scale-95' : 'opacity-100 scale-100'"
         >
             <div class="max-w-md sm:max-w-xl mx-auto w-full flex flex-col items-center">

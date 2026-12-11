@@ -1,7 +1,7 @@
 <template>
     <section
         id="program"
-        class="relative overflow-hidden py-14 sm:py-24 px-4 sm:px-10 bg-cover bg-center scroll-mt-10"
+        class="relative overflow-hidden pt-28 pb-28 sm:pt-40 sm:pb-40 px-4 sm:px-10 bg-cover bg-center scroll-mt-10"
         style="background-image: url('/images/concert/chapters/chapter_teal_gold.jpg');"
     >
         <!-- Soft luminous paper veil for effortless readability -->
@@ -11,12 +11,12 @@
             aria-hidden="true"
         ></div>
 
-        <!-- Sweeping Engraved Musical Notation Ribbons -->
-        <div class="pointer-events-none absolute top-6 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="treble" tone="ink" :opacity="0.44" :flip="true" />
+        <!-- Sweeping Engraved Musical Notation Ribbons Framed Clear at Top & Bottom Margins -->
+        <div class="pointer-events-none absolute top-1 sm:top-3 inset-x-0 z-0">
+            <MusicalNotationRibbon variant="treble" tone="ink" :opacity="0.48" :flip="true" />
         </div>
-        <div class="pointer-events-none absolute bottom-6 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="bass" tone="gold" :opacity="0.5" />
+        <div class="pointer-events-none absolute bottom-1 sm:bottom-3 inset-x-0 z-0">
+            <MusicalNotationRibbon variant="bass" tone="gold" :opacity="0.54" />
         </div>
 
         <div class="relative z-10 max-w-5xl mx-auto">
