@@ -1,10 +1,12 @@
 // Warm, lush polyphonic Web Audio synthesizer modeled for a classical grand piano & concert harp.
-// Zero external dependencies, respectful of browser autoplay policies (activates on user gesture).
+// Pairs with iosMediaAudio.js so keys & harp glissandos play as Media Audio on iPhone even on Silent mode.
+import { unlockIosMediaSession } from '@/Utils/iosMediaAudio';
 
 let ctx = null;
 
 function getContext() {
     if (typeof window === 'undefined') return null;
+    unlockIosMediaSession();
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
     if (!ctx) {

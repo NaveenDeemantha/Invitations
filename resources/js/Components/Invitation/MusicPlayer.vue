@@ -21,15 +21,17 @@
                 {{ isPlaying && !isMuted ? 'Sound On' : 'Sound' }}
             </span>
 
+            <!-- Real HTML5 Media Audio Element (Plays as Media Audio on iPhone even when Ring/Silent switch is ON) -->
             <audio
                 ref="audioRef"
-                :src="effectiveMusicUrl"
+                :src="activeSrc"
                 loop
-                preload="none"
+                preload="auto"
                 playsinline
+                webkit-playsinline
                 @ended="isPlaying = false"
                 @pause="onAudioPause"
-                @play="isPlaying = true"
+                @play="onAudioPlay"
                 @error="onAudioError"
             ></audio>
         </button>
@@ -37,141 +39,135 @@
 </template>
 
 <script setup>
-import { ref, computed, onUnmounted } from 'vue';
+import { ref, watch, onMounted, onUnmounted } from 'vue';
+import {
+    getBuiltInChamberBlobUrl,
+    unlockIosMediaSession,
+    setConcertMediaMetadata,
+} from '@/Utils/iosMediaAudio';
 
 const props = defineProps({
     musicUrl: {
         type: String,
-        default: '/music/concert.mp3',
+        default: '',
     },
 });
 
 const isPlaying = ref(false);
 const isMuted = ref(false);
 const isUserMuted = ref(false);
-const useSynthFallback = ref(false);
+const fellBackToBuiltIn = ref(false);
 const audioRef = ref(null);
 
-let audioCtx = null;
-let synthTimer = null;
-let noteIndex = 0;
-
-const chordSequence = [
-    261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 261.63,
-    220.00, 261.63, 329.63, 392.00, 440.00, 329.63, 261.63, 220.00,
-    174.61, 220.00, 261.63, 329.63, 349.23, 261.63, 220.00, 174.61,
-    196.00, 246.94, 293.66, 392.00, 440.00, 392.00, 293.66, 246.94,
-];
-
-const playSynthNote = () => {
-    if (!audioCtx || audioCtx.state !== 'running') return;
-    const freq = chordSequence[noteIndex % chordSequence.length];
-    noteIndex++;
-
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const osc2 = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-
-    osc.type = 'sine';
-    osc2.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, now);
-    osc2.frequency.setValueAtTime(freq * 2, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.04, now + 0.06);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
-
-    const subGain = audioCtx.createGain();
-    subGain.gain.setValueAtTime(0.16, now);
-
-    osc.connect(gain);
-    osc2.connect(subGain);
-    subGain.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start(now);
-    osc2.start(now);
-    osc.stop(now + 1.5);
-    osc2.stop(now + 1.5);
+const resolveInitialSrc = () => {
+    const custom = (props.musicUrl || '').trim();
+    if (custom) return custom;
+    return typeof window !== 'undefined' ? getBuiltInChamberBlobUrl() : '';
 };
 
-const startSynth = () => {
-    if (typeof window === 'undefined') return;
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
+const activeSrc = ref(resolveInitialSrc());
 
-    if (!audioCtx) audioCtx = new AudioContextClass();
-    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-    if (!synthTimer) {
-        playSynthNote();
-        synthTimer = setInterval(playSynthNote, 600);
+watch(
+    () => props.musicUrl,
+    (newUrl) => {
+        fellBackToBuiltIn.value = false;
+        const custom = (newUrl || '').trim();
+        activeSrc.value = custom || getBuiltInChamberBlobUrl();
+        if (audioRef.value) {
+            audioRef.value.load();
+            if (isPlaying.value && !isMuted.value) {
+                audioRef.value.play().catch(() => {});
+            }
+        }
     }
+);
+
+onMounted(() => {
+    if (!activeSrc.value) {
+        activeSrc.value = getBuiltInChamberBlobUrl();
+    }
+});
+
+const onAudioPlay = () => {
     isPlaying.value = true;
     isMuted.value = false;
+    setConcertMediaMetadata();
 };
 
-const stopSynth = () => {
-    if (synthTimer) {
-        clearInterval(synthTimer);
-        synthTimer = null;
-    }
-    if (audioCtx && audioCtx.state === 'running') {
-        audioCtx.suspend().catch(() => {});
-    }
+const onAudioPause = () => {
     isPlaying.value = false;
 };
 
-const effectiveMusicUrl = computed(() => props.musicUrl?.trim() || '/music/concert.mp3');
-
-const onAudioPause = () => {
-    if (!useSynthFallback.value) isPlaying.value = false;
-};
-
 const onAudioError = () => {
-    useSynthFallback.value = true;
-    if (!isUserMuted.value && !isMuted.value) startSynth();
+    // If a custom track URL fails to load, gracefully switch to the built-in PCM WAV Media loop
+    if (!fellBackToBuiltIn.value) {
+        fellBackToBuiltIn.value = true;
+        const fallbackUrl = getBuiltInChamberBlobUrl();
+        if (fallbackUrl && activeSrc.value !== fallbackUrl) {
+            activeSrc.value = fallbackUrl;
+            if (audioRef.value) {
+                audioRef.value.src = fallbackUrl;
+                audioRef.value.load();
+                if (!isUserMuted.value && !isMuted.value) {
+                    audioRef.value.play().catch(() => {});
+                }
+            }
+        }
+    }
 };
 
-const attemptPlay = () => {
-    if (isUserMuted.value) return;
-    if (useSynthFallback.value) {
-        startSynth();
-        return;
-    }
-    if (!audioRef.value) return;
+const startMediaPlayback = () => {
+    if (isUserMuted.value || !audioRef.value) return;
 
-    audioRef.value.play().then(() => {
-        isPlaying.value = true;
-        isMuted.value = false;
-    }).catch(() => {
-        useSynthFallback.value = true;
-        startSynth();
-    });
+    // Activate iOS Media Playback audio session synchronously inside user tap
+    unlockIosMediaSession();
+
+    if (!audioRef.value.src) {
+        const url = activeSrc.value || getBuiltInChamberBlobUrl();
+        activeSrc.value = url;
+        audioRef.value.src = url;
+    }
+
+    audioRef.value.muted = false;
+    audioRef.value.volume = 0.85;
+
+    const playPromise = audioRef.value.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+            .then(() => {
+                isPlaying.value = true;
+                isMuted.value = false;
+                setConcertMediaMetadata();
+            })
+            .catch(() => {
+                // If custom URL failed during play, retry with built-in PCM WAV loop
+                onAudioError();
+            });
+    }
 };
 
 const toggleMute = () => {
     if (isPlaying.value && !isMuted.value) {
         isMuted.value = true;
         isUserMuted.value = true;
-        if (useSynthFallback.value) stopSynth();
-        else if (audioRef.value) audioRef.value.pause();
+        if (audioRef.value) audioRef.value.pause();
         isPlaying.value = false;
     } else {
         isUserMuted.value = false;
         isMuted.value = false;
-        attemptPlay();
+        startMediaPlayback();
     }
 };
 
 const playDirectly = () => {
     if (isUserMuted.value) return;
-    attemptPlay();
+    startMediaPlayback();
 };
 
 onUnmounted(() => {
-    stopSynth();
-    if (audioCtx) audioCtx.close().catch(() => {});
+    if (audioRef.value) {
+        audioRef.value.pause();
+    }
 });
 
 defineExpose({
