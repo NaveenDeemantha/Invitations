@@ -183,9 +183,9 @@ const formatConcertDate = (dateStr) => {
                     </Link>
 
                     <!-- Private Guest Feedbacks -->
-                    <a href="#feedbacks" class="bg-white p-4 sm:p-5 rounded-2xl border border-[#d4b475]/55 hover:border-[#b8924a] shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between transition-all">
+                    <Link :href="route('guestbook.index')" class="bg-white p-4 sm:p-5 rounded-2xl border border-[#d4b475]/55 hover:border-[#b8924a] shadow-[0_2px_8px_rgba(0,0,0,0.02)] flex flex-col justify-between transition-all">
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-[#82612b]">Feedbacks</span>
+                            <span class="text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-[#82612b]">Guestbook</span>
                             <div class="w-7 h-7 rounded-lg bg-[#faf6ee] text-[#82612b] flex items-center justify-center">
                                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -196,7 +196,7 @@ const formatConcertDate = (dateStr) => {
                             <span class="font-serif text-2xl sm:text-3xl font-bold text-[#1d3557] block leading-tight">{{ metrics.total_wishes }}</span>
                             <span class="text-[10px] sm:text-[11px] text-stone-500 mt-0.5 block">Private guestbook notes</span>
                         </div>
-                    </a>
+                    </Link>
                 </div>
 
                 <!-- Concert Overview + General /HAMDA Link Share Card -->
@@ -359,7 +359,7 @@ const formatConcertDate = (dateStr) => {
 
                         <div class="pt-4 border-t border-stone-100 mt-4 text-xs text-stone-400 flex items-center justify-between gap-2">
                             <span>Private to Academy Portal</span>
-                            <a :href="`${generalUrl}#wishes`" target="_blank" class="text-[#4e8a88] hover:underline font-medium shrink-0">Open guestbook &rarr;</a>
+                            <Link :href="route('guestbook.index')" class="text-[#4e8a88] hover:underline font-semibold shrink-0">Open Guestbook Tab &rarr;</Link>
                         </div>
                     </div>
                 </div>
