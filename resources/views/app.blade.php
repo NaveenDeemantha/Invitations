@@ -24,11 +24,12 @@
         <meta name="twitter:description" content="“Artistry in every note &amp; gesture” — 27th December 2026 · 2.00 P.M Onwards · Hall De Galle.">
         <meta name="twitter:image" content="{{ asset('images/concert/og_whatsapp.jpg') }}">
 
-        <!-- Concert Favicons -->
-        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=4">
-        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=4">
-        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=4">
-        <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=4">
+        <!-- Harmonious Academy Logo Favicons -->
+        <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('favicon.png') }}?v=5">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=5">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}?v=5">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=5">
+        <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=5">
 
         <!-- Concert Typography: Playfair Display, Cormorant Garamond, Montserrat, Plus Jakarta Sans -->
         <link rel="preconnect" href="https://fonts.googleapis.com">

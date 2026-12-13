@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'hoomans' => [
+        'phone' => env('HOOMANS_PHONE', '+94 70 42 14 986'),
+        'linkedin_url' => env('HOOMANS_LINKEDIN_URL', 'https://www.linkedin.com/company/143003913/'),
+        'facebook_url' => env('HOOMANS_FACEBOOK_URL', 'https://www.facebook.com/profile.php?id=61573101604913'),
+        'linkedin_sociablekit_id' => env('LINKEDIN_SOCIABLEKIT_ID', '25735394'),
+        'linkedin_elfsight_id' => env('LINKEDIN_ELFSIGHT_ID'),
+    ],
+
 ];

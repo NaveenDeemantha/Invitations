@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ConcertSettingController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GuestbookController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\ProfileController;
@@ -61,6 +62,11 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/guests/bulk', [GuestController::class, 'bulkStore'])->name('guests.bulk');
     Route::put('/guests/{guest}', [GuestController::class, 'update'])->name('guests.update');
     Route::delete('/guests/{guest}', [GuestController::class, 'destroy'])->name('guests.destroy');
+
+    // Guestbook & Private Feedbacks
+    Route::get('/guestbook', [GuestbookController::class, 'index'])->name('guestbook.index');
+    Route::get('/guestbook/export', [GuestbookController::class, 'export'])->name('guestbook.export');
+    Route::delete('/guestbook/{wish}', [GuestbookController::class, 'destroy'])->name('guestbook.destroy');
 
     // Concert Settings & Music Upload
     Route::get('/settings', [ConcertSettingController::class, 'index'])->name('settings.index');

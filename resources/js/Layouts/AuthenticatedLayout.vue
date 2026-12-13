@@ -50,6 +50,9 @@ watch(
                             <NavLink :href="route('guests.index')" :active="route().current('guests.*')">
                                 Guests
                             </NavLink>
+                            <NavLink :href="route('guestbook.index')" :active="route().current('guestbook.*')">
+                                Guestbook
+                            </NavLink>
                             <NavLink :href="route('settings.index')" :active="route().current('settings.*')">
                                 Settings
                             </NavLink>
@@ -145,6 +148,9 @@ watch(
                     <ResponsiveNavLink :href="route('guests.index')" :active="route().current('guests.*')" @click="showingNavigationDropdown = false">
                         Guests
                     </ResponsiveNavLink>
+                    <ResponsiveNavLink :href="route('guestbook.index')" :active="route().current('guestbook.*')" @click="showingNavigationDropdown = false">
+                        Guestbook
+                    </ResponsiveNavLink>
                     <ResponsiveNavLink :href="route('settings.index')" :active="route().current('settings.*')" @click="showingNavigationDropdown = false">
                         Settings
                     </ResponsiveNavLink>
@@ -214,59 +220,70 @@ watch(
         <!-- Mobile Bottom App Dock -->
         <nav
             aria-label="Mobile Admin Navigation"
-            class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-lg border-t border-[#e6decb] px-2 pt-1.5 shadow-[0_-6px_28px_rgba(16,25,39,0.08)] pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+            class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-lg border-t border-[#e6decb] px-1.5 pt-1.5 shadow-[0_-6px_28px_rgba(16,25,39,0.08)] pb-[max(0.5rem,env(safe-area-inset-bottom))]"
         >
-            <div class="grid grid-cols-4 items-center gap-1 max-w-md mx-auto">
+            <div class="grid grid-cols-5 items-center gap-0.5 max-w-md mx-auto">
                 <Link
                     :href="route('dashboard')"
-                    class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all active:scale-95"
+                    class="flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all active:scale-95"
                     :class="route().current('dashboard') ? 'bg-[#1d3557]/10 text-[#1d3557] font-bold' : 'text-stone-400 hover:text-stone-700'"
                 >
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="3" y="3" width="7" height="7" rx="1"></rect>
                         <rect x="14" y="3" width="7" height="7" rx="1"></rect>
                         <rect x="14" y="14" width="7" height="7" rx="1"></rect>
                         <rect x="3" y="14" width="7" height="7" rx="1"></rect>
                     </svg>
-                    <span class="text-[10px] mt-1 leading-none">Overview</span>
+                    <span class="text-[9.5px] mt-1 leading-none">Home</span>
                 </Link>
 
                 <Link
                     :href="route('guests.index')"
-                    class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all active:scale-95"
+                    class="flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all active:scale-95"
                     :class="route().current('guests.*') ? 'bg-[#1d3557]/10 text-[#1d3557] font-bold' : 'text-stone-400 hover:text-stone-700'"
                 >
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                         <circle cx="9" cy="7" r="4"></circle>
                         <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                         <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                     </svg>
-                    <span class="text-[10px] mt-1 leading-none">Guests</span>
+                    <span class="text-[9.5px] mt-1 leading-none">Guests</span>
+                </Link>
+
+                <Link
+                    :href="route('guestbook.index')"
+                    class="flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all active:scale-95"
+                    :class="route().current('guestbook.*') ? 'bg-[#1d3557]/10 text-[#1d3557] font-bold' : 'text-stone-400 hover:text-stone-700'"
+                >
+                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span class="text-[9.5px] mt-1 leading-none">Guestbook</span>
                 </Link>
 
                 <Link
                     :href="route('settings.index')"
-                    class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all active:scale-95"
+                    class="flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all active:scale-95"
                     :class="route().current('settings.*') ? 'bg-[#1d3557]/10 text-[#1d3557] font-bold' : 'text-stone-400 hover:text-stone-700'"
                 >
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="3"></circle>
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                     </svg>
-                    <span class="text-[10px] mt-1 leading-none">Settings</span>
+                    <span class="text-[9.5px] mt-1 leading-none">Settings</span>
                 </Link>
 
                 <a
                     :href="route('invitation.general')"
                     target="_blank"
-                    class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[#4e8a88] hover:text-[#1d3557] transition-all active:scale-95"
+                    class="flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#4e8a88] hover:text-[#1d3557] transition-all active:scale-95"
                 >
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                         <circle cx="12" cy="12" r="3" />
                     </svg>
-                    <span class="text-[10px] mt-1 leading-none font-semibold text-[#1d3557]">Live Card</span>
+                    <span class="text-[9.5px] mt-1 leading-none font-semibold text-[#1d3557]">Invite</span>
                 </a>
             </div>
         </nav>
