@@ -10,7 +10,7 @@
 
         <!-- Glowing Gold Engraved Musical Notation Ribbon Clear Above Finale Text -->
         <div class="pointer-events-none absolute top-9 sm:top-12 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="crescendo" tone="ivory" :opacity="0.54" />
+            <MusicalNotationRibbon variant="crescendo" tone="ivory" :opacity="0.54" direction="right" />
         </div>
 
         <div class="relative z-10 max-w-2xl mx-auto">

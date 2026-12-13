@@ -2,7 +2,7 @@
     <section id="venue" class="relative overflow-hidden bg-[#faf6ee] pt-28 pb-16 sm:pt-40 sm:pb-24 px-4 sm:px-10 scroll-mt-10">
         <!-- Subtle Engraved Musical Notation Ribbon Clear Above Venue Title -->
         <div class="pointer-events-none absolute top-1 sm:top-3 inset-x-0 z-0">
-            <MusicalNotationRibbon variant="crescendo" tone="ink" :opacity="0.44" />
+            <MusicalNotationRibbon variant="crescendo" tone="ink" :opacity="0.44" direction="right" />
         </div>
 
         <div class="relative z-10 max-w-6xl mx-auto">
